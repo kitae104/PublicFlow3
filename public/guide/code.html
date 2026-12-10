@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../assets/img/n8n-logo.svg">
+<title>A2 ChatGPT로 Code 노드 만들기 — 공무원을 위한 n8n</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/lecture.css">
+</head>
+<body class="lecture-mode">
+<main class="wrap">
+
+  <nav class="crumb"><a href="../index.html">목차</a> › 3일차 › A2</nav>
+
+  <header class="page-head">
+    <h1>A2 ChatGPT로 Code 노드 만들기</h1>
+    <p class="sub">자바스크립트를 몰라도 됩니다 — 견본 자료와 원하는 결과를 보여 주고 코드를 주문합니다 — 약 25분</p>
+  </header>
+
+  <section class="sec" id="why">
+    <h2 class="sec-title">왜 이게 필요한가</h2>
+    <ul class="bullets">
+      <li>지금까지는 노드를 이어 붙이는 것만으로 충분했습니다. 하지만 <b>평균·건수·비율을 계산</b>하거나 날짜를 복잡하게 다루는 일은 노드만으로는 번거롭거나 안 됩니다</li>
+      <li>이럴 때 쓰는 것이 <code class="val">Code</code> 노드입니다. 다음 시간 P5의 <code class="val">통계 집계</code>, 추가자료 날씨 알리미의 <code class="val">발표시각 계산</code>이 Code 노드입니다</li>
+      <li>강의자료의 코드는 붙여넣기만 하면 되지만, <b>내 업무에는 내 코드가 필요</b>합니다. 그 코드를 외워서 쓰는 사람은 없습니다 — 강사도 ChatGPT에 주문해서 만듭니다</li>
+    </ul>
+    <div class="note warn">
+      <b>숫자 계산은 AI 노드가 아니라 Code 노드에 맡깁니다</b>
+      AI에게 "평균을 계산해 줘"라고 하면 그럴듯하지만 틀린 숫자를 내놓을 수 있습니다. <b>코드는 같은 자료에 항상 같은 답</b>을 냅니다.
+      그래서 "계산은 Code, 해석과 글쓰기는 AI"로 나눕니다. ChatGPT는 계산을 직접 하는 것이 아니라 <b>계산하는 코드를 써 주는</b> 데 씁니다.
+    </div>
+  </section>
+
+  <section class="sec" id="goal">
+    <h2 class="sec-title">이번 시간에 만들 것</h2>
+    <p>1일차부터 쌓아 온 <b>민원 처리 리스트</b> 시트를 읽어 <b>종류별 건수와 비율</b>을 계산하는 Code 노드를, ChatGPT에 주문해서 만듭니다.</p>
+    <figure class="capture" id="fig-a2-1">
+      <div class="capture-cap">[그림 A2-1] 완성 — <code class="val">수동 실행</code> → <code class="val">민원 현황 읽기</code> → <code class="val">종류별 건수 세기</code></div>
+      <div class="capture-guide">촬영 안내: 세 노드가 일직선인 캔버스 전체, 실행 후 초록 체크와 선 위의 항목 수(예: 7 items → 3 items)가 보이게</div>
+    </figure>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>순서</th><th>어디서</th><th>하는 일</th></tr></thead>
+      <tbody>
+        <tr><td>①</td><td>n8n</td><td>앞 노드를 실행해 <b>들어오는 자료 견본</b>을 복사한다</td></tr>
+        <tr><td>②</td><td>메모장</td><td><b>주문서</b> 네 칸을 채운다 (하고 싶은 일, 자료 견본, 결과 견본, 규칙)</td></tr>
+        <tr><td>③</td><td>ChatGPT</td><td>주문 틀 + 주문서를 넣고 코드를 받는다</td></tr>
+        <tr><td>④</td><td>n8n</td><td>Code 노드에 붙여넣고 실행한다</td></tr>
+        <tr><td>⑤</td><td>n8n → ChatGPT</td><td>오류가 나면 <b>오류 문구를 그대로</b> 보여 주고 고쳐 달라고 한다</td></tr>
+        <tr><td>⑥</td><td>n8n</td><td>결과를 <b>손으로 세어 본 값과 비교</b>한다</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="sec" id="basics">
+    <h2 class="sec-title">코드를 몰라도 이 세 가지만 알면 됩니다</h2>
+    <p>코드를 읽을 줄 몰라도 됩니다. 다만 ChatGPT에 정확히 주문하고 결과를 확인하려면 아래 세 가지는 알아야 합니다.</p>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>알아둘 것</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td><b>들어오는 모양</b></td><td>앞 노드의 자료는 <b>줄(항목) 여러 개</b>로 들어옵니다. 시트 7줄을 읽었으면 항목 7개입니다. 코드에서는 <code class="val">$input.all()</code>로 전부 받습니다</td></tr>
+        <tr><td><b>나가는 모양</b></td><td>결과도 <b>줄 여러 개</b>로 내보내야 다음 노드가 받을 수 있습니다. 코드 맨 끝의 <code class="val">return</code>이 그 일을 합니다</td></tr>
+        <tr><td><b>실행 방식</b></td><td>Code 노드의 <code class="val">Mode</code>는 <code class="val">Run Once for All Items</code>(전체를 한 번에)로 둡니다. 여러 줄을 모아 계산하려면 이 방식이어야 합니다</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="hint">이 세 가지는 아래 주문 틀에 이미 조건으로 들어 있습니다. ChatGPT가 n8n에 맞는 코드를 쓰도록 미리 못 박아 두는 것입니다.</p>
+  </section>
+
+  <section class="sec" id="steps">
+    <h2 class="sec-title">따라하기</h2>
+    <ol class="steps">
+      <li><span class="step-title">새 워크플로우에 시트 읽기까지 만들기</span>
+        새 워크플로우를 만들고 이름을 <code class="val">A2 종류별 건수 세기</code>로 합니다.
+        <p>
+          <code class="val">Manual Trigger</code> → 이름 <code class="val">수동 실행</code><br>
+          <code class="val">+</code> → <code class="val">Google Sheets</code> → <code class="val">Get Row(s) in Sheet</code> → 03강 자격증명,
+          <code class="val">Document</code> = <code class="val">민원 처리 리스트</code>, <code class="val">Sheet</code> = <code class="val">시트1</code> → 이름 <code class="val">민원 현황 읽기</code>
+        </p>
+        <p class="hint">P2에서 만든 <code class="val">민원 현황 읽기</code>와 똑같은 노드입니다. 시트에 줄이 서너 개뿐이라면 08강 폼으로 종류를 바꿔 가며 몇 건 더 접수해 두세요.</p>
+      </li>
+
+      <li><span class="step-title">들어오는 자료 견본 복사하기</span>
+        <code class="val">민원 현황 읽기</code>에서 <code class="val">Execute step</code>을 누릅니다. 오른쪽 <code class="val">OUTPUT</code> 위의 보기 방식을
+        <code class="val">Table</code>에서 <code class="val">JSON</code>으로 바꾸면 자료가 아래처럼 보입니다.
+<pre class="code-block">[
+  {
+    "row_number": 2,
+    "이름": "김기태",
+    "연락처": "010-1111-2222",
+    "이메일": "...",
+    "종류": "생활",
+    "상세설명": "가로등이 고장 났습니다",
+    "등록일": "2026-12-09 10:12"
+  },
+  ...
+]</pre>
+        <p>이 가운데 <b>두세 건</b>만 복사해 메모장에 붙여넣습니다. 이것이 ChatGPT에 보여 줄 "자료 견본"입니다.</p>
+        <div class="note warn">
+          <b>견본에서 개인정보는 가짜 값으로 바꿉니다</b>
+          ChatGPT가 알아야 하는 것은 <b>항목 이름과 값의 모양</b>(글자인지, 숫자인지, 날짜가 어떤 형식인지)입니다.
+          이름·연락처·이메일·민원 내용은 <code class="val">홍길동</code>, <code class="val">010-0000-0000</code>처럼 가짜 값으로 바꿔서 보냅니다.
+          계산에 쓰지 않는 항목은 아예 지워도 됩니다.
+        </div>
+        <figure class="capture" id="fig-a2-2">
+          <div class="capture-cap">[그림 A2-2] <code class="val">민원 현황 읽기</code>의 OUTPUT을 <code class="val">JSON</code> 보기로 바꾼 화면</div>
+          <div class="capture-guide">촬영 안내: Google Sheets 노드 실행 후 OUTPUT 패널, 보기 전환(Schema·Table·JSON)에서 JSON이 선택된 상태. JSON 버튼에 빨간 상자, 개인정보는 가림</div>
+        </figure>
+      </li>
+
+      <li><span class="step-title">주문서 네 칸 채우기</span>
+        <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>칸</th><th>적는 내용</th><th>이번 실습의 경우</th></tr></thead>
+          <tbody>
+            <tr><td>① 하고 싶은 일</td><td>한두 문장으로</td><td>민원 목록에서 종류별 건수와 비율을 구한다</td></tr>
+            <tr><td>② 들어오는 자료 견본</td><td>앞 노드 OUTPUT의 JSON 두세 건</td><td>2단계에서 복사해 가짜 값으로 바꾼 것</td></tr>
+            <tr><td>③ 원하는 결과 견본</td><td>결과가 어떤 모양이면 좋은지 <b>예시로</b></td><td>종류마다 한 줄 — 종류, 건수, 비율</td></tr>
+            <tr><td>④ 계산 규칙·예외</td><td>빈 칸, 정렬, 반올림 등</td><td>종류가 비면 '미분류', 건수 많은 순, 비율은 소수 첫째 자리</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="hint">가장 중요한 칸은 <b>③ 결과 견본</b>입니다. "종류별로 정리해 줘"라고 말로 하면 ChatGPT가 모양을 제멋대로 정합니다.
+           원하는 결과를 <b>예시 하나로 보여 주는 것</b>이 긴 설명보다 정확합니다.</p>
+      </li>
+
+      <li><span class="step-title">ChatGPT에 주문하기</span>
+        ChatGPT에서 <b>새 채팅</b>을 열고 아래를 통째로 붙여넣어 보냅니다. <code class="val">[지켜야 할 조건]</code>은 고치지 않고, <code class="val">[주문서]</code>만 내 것으로 채웁니다.
+<pre class="code-block">너는 n8n의 Code 노드에 넣을 자바스크립트를 써 주는 전문가야. 나는 코딩을 모르는 사람이야.
+아래 [주문서]대로 코드를 써 줘.
+
+[지켜야 할 조건]
+1. n8n의 Code 노드에서 실행해. 언어는 JavaScript, Mode는 "Run Once for All Items"야.
+2. 앞 노드의 자료는 $input.all()로 읽어. 각 줄의 값은 그 줄의 json 안에 들어 있어.
+3. 결과는 반드시 [{ json: { ... } }, ...] 모양의 배열로 return 해 줘.
+4. 외부 라이브러리(require, import)와 인터넷 요청은 쓰지 마.
+5. 값이 비어 있거나, 숫자가 글자로 들어와도 멈추지 않게 처리해 줘.
+6. 줄마다 무슨 일을 하는지 한국어 주석을 달아 줘.
+7. 답은 Code 노드에 통째로 붙여넣을 코드 전체를 코드 블록 하나에 담아 줘. 그 아래에 "이런 자료가 들어오면 이런 결과가 나온다"를 세 줄 이내로 설명해 줘.
+
+[주문서]
+① 하고 싶은 일:
+구글 시트에서 읽은 민원 목록에서 "종류"별로 몇 건인지 세고, 전체에서 차지하는 비율도 구하고 싶어.
+
+② 들어오는 자료 견본(앞 노드 OUTPUT, 실제로는 수십 건):
+[
+  { "row_number": 2, "이름": "홍길동", "종류": "생활", "상세설명": "가로등 고장", "등록일": "2026-12-09 10:12" },
+  { "row_number": 3, "이름": "김철수", "종류": "음식물", "상세설명": "수거함 파손", "등록일": "2026-12-09 11:40" },
+  { "row_number": 4, "이름": "이영희", "종류": "생활", "상세설명": "보도블록 파손", "등록일": "2026-12-10 09:05" }
+]
+
+③ 원하는 결과 견본(종류마다 한 줄):
+[
+  { "종류": "생활", "건수": 2, "비율": 66.7 },
+  { "종류": "음식물", "건수": 1, "비율": 33.3 }
+]
+
+④ 계산 규칙·예외:
+- "종류" 칸이 비어 있으면 "미분류"로 센다.
+- 건수가 많은 순서로 정렬한다.
+- 비율은 퍼센트, 소수 첫째 자리까지 반올림한 숫자로 넣는다(% 기호 없이).</pre>
+        <p>아래와 비슷한 코드가 옵니다(변수 이름이나 주석 문장은 매번 조금씩 다릅니다).</p>
+<pre class="code-block">// 앞 노드(민원 현황 읽기)에서 넘어온 모든 줄을 가져옵니다
+const rows = $input.all();
+
+// 종류별로 건수를 셉니다
+const counts = {};
+for (const row of rows) {
+  // 종류 칸이 비어 있으면 '미분류'로 셉니다
+  const kind = String(row.json['종류'] || '').trim() || '미분류';
+  counts[kind] = (counts[kind] || 0) + 1;
+}
+
+// 전체 건수
+const total = rows.length;
+
+// 건수가 많은 순서로 정렬하고, 비율(%)을 소수 첫째 자리까지 붙입니다
+const result = Object.entries(counts)
+  .sort((a, b) =&gt; b[1] - a[1])
+  .map(([kind, count]) =&gt; ({
+    json: {
+      종류: kind,
+      건수: count,
+      비율: total ? Math.round((count / total) * 1000) / 10 : 0,
+    },
+  }));
+
+// 종류마다 한 줄씩 내보냅니다
+return result;</pre>
+        <p class="hint">ChatGPT를 쓰기 어려운 환경이라면 위 코드를 그대로 써도 됩니다. 다만 이 시간의 목적은 코드가 아니라 <b>주문하는 방법</b>입니다.</p>
+      </li>
+
+      <li><span class="step-title">Code 노드에 붙여넣고 실행하기</span>
+        <code class="val">민원 현황 읽기</code> 오른쪽 <code class="val">+</code> → <code class="val">Code</code> →
+        <code class="val">Mode</code>가 <code class="val">Run Once for All Items</code>, <code class="val">Language</code>가 <code class="val">JavaScript</code>인지 확인합니다.
+        <p>코드 칸에 미리 들어 있는 예시를 <b>전부 지우고</b>(Ctrl+A → Delete) ChatGPT의 코드 블록 내용을 붙여넣습니다.
+           노드 이름을 <code class="val">종류별 건수 세기</code>로 바꾸고 <code class="val">Execute step</code>을 누릅니다.</p>
+        <figure class="capture" id="fig-a2-3">
+          <div class="capture-cap">[그림 A2-3] <code class="val">종류별 건수 세기</code> — 왼쪽 INPUT 여러 줄이 오른쪽 OUTPUT에서 종류별 세 줄로 줄어듦</div>
+          <div class="capture-guide">촬영 안내: Code 노드 실행 후 화면. 가운데 코드, 왼쪽 INPUT(Table, 민원 여러 줄), 오른쪽 OUTPUT(Table, 종류·건수·비율 세 열)이 함께 보이게</div>
+        </figure>
+      </li>
+
+      <li><span class="step-title">오류가 나면 — 오류 문구를 그대로 보여 주기</span>
+        빨간 오류가 뜨면 당황하지 말고, 오류 문구를 <b>글자 그대로 복사</b>해 같은 채팅에 보냅니다. 내가 해석할 필요가 없습니다.
+<pre class="code-block">네가 준 코드를 n8n Code 노드에 넣고 실행했더니 아래 오류가 났어.
+
+[오류 문구]
+(여기에 n8n의 빨간 오류 문구를 그대로 붙여넣기)
+
+[실제로 들어온 자료 한 건]
+(앞 노드 OUTPUT의 JSON 한 건 — 개인정보는 가짜 값으로)
+
+원인을 한 줄로 알려 주고, 고친 코드 전체를 다시 코드 블록 하나로 줘.</pre>
+        <p class="hint">"코드 일부만 고쳐서 알려 줘"라고 하면 어디에 끼워 넣을지 몰라 더 헤맵니다. 항상 <b>코드 전체</b>를 다시 받아 통째로 바꿔 넣으세요.</p>
+      </li>
+
+      <li><span class="step-title">결과를 손으로 세어 본 값과 비교하기</span>
+        오류 없이 실행됐다고 해서 <b>맞는 것은 아닙니다.</b> 시트를 열어 <code class="val">생활</code>이 몇 줄인지 직접 세어 보고,
+        <code class="val">OUTPUT</code>의 건수와 같은지 확인합니다. 건수를 모두 더하면 시트의 전체 줄 수와 같아야 합니다.
+        <div class="note warn">
+          <b>AI가 쓴 코드는 반드시 검산합니다</b>
+          처음 한 번, 손으로 계산할 수 있는 적은 자료로 답을 맞춰 보세요. 한 번 맞는 것을 확인하면, 그 뒤로는 자료가 천 줄이 되어도 같은 방식으로 계산합니다.
+          실제 업무에 쓰기 전 이 검산을 건너뛰면 안 됩니다.
+        </div>
+      </li>
+
+      <li><span class="step-title">바꾸고 싶을 때 — 코드를 보여 주고 바꿔 달라고 하기</span>
+        요구가 바뀌면 코드를 직접 고치지 않습니다. <b>지금 쓰는 코드 전체</b>를 붙여넣고 바뀐 점만 말합니다.
+<pre class="code-block">아래는 지금 n8n Code 노드에서 잘 돌아가는 코드야.
+
+(여기에 현재 코드 전체 붙여넣기)
+
+이 코드에서 한 가지만 바꿔 줘:
+- 결과 맨 아래에 { "종류": "합계", "건수": 전체 건수, "비율": 100 } 한 줄을 더해 줘.
+
+나머지 동작은 그대로 두고, 바꾼 코드 전체를 코드 블록 하나로 줘.</pre>
+        <p>P5의 <code class="val">통계 집계</code> 코드도 설문 문항이 바뀌면 이 방법으로 고칩니다.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="sec" id="verify">
+    <h2 class="sec-title">실행하고 확인하기</h2>
+    <ul class="bullets">
+      <li><code class="val">종류별 건수 세기</code>의 OUTPUT에 <code class="val">종류</code>·<code class="val">건수</code>·<code class="val">비율</code> 세 열이 종류 수만큼의 줄로 나오면 성공</li>
+      <li>건수가 많은 종류가 맨 위에 있는지, 건수의 합이 시트의 줄 수와 같은지 확인</li>
+      <li>시트에서 한 줄의 <code class="val">종류</code>를 지우고 다시 실행 → <code class="val">미분류</code> 줄이 생기면 예외 처리도 성공(확인 뒤 되돌려 놓기)</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="when">
+    <h2 class="sec-title">Code 노드를 쓸 때와 쓰지 않을 때</h2>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>하고 싶은 일</th><th>먼저 쓸 것</th></tr></thead>
+      <tbody>
+        <tr><td>조건에 맞는 줄만 남기기</td><td><code class="val">Filter</code> 노드 (P4)</td></tr>
+        <tr><td>여러 줄을 한 덩어리로 묶기</td><td><code class="val">Aggregate</code> 노드 (P2)</td></tr>
+        <tr><td>값 하나를 살짝 바꾸기, 조건에 따라 글자 정하기</td><td>표현식 <code class="val">{{ 조건 ? A : B }}</code> (P4)</td></tr>
+        <tr><td>글을 요약·분류·작성하기</td><td>AI 노드 + <a href="prompt.html">A1</a>의 프롬프트</td></tr>
+        <tr><td><b>평균·합계·비율·순위처럼 여러 줄에 걸친 계산</b></td><td><b>Code 노드</b></td></tr>
+        <tr><td><b>날짜·시각을 규칙에 따라 계산</b>(가장 가까운 발표 시각 등)</td><td><b>Code 노드</b></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="hint">확신이 없으면 ChatGPT에 먼저 물어보세요 — "n8n에서 이런 일을 하려는데, Code 노드 없이 기본 노드로 할 수 있어?" 기본 노드로 되는 일은 기본 노드로 하는 편이 나중에 고치기 쉽습니다.</p>
+  </section>
+
+  <section class="sec" id="trouble">
+    <h2 class="sec-title">안 될 때</h2>
+    <ul class="bullets">
+      <li><b><code class="val">Code doesn't return items properly</code></b> — 결과 모양이 n8n 형식이 아님. 주문 틀의 조건 3을 다시 알려 주고 고쳐 달라고 요청</li>
+      <li><b><code class="val">Cannot read properties of undefined</code></b> — 코드가 찾는 항목 이름이 실제 자료와 다름. 6단계 방식으로 오류 문구와 실제 자료 한 건을 함께 보내기</li>
+      <li><b><code class="val">require is not defined</code> / <code class="val">Cannot find module</code></b> — 외부 라이브러리를 쓴 코드. "외부 라이브러리 없이 다시 써 줘"라고 요청</li>
+      <li><b>오류는 없는데 결과가 0건이거나 전부 미분류</b> — 항목 이름의 띄어쓰기·철자가 견본과 실제가 다름. 시트 머리글과 견본의 항목 이름을 비교</li>
+      <li><b>숫자가 <code class="val">NaN</code>으로 나옴</b> — 숫자여야 할 칸에 글자(쉼표, "원", 빈칸)가 섞임. 그 값의 실제 모양을 견본으로 보여 주고 처리해 달라고 요청</li>
+      <li><b>코드 칸에 붙였는데 이상하게 실행됨</b> — 기존 예시 코드를 지우지 않고 그 아래에 붙였을 수 있음. 전부 지우고 다시 붙여넣기</li>
+      <li><b>ChatGPT가 파이썬으로 써 줌</b> — "JavaScript로 다시 써 줘". 이 과정의 Code 노드는 모두 JavaScript</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="quiz">
+    <h2 class="sec-title">확인 문제</h2>
+    <div class="quiz-item">
+      <p class="quiz-q"><span class="qtype">객관식</span>Q1. ChatGPT에 Code 노드용 코드를 주문할 때, 결과를 원하는 모양으로 받는 데 가장 효과적인 것은?</p>
+      <ol class="quiz-choices">
+        <li>"잘 정리해 줘"라고 여러 번 강조한다</li>
+        <li>원하는 결과를 예시 한두 건으로 보여 준다</li>
+        <li>코드를 최대한 짧게 써 달라고 한다</li>
+        <li>실제 민원 자료 전체를 붙여넣는다</li>
+      </ol>
+      <details class="quiz-answer"><summary>정답 확인</summary>
+        <p class="quiz-a"><b>정답: ②</b> 들어오는 자료 견본과 원하는 결과 견본, 이 두 가지를 보여 주는 것이 긴 설명보다 정확합니다. 실제 자료 전체를 붙여넣을 필요는 없고, 개인정보가 있다면 넣어서도 안 됩니다.</p>
+      </details>
+    </div>
+    <div class="quiz-item">
+      <p class="quiz-q"><span class="qtype">객관식</span>Q2. 평균 만족도 같은 숫자를 AI 노드가 아니라 Code 노드로 계산하는 이유는?</p>
+      <ol class="quiz-choices">
+        <li>Code 노드가 더 빨라서</li>
+        <li>AI는 그럴듯하지만 틀린 숫자를 낼 수 있고, 코드는 같은 자료에 항상 같은 답을 내서</li>
+        <li>AI 노드는 숫자를 읽지 못해서</li>
+        <li>Code 노드는 무료라서</li>
+      </ol>
+      <details class="quiz-answer"><summary>정답 확인</summary>
+        <p class="quiz-a"><b>정답: ②</b> 정확해야 하는 숫자는 코드로 계산하고, AI에게는 계산이 끝난 숫자를 건네 해석과 글쓰기만 맡깁니다. P5가 바로 이 구조입니다.</p>
+      </details>
+    </div>
+    <div class="quiz-item">
+      <p class="quiz-q"><span class="qtype">단답형</span>Q3. 코드가 오류 없이 실행됐습니다. 실제 업무에 쓰기 전에 꼭 해야 할 일은 무엇인가요?</p>
+      <details class="quiz-answer"><summary>정답 확인</summary>
+        <p class="quiz-a"><b>정답:</b> 검산입니다. 손으로 계산할 수 있는 적은 자료로 실행해, 직접 센 값과 결과가 같은지 확인합니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="sec" id="challenge">
+    <h2 class="sec-title">더 해보기 (선택)</h2>
+    <p class="hint">일찍 끝난 분을 위한 선택 과제입니다.</p>
+    <ul class="bullets">
+      <li><b>합계 줄 더하기</b> — 8단계의 요청문을 그대로 보내 결과 맨 아래에 합계 줄을 붙여 보세요</li>
+      <li><b>날짜별로 세기</b> — 주문서 ①을 "등록일의 날짜별로 몇 건인지"로, ③ 결과 견본을 <code class="val">{ "날짜": "2026-12-09", "건수": 2 }</code>로 바꿔 새 코드를 받아 보세요. 견본에 <code class="val">등록일</code>의 실제 모양을 꼭 넣어야 합니다</li>
+      <li><b>P2에 끼워 넣기</b> — P2 브리핑 봇의 <code class="val">민원 현황 읽기</code>와 <code class="val">한 건으로 합치기</code> 사이에 이 Code 노드를 넣으면, AI에게 민원 원문 대신 <b>이미 계산된 종류별 건수</b>를 건넬 수 있습니다. 브리핑의 숫자가 틀릴 일이 없어집니다</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="download">
+    <h2 class="sec-title">이번 단계 워크플로우 받기</h2>
+    <p>따라오다 막혔다면 이 파일을 받아 n8n에서 불러오면 됩니다.</p>
+    <div class="note warn">
+      <b>불러온 뒤 반드시 확인하세요</b>
+      이 파일에는 자격증명이 들어 있지 않습니다. <code class="val">민원 현황 읽기</code> 노드를 열어 구글 시트 자격증명을 다시 고르고,
+      <code class="val">Document</code> 칸의 <code class="val">여기에_본인_시트_ID</code>를 본인의 민원 처리 리스트로 바꿔야 합니다.
+    </div>
+    <a class="dl" href="../downloads/guide-a2.json" download>
+      워크플로우 내려받기 <span class="dl-name">guide-a2.json</span>
+    </a>
+  </section>
+
+  <nav class="pager">
+    <a href="../day3/p4.html">← P4 엑셀 오류 찾기 (선택)</a>
+    <a href="../day3/p5.html">P5 설문조사 자동 분석 보고서 →</a>
+  </nav>
+
+</main>
+</body>
+</html>

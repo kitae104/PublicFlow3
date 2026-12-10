@@ -27,7 +27,7 @@
     </ul>
     <div class="note tip">
       <b>지금까지 배운 것을 그대로 조합합니다</b>
-      새 노드는 거의 없습니다. Google Sheets 읽기(P2) · Code 노드(코드는 붙여넣기만 하면 됩니다) · Basic LLM Chain과 OpenAI 모델(06강) · Gmail 발송(04강) · 여러 값을 한 곳에 모아두는 Set 노드(02강)까지, 지금까지 배운 노드를 실제 업무 하나로 이어 붙이는 실습입니다.
+      새 노드는 거의 없습니다. Google Sheets 읽기(P2) · Code 노드(<a href="../guide/code.html">A2</a> — 여기서는 붙여넣기만 하면 됩니다) · Basic LLM Chain과 OpenAI 모델(06강) · Gmail 발송(04강) · 여러 값을 한 곳에 모아두는 Set 노드(02강)까지, 지금까지 배운 노드를 실제 업무 하나로 이어 붙이는 실습입니다.
     </div>
   </section>
 
@@ -48,7 +48,7 @@
       <div class="capture-cap">[그림 P5-1] 완성 — 두 트리거가 <code class="val">실습 설정</code> 하나로 모이고, 그 뒤는 한 줄로 이어져 <code class="val">Gmail 보고서 발송</code>까지</div>
       <div class="capture-guide">촬영 안내: P5 완성 캔버스 전체 — 수동 실행·매주 금요일 17시가 실습 설정으로 모이고, AI 보고서 분석 아래 OpenAI Chat Model이 붙은 모습까지 보이게</div>
     </figure>
-    <p class="hint">노드 아홉 개 중 새로 보는 것은 트리거 두 개가 <code class="val">Set</code> 하나로 모이는 모양과 <code class="val">Code</code> 노드(코드는 붙여넣기만)뿐 — 나머지는 전부 배운 노드입니다.</p>
+    <p class="hint">노드 아홉 개 중 새로 보는 것은 트리거 두 개가 <code class="val">Set</code> 하나로 모이는 모양뿐 — <code class="val">Code</code> 노드는 A2에서 써 봤고, 여기서는 완성된 코드를 붙여넣기만 합니다.</p>
   </section>
 
   <section class="sec" id="steps">
@@ -334,6 +334,7 @@
         </div>
         <code class="val">응답 데이터 읽기</code> 오른쪽 <code class="val">+</code> →
         <code class="val">Code</code>. 코드 칸을 전부 지우고 아래를 붙여넣습니다.
+        <p class="hint">이 코드도 <a href="../guide/code.html">A2</a>의 주문서(자료 견본 + 결과 견본 + 규칙)로 만든 것입니다. 한 줄씩 읽지 않아도 됩니다 — 설문 문항이 바뀌면 이 코드 전체를 ChatGPT에 보여 주고 바뀐 문항만 알려 주면 됩니다.</p>
 <pre class="code-block">const days = Number($('실습 설정').first().json.reportDays) || 0;
 const cutoff = days &gt; 0 ? Date.now() - days * 24 * 60 * 60 * 1000 : null;
 
@@ -715,7 +716,7 @@ return [{ json: { emailHtml, subject } }];</pre>
   </section>
 
   <nav class="pager">
-    <a href="p4.html">← P4 엑셀 오류 찾기</a>
+    <a href="../guide/code.html">← A2 ChatGPT로 Code 노드 만들기</a>
     <a href="p6.html">P6 내 PC 폴더 공문 일괄 요약 →</a>
   </nav>
 

@@ -1,0 +1,79 @@
+{
+  "name": "[공무원] 3일차 A2 종류별 건수 세기",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a2-trigger",
+      "name": "수동 실행"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "여기에_본인_시트_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "시트1"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        220,
+        0
+      ],
+      "id": "a2-sheets",
+      "name": "민원 현황 읽기"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 앞 노드(민원 현황 읽기)에서 넘어온 모든 줄을 가져옵니다\nconst rows = $input.all();\n\n// 종류별로 건수를 셉니다\nconst counts = {};\nfor (const row of rows) {\n  // 종류 칸이 비어 있으면 '미분류'로 셉니다\n  const kind = String(row.json['종류'] || '').trim() || '미분류';\n  counts[kind] = (counts[kind] || 0) + 1;\n}\n\n// 전체 건수\nconst total = rows.length;\n\n// 건수가 많은 순서로 정렬하고, 비율(%)을 소수 첫째 자리까지 붙입니다\nconst result = Object.entries(counts)\n  .sort((a, b) => b[1] - a[1])\n  .map(([kind, count]) => ({\n    json: {\n      종류: kind,\n      건수: count,\n      비율: total ? Math.round((count / total) * 1000) / 10 : 0,\n    },\n  }));\n\n// 종류마다 한 줄씩 내보냅니다\nreturn result;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "a2-code",
+      "name": "종류별 건수 세기"
+    }
+  ],
+  "connections": {
+    "수동 실행": {
+      "main": [
+        [
+          {
+            "node": "민원 현황 읽기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "민원 현황 읽기": {
+      "main": [
+        [
+          {
+            "node": "종류별 건수 세기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

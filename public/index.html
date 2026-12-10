@@ -116,7 +116,8 @@
     <p class="panel-label">2일차</p>
     <h2 class="panel-title" id="day2-h">민원 시스템 완성과 AI 실무 프로젝트</h2>
     <p class="panel-lead">오전에는 1일차 워크플로우에 AI·분기·폼을 얹어 민원 접수 시스템을 완성하고,
-      오후에는 그 조각을 조합해 실무 자동화 네 가지를 만듭니다. 본 실습 약 5시간 20분.</p>
+      06강 뒤에는 그 프롬프트를 ChatGPT로 직접 만드는 법(A1)을 익힙니다.
+      오후에는 그 조각을 조합해 실무 자동화 세 가지를 만듭니다. 본 실습 약 5시간.</p>
     <ol class="spine">
       <li><a href="prep/openai.html">
         <span class="spine-n">S3</span>
@@ -133,6 +134,14 @@
           <span class="s">민원 내용에 맞춘 안내문 초안을 받습니다</span>
         </span>
         <span class="spine-k">OpenAI</span>
+      </a></li>
+      <li><a href="guide/prompt.html">
+        <span class="spine-n">A1</span>
+        <span class="spine-body">
+          <span class="t">ChatGPT로 n8n 프롬프트 만들기</span>
+          <span class="s">의뢰서를 채워 넣으면 바로 쓸 프롬프트가 나옵니다</span>
+        </span>
+        <span class="spine-k">ChatGPT</span>
       </a></li>
       <li><a href="day1/07.html">
         <span class="spine-n">07</span>
@@ -170,21 +179,25 @@
         <span class="s">사업 개요를 폼에 적으면 보도자료 초안과 SNS 홍보 문구 세 가지를 메일로 받습니다.</span>
         <span class="k">Form · OpenAI × 2 · Merge · Gmail</span>
       </a></li>
-      <li><a href="day3/p4.html">
-        <span class="tag">P4</span>
-        <span class="t">엑셀 오류 찾기</span>
-        <span class="s">집행내역 엑셀을 올리면 한도 초과·증빙 누락 건만 골라 AI 점검 보고서를 메일로 보냅니다.</span>
-        <span class="k">Form · Extract from File · Filter · OpenAI · Gmail</span>
-      </a></li>
-    </ul>
+      </ul>
   </section>
 
   <section class="panel" id="day3" aria-labelledby="day3-h">
     <p class="panel-label">3일차</p>
     <h2 class="panel-title" id="day3-h">내 업무에 바로 쓰는 자동화</h2>
     <p class="panel-lead">설문·공문 묶음·회의 녹음처럼 매일 만지는 자료를 다루고, 마지막에는 스스로 도구를 골라 쓰는
-      AI 업무 도우미를 만듭니다. 네 프로젝트는 서로 독립적이라 필요한 것부터 골라도 됩니다. 본 실습 약 4시간,
-      남는 시간은 내 업무 설계와 질문에 씁니다.</p>
+      AI 업무 도우미를 만듭니다. 먼저 계산이 필요한 Code 노드를 ChatGPT로 만드는 법(A2)을 익힙니다. 네 프로젝트는 서로 독립적이라 필요한 것부터 골라도 됩니다.
+      본 실습 약 4시간 25분, 남는 시간은 선택 실습 P4와 질문, 밀린 실습에 씁니다.</p>
+    <ol class="spine">
+      <li><a href="guide/code.html">
+        <span class="spine-n">A2</span>
+        <span class="spine-body">
+          <span class="t">ChatGPT로 Code 노드 만들기</span>
+          <span class="s">자료 견본과 원하는 결과를 보여 주고 계산 코드를 주문합니다</span>
+        </span>
+        <span class="spine-k">Code</span>
+      </a></li>
+    </ol>
     <ul class="projects">
       <li><a href="day3/p5.html">
         <span class="tag">P5</span>
@@ -209,6 +222,12 @@
         <span class="t">업무 도우미 AI 챗봇</span>
         <span class="s">채팅으로 물으면 AI 에이전트가 업무 안내 시트를 찾아 담당자·기한·근거까지 답합니다.</span>
         <span class="k">Chat Trigger · AI Agent · Google Sheets Tool</span>
+      </a></li>
+      <li><a href="day3/p4.html">
+        <span class="tag">P4 선택</span>
+        <span class="t">엑셀 오류 찾기</span>
+        <span class="s">집행내역 엑셀을 올리면 한도 초과·증빙 누락 건만 골라 AI 점검 보고서를 메일로 보냅니다. 시간이 남을 때 하는 선택 실습입니다.</span>
+        <span class="k">Form · Extract from File · Filter · OpenAI · Gmail</span>
       </a></li>
     </ul>
   </section>
