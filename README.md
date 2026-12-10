@@ -3,7 +3,7 @@
 코딩 경험이 없는 공무원을 대상으로 한 사흘짜리 n8n 실습 강의 자료입니다.
 n8n은 수강생 PC의 Docker에서 실행하고(`http://localhost:5678`), AI는 OpenAI(`gpt-5-mini`)를 씁니다.
 
-**https://kitae-n8n.vercel.app**
+**https://jc-n8n.vercel.app**
 
 - 1일차: 설치 키트로 n8n 설치(S1) → 01·02강 → 구글 연결 준비(S2) → 03·04·05강
 - 2일차: OpenAI 키(S3) → 06~08강으로 민원 접수 시스템 완성 → P1 공문서 요약, P2 아침 브리핑, P3 보도자료 초안, P4 엑셀 오류 찾기

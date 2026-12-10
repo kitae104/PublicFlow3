@@ -5,6 +5,7 @@
 # =====================================================================
 $ErrorActionPreference = 'Continue'
 $needReboot = $false
+$failed = $false
 
 function Title($t) { Write-Host ""; Write-Host "==== $t ====" -ForegroundColor Cyan }
 function Ok($t)    { Write-Host "  [OK] $t" -ForegroundColor Green }
@@ -33,7 +34,7 @@ if ($cs.HypervisorPresent -or $cpu.VirtualizationFirmwareEnabled) {
     Ok "가상화가 켜져 있습니다."
 } else {
     Fail "CPU 가상화가 꺼져 있는 것 같습니다."
-    Warn "강의자료의 [1단계 - BIOS에서 가상화 켜기]를 따라 설정한 뒤 다시 실행하세요."
+    Warn "강의자료 S1의 [② 가상화가 켜져 있는지 확인]을 따라 설정한 뒤 다시 실행하세요."
     Warn "(설치는 계속 진행할 수 있지만, 가상화가 꺼져 있으면 Docker가 실행되지 않습니다.)"
     $ans = Read-Host "  그래도 계속 설치할까요? (Y/N)"
     if ($ans -notmatch '^[Yy]') { exit 1 }
@@ -67,10 +68,11 @@ if (Test-Path $dockerExe) {
     Write-Host "  winget 으로 Docker Desktop 다운로드/설치 중... (약 500MB, 수 분 소요)"
     winget install -e --id Docker.DockerDesktop --accept-package-agreements --accept-source-agreements
     if (Test-Path $dockerExe) { Ok "Docker Desktop 설치 완료"; $needReboot = $true }
-    else { Fail "설치에 실패했습니다. 강의자료의 [수동 설치] 방법을 따라주세요." }
+    else { Fail "설치에 실패했습니다. 강의자료 S1의 [스크립트가 안 될 때 - 직접 설치]를 따라주세요."; $failed = $true }
 } else {
     Fail "winget 을 찾을 수 없습니다. 브라우저에서 Docker Desktop 설치 파일을 직접 받아주세요."
     Start-Process "https://www.docker.com/products/docker-desktop/"
+    $failed = $true
 }
 
 # 현재 로그인한 사용자를 docker-users 그룹에 추가 (권한 오류 방지)
@@ -86,7 +88,11 @@ try {
 
 # ---------------------------------------------------------------------
 Title "5/5  마무리"
-if ($needReboot) {
+if ($failed) {
+    Write-Host ""
+    Write-Host "  Docker Desktop 이 아직 설치되지 않았습니다." -ForegroundColor Yellow
+    Write-Host "  Docker Desktop 을 직접 설치한 뒤 이 파일(1_install.bat)을 한 번 더 실행하세요." -ForegroundColor Yellow
+} elseif ($needReboot) {
     Write-Host ""
     Write-Host "  설치가 끝났습니다. 변경 사항을 적용하려면 재부팅이 필요합니다." -ForegroundColor Green
     Write-Host "  재부팅 후 [Docker Desktop]을 한 번 실행해서 약관에 동의(Accept)하고," -ForegroundColor Green

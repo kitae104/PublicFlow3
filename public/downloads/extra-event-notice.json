@@ -16,7 +16,7 @@
             {
               "fieldLabel": "일시",
               "fieldType": "text",
-              "placeholder": "예: 12월 10일(수) 14시, 본관 3층 대회의실",
+              "placeholder": "예: 12월 10일(목) 14시, 본관 3층 대회의실",
               "requiredField": true
             },
             {

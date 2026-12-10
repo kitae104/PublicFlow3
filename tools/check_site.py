@@ -34,6 +34,10 @@ ID_IN_TAG_RE = re.compile(r'id\s*=\s*["\']([^"\']+)["\']', re.IGNORECASE)
 SCRIPT_TAG_RE = re.compile(r'<script\b', re.IGNORECASE)
 RESOURCE_TAG_RE = re.compile(r'<(link|script|img|iframe|source)\b[^>]*?/?>', re.IGNORECASE)
 EXTERNAL_URL_RE = re.compile(r'^(?:https?:)?//', re.IGNORECASE)
+# 예외: 홈(index.html)만 Pretendard 웹폰트를 CDN에서 읽는다(home.css 머리말 참고).
+ALLOWED_EXTERNAL = {
+    "public/index.html": ("https://cdn.jsdelivr.net",),
+}
 
 FIGURE_TAG_RE = re.compile(r'<figure\b[^>]*>', re.IGNORECASE)
 VALID_FIGURE_RE = re.compile(r'^<figure class="capture" id="fig-[a-z0-9][a-z0-9-]*">$')
@@ -124,6 +128,8 @@ def main() -> int:
             tag_name = tag_m.group(1).lower()
             for attr_m in ATTR_RE.finditer(tag_html):
                 val = attr_m.group(1)
+                if val.startswith(ALLOWED_EXTERNAL.get(rel, ("\0",))):
+                    continue
                 if EXTERNAL_URL_RE.match(val):
                     errors.append(f"{rel}: 외부 자원 참조 금지 -> <{tag_name}> {val}")
 

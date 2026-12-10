@@ -22,8 +22,8 @@
     <h2 class="sec-title">왜 이게 필요한가</h2>
     <ul class="bullets">
       <li>지금까지는 <b>민원 내용이 워크플로우 안에 박혀 있음</b> — 몇 번을 실행하든 항상 같은 사람의 같은 민원이 처리됨</li>
-      <li>진짜로 쓰려면 <b>민원인이 직접 입력할 창구</b>가 있어야 하고, 그 창구는 n8n에 로그인하지 않은 사람도 열 수 있어야 함</li>
-      <li>해결: 트리거를 <b>입력 폼</b>으로 교체 → 링크 하나만 있으면 누구나 제출 가능, 이 순간부터 연습이 아니라 서비스가 됨</li>
+      <li>진짜로 쓰려면 <b>민원인이 직접 입력할 창구</b>가 있어야 하고, 그 창구는 n8n 편집 화면을 몰라도 쓸 수 있는 평범한 웹 화면이어야 함</li>
+      <li>해결: 트리거를 <b>입력 폼</b>으로 교체 → 주소만 열면 편집 화면 없이 바로 제출 가능(내 PC의 n8n이라 주소는 이 PC에서만 열림), 이 순간부터 연습이 아니라 접수 창구가 됨</li>
     </ul>
     <div class="note tip">
       <b>이번 시간의 놀라운 점</b>
@@ -33,12 +33,12 @@
 
   <section class="sec" id="goal">
     <h2 class="sec-title">이번 시간에 만들 것</h2>
-    <p>지금까지 직접 실행 버튼으로 테스트하던 워크플로우를, 누구나 웹 폼으로 민원을 입력하면 자동으로 시작되도록 바꿉니다.</p>
+    <p>지금까지 직접 실행 버튼으로 테스트하던 워크플로우를, 웹 폼에 민원을 입력하면 자동으로 시작되도록 바꿉니다.</p>
     <figure class="capture" id="fig-d1-08-1">
       <div class="capture-cap">[그림 8-1] 완성 — 맨 앞이 <code class="val">민원 입력 폼</code> 하나로 교체</div>
       <div class="capture-guide">촬영 안내: 08강 완성 캔버스 전체 — 맨 앞 민원 입력 폼, AI 안내문 작성 아래 OpenAI Chat Model이 붙은 모습이 보이게</div>
     </figure>
-    <p class="hint"><code class="val">수동 실행</code>·<code class="val">샘플 민원</code> 삭제 → <code class="val">민원 입력 폼</code> 하나로. 폼에서 나가는 선은 <b>세 개</b> — <code class="val">시트에 기록</code>, <code class="val">AI 안내문 작성</code>, <code class="val">생활인가?</code></p>
+    <p class="hint"><code class="val">수동 실행</code>·<code class="val">샘플 민원</code> 삭제 → <code class="val">민원 입력 폼</code> 하나로. 폼에서 나가는 선은 <b>다섯 개</b> — <code class="val">시트에 기록</code>·<code class="val">접수 메일 보내기</code>·<code class="val">처리 마감 일정</code>·<code class="val">AI 안내문 작성</code>·<code class="val">생활인가?</code></p>
   </section>
 
   <section class="sec" id="steps">
@@ -87,7 +87,7 @@
         <code class="val">민원 입력 폼</code>으로 변경
       </li>
       <li><span class="step-title">끊어진 노드에 다시 연결하기</span>
-        <code class="val">민원 입력 폼</code> 출력점에서 <code class="val">시트에 기록</code>·<code class="val">AI 안내문 작성</code>·<code class="val">생활인가?</code> 세 곳에 다시 연결
+        <code class="val">민원 입력 폼</code> 출력점에서 <code class="val">시트에 기록</code>·<code class="val">접수 메일 보내기</code>·<code class="val">처리 마감 일정</code>·<code class="val">AI 안내문 작성</code>·<code class="val">생활인가?</code> 다섯 곳에 다시 연결 (<code class="val">샘플 민원</code>에서 나가던 선 그대로)
       </li>
     </ol>
     <div class="note tip">
@@ -116,7 +116,7 @@
     <ul class="bullets">
       <li><b>폼 화면 안 뜸</b> — 워크플로우 Publish 여부 확인, 아니면 Test URL 사용</li>
       <li><b>제출해도 아무 일 없음</b> — 왼쪽 입력점에 선 없는 노드 확인</li>
-      <li><b>일부만 동작</b> — <code class="val">시트에 기록</code> 뒤 선 확인</li>
+      <li><b>일부만 동작</b> — <code class="val">민원 입력 폼</code>에서 다섯 노드로 선이 모두 나가는지 확인</li>
       <li><b>값이 비어 들어감</b> — 폼 필드 레이블 철자가 샘플 민원과 같은지 확인</li>
       <li><b>Publish 안 됨</b> — 트리거가 Form Trigger인지 확인</li>
     </ul>
@@ -200,7 +200,7 @@
 
   <nav class="pager">
     <a href="07.html">← 07 조건에 따라 나누기</a>
-    <a href="../day2/p1.html">P1 공문서 요약 서비스 →</a>
+    <a href="../day2/p1.html">P1 공문서 요약과 기한 등록 →</a>
   </nav>
 
 </main>

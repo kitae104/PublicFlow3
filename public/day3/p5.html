@@ -15,7 +15,7 @@
 
   <header class="page-head">
     <h1>P5 설문조사 자동 분석 보고서</h1>
-    <p class="sub">설문이 쌓이면 통계와 AI 분석까지 자동으로 메일이 옵니다 — 약 60~90분</p>
+    <p class="sub">설문이 쌓이면 통계와 AI 분석까지 자동으로 메일이 옵니다 — 약 60분</p>
   </header>
 
   <section class="sec" id="why">
@@ -27,7 +27,7 @@
     </ul>
     <div class="note tip">
       <b>지금까지 배운 것을 그대로 조합합니다</b>
-      새 노드는 거의 없습니다. Google Sheets 읽기(03강) · Code 노드(코드는 붙여넣기만 하면 됩니다) · Basic LLM Chain과 OpenAI 모델(06강) · Gmail 발송(04강) · 여러 값을 한 곳에 모아두는 Set 노드(02강)까지, 지금까지 배운 노드를 실제 업무 하나로 이어 붙이는 실습입니다.
+      새 노드는 거의 없습니다. Google Sheets 읽기(P2) · Code 노드(코드는 붙여넣기만 하면 됩니다) · Basic LLM Chain과 OpenAI 모델(06강) · Gmail 발송(04강) · 여러 값을 한 곳에 모아두는 Set 노드(02강)까지, 지금까지 배운 노드를 실제 업무 하나로 이어 붙이는 실습입니다.
     </div>
   </section>
 
@@ -48,7 +48,7 @@
       <div class="capture-cap">[그림 P5-1] 완성 — 두 트리거가 <code class="val">실습 설정</code> 하나로 모이고, 그 뒤는 한 줄로 이어져 <code class="val">Gmail 보고서 발송</code>까지</div>
       <div class="capture-guide">촬영 안내: P5 완성 캔버스 전체 — 수동 실행·매주 금요일 17시가 실습 설정으로 모이고, AI 보고서 분석 아래 OpenAI Chat Model이 붙은 모습까지 보이게</div>
     </figure>
-    <p class="hint">노드 아홉 개 중 새로 보는 것은 <code class="val">Schedule Trigger</code>가 두 갈래로 <code class="val">Set</code> 하나에 모이는 모양뿐 — 나머지는 전부 배운 노드입니다.</p>
+    <p class="hint">노드 아홉 개 중 새로 보는 것은 트리거 두 개가 <code class="val">Set</code> 하나로 모이는 모양과 <code class="val">Code</code> 노드(코드는 붙여넣기만)뿐 — 나머지는 전부 배운 노드입니다.</p>
   </section>
 
   <section class="sec" id="steps">
@@ -207,7 +207,7 @@
         <p>본인이 직접 테스트 응답을 3~5개 제출합니다. 제출 후 Form 편집 화면의
            <b>응답</b> 탭을 누르면 방금 낸 응답이 집계되어 있고, 응답 탭의
            초록색 스프레드시트 아이콘을 누르면 연결된 <b>Google Sheets</b>가 열립니다.</p>
-        <p>다른 사람에게 받으려면 Form 오른쪽 위 <b>보내기</b> 버튼 →
+        <p>Form 오른쪽 위에 <b>게시</b> 버튼이 보이면 먼저 눌러야 응답을 받을 수 있습니다. 다른 사람에게 받으려면 <b>보내기</b>(또는 게시 후 링크 복사) 버튼 →
            링크 아이콘에서 URL을 복사해 카카오톡·이메일·문자 등으로 전달하면 됩니다.</p>
         <div class="note warn">
           <b>외부 응답자가 있다면 조직 제한을 확인하세요</b>
@@ -301,10 +301,10 @@
         <code class="val">+</code> → <code class="val">Google Sheets</code> →
         <code class="val">Get Row(s) in Sheet</code>. 자격증명은 03강에서 만든 것을 재사용합니다.
         <p>
-          <code class="val">Document</code> → 표현식 모드로 바꾸고 <code class="val">{{ $json.spreadsheetUrl }}</code><br>
-          <code class="val">Sheet</code> → 표현식 모드로 바꾸고 <code class="val">{{ $json.sheetName }}</code>
+          <code class="val">Document</code> → 왼쪽 선택 상자를 <code class="val">By URL</code>로 바꾼 뒤 표현식 모드로 바꾸고 <code class="val">{{ $json.spreadsheetUrl }}</code><br>
+          <code class="val">Sheet</code> → 왼쪽 선택 상자를 <code class="val">By Name</code>으로 바꾼 뒤 표현식 모드로 바꾸고 <code class="val">{{ $json.sheetName }}</code>
         </p>
-        <p>노드 이름을 <code class="val">응답 데이터 읽기</code>로 바꾸고, <code class="val">Test step</code>으로
+        <p>노드 이름을 <code class="val">응답 데이터 읽기</code>로 바꾸고, <code class="val">Execute step</code>으로
            단독 실행해봅니다. 응답 한 줄마다 아래와 비슷한 항목이 나오면 성공입니다.</p>
 <pre class="code-block">{
   "타임스탬프": "2026/09/03 오후 2:11:04",
@@ -587,7 +587,7 @@ return [{ json: { emailHtml, subject } }];</pre>
       <li>Google Form에서 테스트 응답 3~5개 입력</li>
       <li>Google Sheets에 응답이 줄마다 쌓였는지 확인</li>
       <li><code class="val">실습 설정</code> 노드에 본인 값 다섯 개 입력(<code class="val">reportDays</code>는 <code class="val">0</code>)</li>
-      <li><code class="val">응답 데이터 읽기</code> 노드만 <code class="val">Test step</code>으로 단독 실행 — 응답 줄 수만큼 항목이 나오는지 확인</li>
+      <li><code class="val">응답 데이터 읽기</code> 노드만 <code class="val">Execute step</code>으로 단독 실행 — 응답 줄 수만큼 항목이 나오는지 확인</li>
       <li><code class="val">통계 집계</code> 노드 실행 — 오류 없이 끝나는지 확인</li>
       <li>출력 결과에서 <code class="val">totalCount</code>·평균값·<code class="val">byAge</code>·<code class="val">byService</code>가 실제 응답 수와 맞는지 확인</li>
       <li><code class="val">AI 보고서 분석</code> 실행 — <code class="val">text</code>에 여섯 항목이 <code class="val">&lt;h3&gt;</code>로 구분되어 나오는지 확인</li>

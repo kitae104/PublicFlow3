@@ -40,10 +40,9 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host "  [OK] Docker 실행 중" -ForegroundColor Green
 
 Write-Host "  n8n 이미지를 내려받고 실행합니다... (처음 1회는 몇 분 걸립니다)"
-docker compose pull
 docker compose up -d
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "  [X] n8n 실행 실패. 강의자료의 [문제 해결]을 확인하세요." -ForegroundColor Red
+    Write-Host "  [X] n8n 실행 실패. 강의자료 S1의 [안 될 때]를 확인하세요." -ForegroundColor Red
     exit 1
 }
 
@@ -55,5 +54,9 @@ do {
 } while (-not $ok -and $sec -lt 120)
 
 Write-Host ""
-Write-Host "  [OK] n8n 실행 완료!  ->  http://localhost:5678" -ForegroundColor Green
+if ($ok) {
+    Write-Host "  [OK] n8n 실행 완료!  ->  http://localhost:5678" -ForegroundColor Green
+} else {
+    Write-Host "  [!]  n8n 이 아직 켜지는 중입니다. 브라우저에 화면이 안 나오면 30초 뒤 새로고침(F5) 하세요." -ForegroundColor Yellow
+}
 Start-Process "http://localhost:5678"

@@ -1,7 +1,7 @@
 공무원을 위한 n8n — 수업용 설치 키트
 =====================================
 
-강의자료: https://kitae-n8n.vercel.app  →  준비 S1 "Docker로 n8n 설치하기"
+강의자료: https://jc-n8n.vercel.app  →  준비 S1 "Docker로 n8n 설치하기"
 
 [처음 한 번]
   1_install.bat        더블클릭 → 팝업에서 [예]

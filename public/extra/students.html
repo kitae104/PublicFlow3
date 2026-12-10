@@ -26,7 +26,7 @@
       <li>해결: <b>등록은 폼이 시트에 바로 쌓고</b>, <b>공지는 폼에 제목·일시·내용만 적으면 시트 명단 전원에게 이름을 넣은 HTML 메일로 자동 발송</b></li>
     </ul>
     <div class="note">
-      <b>추가 실습입니다</b> — 1일차 과정을 마친 뒤 골라서 진행하세요. 1일차 03·04강에서 연결한 구글 시트·Gmail 자격증명이 있다고 가정합니다.
+      <b>추가 실습입니다</b> — 08강(2일차 오전)까지 마친 뒤 골라서 진행하세요. 1일차 03·04강에서 연결한 구글 시트·Gmail 자격증명이 있다고 가정합니다.
     </div>
     <div class="note tip">
       <b>새로 배우는 것</b> — 시트에 <b>쓰기만</b> 하던 1일차와 달리, 이번에는 시트를 <b>읽어와서</b> <code class="val">Loop Over Items</code>(반복) 노드로 <b>수강생 한 명씩 차례로</b> 메일을 보냅니다.
@@ -108,12 +108,12 @@
         <code class="val">수강생 리스트에 추가</code>로 바꿉니다.
         <p><code class="val">Execute workflow</code>를 누르면 폼이 새 창으로 열립니다. 본인 정보로 한 번
            등록하고 시트에 한 줄이 생기는지 확인합니다.</p>
-        <p>확인되면 오른쪽 위 <code class="val">Publish</code>를 눌러 게시합니다. 폼 트리거 노드의
-           <code class="val">Production URL</code>을 복사해 수강생에게 알려주면 누구나 등록할 수 있습니다.</p>
+        <p>확인되면 오른쪽 위 <code class="val">Publish</code>를 눌러 게시합니다. 이제 실행 버튼을 누르지 않아도 폼 트리거 노드의 <code class="val">Production URL</code>로 언제든 등록을 받습니다.</p>
         <div class="note warn">
-          <b>Test URL과 Production URL은 다릅니다</b>
-          Test URL은 편집 화면에서 실행 버튼을 누른 동안만 받습니다. 수강생에게는 반드시
-          Publish한 뒤의 <b>Production URL</b>을 알려주세요.
+          <b>이 주소는 내 PC에서만 열립니다</b>
+          n8n이 내 PC에서 돌고 있어 폼 주소가 <code class="val">http://localhost:5678/form/...</code> 형태입니다. 다른 사람의 PC나 휴대폰에서는 열리지 않으므로,
+          수업에서는 내 PC에서 두세 명을 직접 등록해 봅니다. 여러 사람에게서 직접 받으려면 P5처럼 Google Forms로 받거나 클라우드 n8n을 써야 합니다.
+          Test URL은 편집 화면에서 실행 버튼을 누른 동안만 받고, Publish한 뒤의 <b>Production URL</b>은 항상 받는다는 차이도 기억하세요.
         </div>
       </li>
     </ol>
@@ -133,7 +133,7 @@
         <p>
           <code class="val">제목</code> — Element Type <code class="val">Text</code><br>
           <code class="val">일시</code> — Element Type <code class="val">Text</code>
-          (Placeholder에 <code class="val">예: 12월 10일(수) 14시, 본관 3층 대회의실</code>)<br>
+          (Placeholder에 <code class="val">예: 12월 10일(목) 14시, 본관 3층 대회의실</code>)<br>
           <code class="val">내용</code> — Element Type <code class="val">Textarea</code>
         </p>
         <span class="hint">일시를 날짜(Date) 항목이 아닌 Text로 받는 이유는 시각과 장소까지 자유롭게 적게 하려는 것입니다.</span>
@@ -222,8 +222,8 @@
         <code class="val">수강생마다 반복</code> ·
         <code class="val">공지 메일 보내기</code>로 바꿉니다.
         <div class="note warn">
-          <b>이 폼 주소는 수강생에게 알려주면 안 됩니다</b>
-          주소를 아는 사람은 누구나 명단 전원에게 메일을 보낼 수 있습니다. 공지는 편집 화면에서
+          <b>이 워크플로우는 게시하지 않고 씁니다</b>
+          폼을 제출하는 순간 명단 전원에게 메일이 나갑니다. 나중에 클라우드처럼 밖에서도 열리는 환경으로 옮기면 주소를 아는 사람은 누구나 보낼 수 있게 되니, 공지는 편집 화면에서
           <code class="val">Execute workflow</code>를 눌러 열리는 <b>Test URL</b>로 보내고, 이 워크플로우는
           Publish하지 않는 것을 권합니다. 꼭 게시해야 한다면 폼 노드의
           <code class="val">Authentication</code>을 <code class="val">Basic Auth</code>로 바꿔 아이디·비밀번호를 걸어 두세요.
@@ -239,7 +239,7 @@
       <li><code class="val">Execute workflow</code> → 열린 폼에 아래처럼 적고 제출</li>
     </ul>
 <pre class="code-block">제목: n8n 업무 자동화 설명회
-일시: 12월 10일(수) 14시, 본관 3층 대회의실
+일시: 12월 10일(목) 14시, 본관 3층 대회의실
 내용: 반복 업무를 자동화하는 방법을 소개합니다.
       노트북을 지참해 주세요.</pre>
     <ul class="bullets">
@@ -259,7 +259,7 @@
     <ul class="bullets">
       <li><b>시트 머리글이 매핑 칸에 안 나옴</b> — 워크시트 이름이 <code class="val">수강생 리스트</code>인지, 1행에 머리글이 있는지 확인</li>
       <li><b>시트에 빈 칸으로 들어감</b> — 폼 항목 이름과 <code class="val">$json.</code> 뒤 이름의 철자가 같은지 확인</li>
-      <li><b>수강생이 폼을 열 수 없음</b> — 워크플로우 Publish 여부와, Test URL이 아닌 Production URL을 알려줬는지 확인</li>
+      <li><b>등록 폼이 열리지 않음</b> — 워크플로우 Publish 여부와, Test URL이 아닌 Production URL인지 확인. 다른 PC·휴대폰에서 <code class="val">localhost</code> 주소가 안 열리는 것은 정상</li>
       <li><b>메일이 한 통만 감</b> — <code class="val">공지 메일 보내기</code>에서 <code class="val">수강생마다 반복</code>으로 되돌아가는 선이 있는지, <code class="val">수강생 리스트 불러오기</code>의 Filters가 비어 있는지 확인</li>
       <li><b>메일이 한 통도 안 감</b> — 메일 노드가 <code class="val">done</code>이 아니라 <code class="val">loop</code> 출력에 붙어 있는지 확인</li>
       <li><b>"Invalid email address"</b> — 시트 이메일 칸에 빈 줄이나 잘못된 주소가 있는지 확인</li>
@@ -284,9 +284,9 @@
       </details>
     </div>
     <div class="quiz-item">
-      <p class="quiz-q"><span class="qtype">단답형</span>Q2. 수강생에게 알려줘야 하는 폼 주소는 Test URL과 Production URL 중 무엇인가요?</p>
+      <p class="quiz-q"><span class="qtype">단답형</span>Q2. 실행 버튼을 누르지 않아도 항상 등록을 받는 폼 주소는 Test URL과 Production URL 중 무엇인가요?</p>
       <details class="quiz-answer"><summary>정답 확인</summary>
-        <p class="quiz-a"><b>정답:</b> Production URL — 워크플로우를 Publish해야 동작합니다.</p>
+        <p class="quiz-a"><b>정답:</b> Production URL — 워크플로우를 Publish해야 동작합니다. 로컬 n8n에서는 내 PC에서만 열립니다.</p>
       </details>
     </div>
     <div class="quiz-item">

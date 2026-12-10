@@ -67,7 +67,7 @@
       <li><span class="step-title">본문 입력하기</span>
         <code class="val">Message</code> 표현식 전환 후 아래 붙여넣기
         <p>
-          <code class="val">담당팀께,</code><br><br>
+          <code class="val">{{ $json.이름 }}님, 안녕하세요.</code><br><br>
           <code class="val">아래와 같이 민원이 접수되었습니다.</code><br><br>
           <code class="val">- 접수자명: {{ $json.이름 }}</code><br>
           <code class="val">- 연락처: {{ $json.연락처 }}</code><br>
@@ -75,7 +75,7 @@
           <code class="val">- 민원 종류: {{ $json.종류 }}</code><br>
           <code class="val">- 상세 설명: {{ $json.상세설명 }}</code><br>
           <code class="val">- 등록일: {{ $now.format('yyyy년 MM월 dd일 HH시 mm분') }}</code><br><br>
-          <code class="val">내용 확인 후 신속한 처리 바랍니다.</code><br><br>
+          <code class="val">담당자가 확인한 뒤 처리 결과를 안내해 드리겠습니다.</code><br><br>
           <code class="val">감사합니다.</code>
         </p>
         <figure class="capture" id="fig-d1-04-2">

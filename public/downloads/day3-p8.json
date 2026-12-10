@@ -68,6 +68,7 @@
     },
     {
       "parameters": {
+        "descriptionType": "manual",
         "toolDescription": "구청 업무안내 표(업무·담당부서·담당자·내선·처리기한·근거·안내문)를 읽어 옵니다. 업무에 관한 질문에 답하기 전에 항상 이 도구로 표를 조회하세요.",
         "operation": "read",
         "documentId": {

@@ -1,7 +1,7 @@
 """3일차 P8 실습용 가상 '업무안내' 표 생성.
 
-출력: public/downloads/day3-p8-guide.xlsx (openpyxl 이 있을 때)
-      public/downloads/day3-p8-guide.csv  (openpyxl 이 없을 때, UTF-8 BOM 포함)
+출력: public/downloads/day3-p8-guide.csv  (배포본, UTF-8 BOM 포함 — 항상 만든다)
+      public/downloads/day3-p8-guide.xlsx (--xlsx 를 붙이고 openpyxl 이 있을 때만 추가로)
 
 AI 챗봇(업무 도우미)이 도구로 조회할 구청 업무 안내표다.
 부서·담당자·내선·근거는 모두 가상이며 실제 기관·인물·법령 조항과 무관하다.
@@ -100,12 +100,15 @@ def write_csv(out: Path) -> None:
 
 def main() -> int:
     DOWNLOADS.mkdir(parents=True, exist_ok=True)
+    out = DOWNLOADS / "day3-p8-guide.csv"  # 강의 페이지가 내려받게 하는 배포본
+    write_csv(out)
+    print(f"저장: {out} ({len(ROWS)}행)")
+    if "--xlsx" not in sys.argv[1:]:
+        return 0
     try:
         import openpyxl  # noqa: F401
     except ImportError:
-        out = DOWNLOADS / "day3-p8-guide.csv"
-        write_csv(out)
-        print(f"openpyxl 없음 → CSV로 저장: {out} ({len(ROWS)}행)")
+        print("openpyxl 없음 → xlsx 는 건너뜀")
         return 0
     out = DOWNLOADS / "day3-p8-guide.xlsx"
     write_xlsx(out)

@@ -108,8 +108,8 @@ volumes:
 
 ### P3 보도자료 초안 작성기 (2일차, 40분)
 
-`보도자료 입력 폼`(사업명·일시·장소·대상·핵심 내용·담당부서·연락처) → `보도자료 작성`(Basic LLM Chain + OpenAI)
-→ `SNS 홍보 문구`(Basic LLM Chain + OpenAI, 폼에서 부챗살) → `한 건으로 합치기`(Merge, combine by position)
+`보도자료 입력 폼`(사업명·일시·장소·대상·핵심내용·담당부서·연락처) → `보도자료 작성`(Basic LLM Chain + OpenAI)
+→ `SNS 홍보 문구`(Basic LLM Chain + OpenAI, 폼에서 부챗살) → `두 결과 합치기`(Merge, combine by position)
 → `검토 메일`(Gmail, 본인 주소). 새 개념: 한 입력에서 AI 두 개를 나란히 돌리고 Merge로 모으기.
 
 ### P6 내 PC 폴더 공문 일괄 요약 (3일차, 50분)
