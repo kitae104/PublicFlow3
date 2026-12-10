@@ -1,0 +1,7 @@
+# tools/ 스크립트용 파이썬 패키지 (사이트 자체는 빌드 도구가 필요 없다)
+#   pip install -r tools/requirements.txt
+#   python -m playwright install chromium     # build_pdf.py 가 쓰는 브라우저
+openpyxl      # make_p3_sample.py, make_p8_sample.py
+playwright    # build_pdf.py
+pypdf         # build_pdf.py
+pymupdf       # build_pdf.py

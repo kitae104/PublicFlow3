@@ -10,7 +10,7 @@ HTML을 직접 고칠 필요는 없습니다.
 3. 아래 명령을 실행한다.
 
 ```
-cd "D:/Github/n8n_WS/PublicFlow"
+cd 저장소_폴더   # 예: E:/Github/N8N_WS/PublicFlow3 (PC마다 다름)
 python tools/apply_captures.py
 ```
 
@@ -19,7 +19,7 @@ python tools/apply_captures.py
 ## 저장 위치
 
 ```
-D:\Github\n8n_WS\PublicFlow\public\assets\img\
+저장소_폴더\public\assets\img\
 ```
 
 이 폴더 하나에만 넣으면 됩니다. 하위 폴더를 만들지 마세요.
@@ -51,7 +51,7 @@ fig-d1-01-2.png
 2. 아래 명령을 실행합니다.
 
 ```
-cd "D:/Github/n8n_WS/PublicFlow"
+cd 저장소_폴더   # 예: E:/Github/N8N_WS/PublicFlow3 (PC마다 다름)
 python tools/apply_captures.py
 ```
 

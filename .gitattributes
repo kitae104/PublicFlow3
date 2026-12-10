@@ -1,3 +1,12 @@
+# 어느 PC에서 받아도 저장소 안은 LF로 통일 (PC별 autocrlf 설정 차이로 생기는 가짜 변경 방지)
+* text=auto
+
 *.bat text eol=crlf
 *.ps1 text eol=crlf
 setup-kit/README.txt text eol=crlf
+
+*.png binary
+*.pdf binary
+*.zip binary
+*.xlsx binary
+*.wav binary
