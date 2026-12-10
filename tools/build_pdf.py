@@ -19,9 +19,9 @@ ORDER = [
     ("Day 1", ["prep/docker.html", "day1/01.html", "day1/02.html", "prep/google.html",
                "day1/03.html", "day1/04.html", "day1/05.html"]),
     ("Day 2", ["prep/openai.html", "day1/06.html", "guide/prompt.html", "day1/07.html", "day1/08.html",
-               "day2/p1.html", "day2/p2.html", "day2/p3.html"]),
+               "day2/p1.html", "day2/p2.html", "day2/p3.html", "day3/p4.html"]),
     ("Day 3", ["guide/code.html"] + [f"day3/p{i}.html" for i in range(5, 9)]),
-    ("부록", ["day3/p4.html", "extra/students.html", "extra/weather.html", "wrapup/my-workflow.html",
+    ("부록", ["extra/students.html", "extra/weather.html", "wrapup/my-workflow.html",
              "roadmap.html", "troubleshoot.html"]),
 ]
 
