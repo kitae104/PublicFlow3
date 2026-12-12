@@ -7,6 +7,7 @@
 <title>P3 보도자료 초안 작성기 — 공무원을 위한 n8n</title>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/lecture.css">
+<link rel="stylesheet" href="../assets/motion.css">
 </head>
 <body class="lecture-mode">
 <main class="wrap">
@@ -38,6 +39,27 @@
       <b>AI 초안은 그대로 배포하지 않습니다</b>
       AI는 그럴듯한 문장을 지어낼 수 있습니다. 날짜·장소·숫자·연락처·인용문은 <b>반드시 사람이 원래 자료와 대조</b>하고, 결재를 거친 뒤 배포하세요.
     </div>
+<div class="motion">
+<div class="motion-head"><span>갈라졌다가 다시 모입니다</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
+<div class="m-flow">
+<div class="m-start"><div class="m-box t1"><b>📝 보도자료 입력 폼</b><small>한 번만 입력</small></div></div>
+<div class="m-branches">
+<div class="m-chain">
+  <span class="m-arrow t2" aria-hidden="true"></span>
+  <div class="m-box t2"><b>보도자료 작성</b><small>AI</small></div>
+</div>
+<div class="m-chain">
+  <span class="m-arrow t2" aria-hidden="true"></span>
+  <div class="m-box t2"><b>SNS 홍보 문구</b><small>AI</small></div>
+</div>
+</div>
+</div>
+<div class="m-chain">
+  <div class="m-box new t4"><b>두 결과 합치기</b><small>Merge — 둘 다 끝날 때까지 기다림</small></div>
+  <span class="m-arrow t6" aria-hidden="true"></span>
+  <div class="m-box t6"><b>✉ 검토 메일 한 통</b></div>
+</div>
+</div>
     <figure class="capture" id="fig-d2-p3n-1">
       <div class="capture-cap">[그림 P3-1] 완성 — 폼에서 두 갈래로 나뉜 AI가 <code class="val">두 결과 합치기</code>에서 다시 만나 <code class="val">검토 메일</code>로 이어짐</div>
       <div class="capture-guide">촬영 안내: 여섯 노드와 아래 모델 두 개가 모두 초록 체크인 실행 후 캔버스 전체를 한 화면에</div>
@@ -188,10 +210,18 @@
 ========== SNS 홍보 문구 ==========
 {{ $('SNS 홍보 문구').first().json.text }}</pre>
         <p><code class="val">Add option</code> → <code class="val">Append n8n Attribution</code> 끄기</p>
-        <div class="note">
-          <b>왜 <code class="val">{{ $json.text }}</code>가 아니라 노드 이름으로 부르나?</b>
-          <p>두 AI 결과는 둘 다 이름이 <code class="val">text</code>입니다. Merge가 둘을 한 건으로 합치면 같은 이름이 부딪혀 <b>한쪽 글만 남습니다</b>(기본 설정은 Input 2 쪽).</p>
-          <p>그래서 Merge는 "둘 다 끝날 때까지 기다렸다가 한 번만 넘겨 주는" 역할만 맡기고, 글은 <code class="val">$('보도자료 작성')</code> · <code class="val">$('SNS 홍보 문구')</code>처럼 <b>노드 이름으로 콕 집어</b> 꺼냅니다. 각 노드는 한 번만 실행되므로 <code class="val">.first()</code>(첫 번째 결과)로 부릅니다.</p>
+        <div class="note explain">
+          <b>새 표기 <code class="val">$('노드 이름')</code> — <code class="val">$json</code>과 무엇이 다른가요?</b>
+          <div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th></th><th><code class="val">$json.text</code></th><th><code class="val">$('보도자료 작성').first().json.text</code></th></tr></thead>
+            <tbody>
+              <tr><th>어디서 가져오나</th><td><b>바로 앞</b> 노드</td><td><b>이름을 적은</b> 노드 (몇 칸 앞이어도 됨)</td></tr>
+              <tr><th>말로 하면</th><td>"방금 받은 서류의 text"</td><td>"'보도자료 작성' 담당자가 만든 서류의 text"</td></tr>
+              <tr><th>언제 쓰나</th><td>앞 노드 값이면 충분할 때</td><td>필요한 값이 바로 앞에 없거나, 이름이 겹칠 때</td></tr>
+            </tbody>
+          </table></div>
+          <p><code class="val">.first()</code>는 "그 노드의 첫 번째 결과", <code class="val">.json</code>은 "그 안의 자료"라는 뜻입니다. <code class="val">$json</code>은 이 긴 말을 <b>바로 앞 노드에 한해</b> 줄여 쓴 것이라고 보면 됩니다.</p>
+          <p><b>여기서 필요한 이유:</b> 두 AI 결과는 이름이 둘 다 <code class="val">text</code>라서, Merge가 하나로 합치면 <b>한쪽 글만 남습니다</b>(기본 설정은 Input 2 쪽). 그래서 Merge는 "둘 다 끝날 때까지 기다리기"만 맡기고, 글은 노드 이름으로 콕 집어 꺼냅니다.</p>
         </div>
       </li>
 

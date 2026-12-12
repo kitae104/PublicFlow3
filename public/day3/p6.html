@@ -7,6 +7,7 @@
 <title>P6 내 PC 폴더 공문 일괄 요약 — 공무원을 위한 n8n</title>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/lecture.css">
+<link rel="stylesheet" href="../assets/motion.css">
 </head>
 <body class="lecture-mode">
 <main class="wrap">
@@ -53,6 +54,18 @@
       <code class="val">2_start_n8n.bat</code>으로 n8n을 켜고 <code class="val">http://localhost:5678</code>에 들어가 있는지 확인하세요.
       OpenAI 자격증명(<code class="val">OpenAI account</code>)은 2일차에 만든 것을 그대로 씁니다.
     </div>
+<div class="motion">
+<div class="motion-head"><span>폴더의 공문 4건 → 엑셀 1개</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
+<div class="m-chain">
+  <div class="m-box t1"><b>📁 inbox 폴더</b><span class="m-row">doc1.pdf</span><span class="m-row">doc2.pdf</span><span class="m-row">doc3.pdf</span><span class="m-row">doc4.pdf</span></div>
+  <span class="m-arrow t2" aria-hidden="true"></span>
+  <div class="m-box t2"><b>파일마다 반복</b><small>4건 모두 글자 추출 → AI가 네 값 뽑기</small></div>
+  <span class="m-arrow t4" aria-hidden="true"></span>
+  <div class="m-box new t4"><b>엑셀 파일 만들기</b><small>Convert to XLSX — 4건을 1개로</small></div>
+  <span class="m-arrow t6" aria-hidden="true"></span>
+  <div class="m-box t6"><b>📊 공문요약.xlsx</b><small>같은 폴더에 저장</small></div>
+</div>
+</div>
     <figure class="capture" id="fig-d3-p6-1">
       <div class="capture-cap">[그림 P6-1] 완성 — 일곱 노드가 한 줄로 이어지고 <code class="val">공문 정보 추출</code> 아래에 <code class="val">OpenAI Chat Model</code>이 매달린 모습</div>
       <div class="capture-guide">촬영 안내: 완성된 P6 캔버스 전체를 실행이 끝난 상태(각 노드에 초록 체크와 "4 items" 표시)로 찍기</div>
@@ -141,11 +154,17 @@
           <code class="val">제출기한</code> → <code class="val">{{ $json.output.제출기한 }}</code><br>
           <code class="val">핵심요약</code> → <code class="val">{{ $json.output.핵심요약 }}</code>
         </p>
-        <div class="note">
-          <b>파일명은 왜 앞 노드에서 가져오나요?</b>
-          AI 노드를 거치면 파일 정보는 사라지고 <code class="val">output</code>만 남습니다. 그래서 처음 파일을 읽은
-          <code class="val">공문 PDF 읽기</code> 노드를 이름으로 불러 <b>같은 줄(항목)</b>의 파일 이름을 꺼냅니다.
-          <code class="val">.item</code>이 "지금 처리 중인 바로 그 파일"을 뜻합니다.
+        <div class="note explain">
+          <b>파일명은 왜 <code class="val">$json</code>이 아닌가요? — 새 표기 <code class="val">.item</code></b>
+          <p>AI 노드를 거치면 바로 앞 자료(<code class="val">$json</code>)에는 <code class="val">output</code>만 남고 파일 정보는 사라집니다. 그래서 처음 파일을 읽은 <code class="val">공문 PDF 읽기</code> 노드를 이름으로 부릅니다.</p>
+          <div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th>표기</th><th>가져오는 것</th></tr></thead>
+            <tbody>
+              <tr><td><code class="val">$json.output.문서제목</code></td><td>바로 앞 노드가 지금 넘겨준 자료</td></tr>
+              <tr><td><code class="val">$('공문 PDF 읽기').item</code></td><td>이름을 적은 노드에서, <b>지금 처리 중인 것과 같은 줄</b></td></tr>
+              <tr><td><code class="val">$('…').first()</code></td><td>(P3) 언제나 첫 번째 줄 — 여기서 쓰면 네 줄 모두 첫 파일 이름이 됩니다</td></tr>
+            </tbody>
+          </table></div>
         </div>
         <span class="hint">노드 이름은 작은따옴표 안에 <b>한 글자도 다르지 않게</b> 적어야 합니다. 3단계에서 이름을 <code class="val">공문 PDF 읽기</code>로 바꿔 두었는지 확인하세요.</span>
         <figure class="capture" id="fig-d3-p6-5">

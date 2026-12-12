@@ -7,6 +7,7 @@
 <title>P7 회의 녹음 → 회의록 자동 작성 — 공무원을 위한 n8n</title>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/lecture.css">
+<link rel="stylesheet" href="../assets/motion.css">
 </head>
 <body class="lecture-mode">
 <main class="wrap">
@@ -58,6 +59,28 @@
       <b>준비물</b>
       OpenAI 자격증명(<code class="val">OpenAI account</code>), Gmail 자격증명, 1일차 03강의 구글 시트. 시트에는 이번에 탭을 하나 더 만듭니다(7단계).
     </div>
+<div class="motion">
+<div class="motion-head"><span>녹음 파일이 회의록과 할 일이 됩니다</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
+<div class="m-flow">
+<div class="m-start"><div class="m-box t1"><b>🎙 녹음 → 받아쓰기</b><small>음성이 글자(text)로</small></div></div>
+<div class="m-branches">
+<div class="m-chain">
+  <span class="m-arrow t2" aria-hidden="true"></span>
+  <div class="m-box t2"><b>회의록 정리</b><small>AI</small></div>
+  <span class="m-arrow t3" aria-hidden="true"></span>
+  <div class="m-box t3"><b>✉ 회의록 메일</b></div>
+</div>
+<div class="m-chain">
+  <span class="m-arrow t4" aria-hidden="true"></span>
+  <div class="m-box t4"><b>할 일 추출</b><small>AI</small></div>
+  <span class="m-arrow t5" aria-hidden="true"></span>
+  <div class="m-box t5"><b>할 일 나누기</b></div>
+  <span class="m-arrow t6" aria-hidden="true"></span>
+  <div class="m-box t6"><b>📄 할 일 시트</b></div>
+</div>
+</div>
+</div>
+</div>
     <figure class="capture" id="fig-d3-p7-1">
       <div class="capture-cap">[그림 P7-1] 완성 — <code class="val">음성 받아쓰기</code>에서 선이 두 갈래로 나뉘고, AI 노드 두 개 아래에 각각 <code class="val">OpenAI Chat Model</code>이 매달린 모습</div>
       <div class="capture-guide">촬영 안내: 완성된 P7 캔버스 전체를 실행이 끝난 상태로. 위 갈래(회의록 정리→회의록 메일)와 아래 갈래(할 일 추출→할 일 나누기→할 일 시트 기록, "4 items" 표시)가 모두 보이게</div>
@@ -202,6 +225,16 @@
           P6의 <code class="val">Convert to File</code>은 여러 줄 → 하나로 <b>모았고</b>, <code class="val">Split Out</code>은 하나 안의 목록 → 여러 줄로 <b>나눕니다</b>.
           줄이 나뉘면 다음 시트 노드가 줄마다 한 번씩 돌아 행이 네 개 생깁니다.
         </div>
+<div class="motion">
+<div class="motion-head"><span>Split Out — 목록 하나를 여러 줄로 (예)</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
+<div class="m-chain">
+  <div class="m-box t1"><b>넣기 전: 1건</b><span class="m-row">할일목록: [ 음향 업체 계약, 홍보물 시안, 예산 확인 ]</span></div>
+  <span class="m-arrow t3" aria-hidden="true"></span>
+  <div class="m-box new t3"><b>Split Out</b></div>
+  <span class="m-arrow t5" aria-hidden="true"></span>
+  <div class="m-box t5"><b>넣은 후: 3건</b><small>줄마다 시트에 한 행</small><span class="m-row">① 음향 업체 계약</span><span class="m-row">② 홍보물 시안</span><span class="m-row">③ 예산 확인</span></div>
+</div>
+</div>
         <figure class="capture" id="fig-d3-p7-5">
           <div class="capture-cap">[그림 P7-5] <code class="val">할 일 나누기</code> — INPUT 1 item, OUTPUT 4 items(Table 보기)</div>
           <div class="capture-guide">촬영 안내: Split Out 설정창. Fields To Split Out에 output.할일목록, 오른쪽 OUTPUT Table에 할일·담당자·기한 세 열 네 줄이 보이게</div>

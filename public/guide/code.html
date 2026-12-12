@@ -7,6 +7,7 @@
 <title>A2 ChatGPT로 Code 노드 만들기 — 공무원을 위한 n8n</title>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/lecture.css">
+<link rel="stylesheet" href="../assets/motion.css">
 </head>
 <body class="lecture-mode">
 <main class="wrap">
@@ -35,6 +36,18 @@
   <section class="sec" id="goal">
     <h2 class="sec-title">이번 시간에 만들 것</h2>
     <p>1일차부터 쌓아 온 <b>민원 처리 리스트</b> 시트를 읽어 <b>종류별 건수와 비율</b>을 계산하는 Code 노드를, ChatGPT에 주문해서 만듭니다.</p>
+<div class="motion">
+<div class="motion-head"><span>코드를 '주문'해서 만듭니다</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
+<div class="m-chain">
+  <div class="m-box t1"><b>자료 견본 + 원하는 결과</b><span class="m-row">생활 / 생활 / 대형</span></div>
+  <span class="m-arrow t3" aria-hidden="true"></span>
+  <div class="m-box new t3"><b>ChatGPT</b><small>코드를 써 줌</small></div>
+  <span class="m-arrow t4" aria-hidden="true"></span>
+  <div class="m-box t4"><b>Code 노드</b><small>붙여넣고 실행</small></div>
+  <span class="m-arrow t6" aria-hidden="true"></span>
+  <div class="m-box t6"><b>결과 (손으로 세어 확인)</b><span class="m-row">생활 2건 · 66.7%</span><span class="m-row">대형 1건 · 33.3%</span></div>
+</div>
+</div>
     <figure class="capture" id="fig-a2-1">
       <div class="capture-cap">[그림 A2-1] 완성 — <code class="val">수동 실행</code> → <code class="val">민원 현황 읽기</code> → <code class="val">종류별 건수 세기</code></div>
       <div class="capture-guide">촬영 안내: 세 노드가 일직선인 캔버스 전체, 실행 후 초록 체크와 선 위의 항목 수(예: 7 items → 3 items)가 보이게</div>

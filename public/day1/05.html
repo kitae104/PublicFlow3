@@ -7,6 +7,7 @@
 <title>05 캘린더 일정 자동 생성 — 공무원을 위한 n8n</title>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/lecture.css">
+<link rel="stylesheet" href="../assets/motion.css">
 </head>
 <body class="lecture-mode">
 <main class="wrap">
@@ -64,6 +65,16 @@
       </li>
       <li><span class="step-title">일정 제목(Summary) 추가하기</span>
         <code class="val">Additional Fields</code> <code class="val">+</code> → <code class="val">Summary</code> → 표현식 전환 → <code class="val">민원 처리 마감 - {{ $json.이름 }}</code>
+<div class="motion">
+<div class="motion-head"><span>$now.plus(3,'days') — 날짜 계산을 맡깁니다</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
+<div class="m-chain">
+  <div class="m-box t1"><b>지금 ($now)</b><small>예</small><span class="m-row">12월 30일 (수)</span></div>
+  <span class="m-arrow t3" aria-hidden="true"></span>
+  <div class="m-box new t3"><b>.plus(3,'days')</b><small>3일 더하기 — 해가 바뀌어도 정확</small></div>
+  <span class="m-arrow t5" aria-hidden="true"></span>
+  <div class="m-box t5"><b>📅 캘린더</b><span class="m-row hit">1월 2일 (토)</span><span class="m-row">민원 처리 마감 - 김기태</span></div>
+</div>
+</div>
         <figure class="capture" id="fig-d1-05-2">
           <div class="capture-cap">[그림 5-2] 설정을 마친 Google Calendar 노드</div>
           <img src="../assets/img/fig-d1-05-2.png" alt="여기까지 설정을 마친 Google Calendar 노드">

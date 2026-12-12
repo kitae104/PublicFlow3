@@ -1,0 +1,104 @@
+/* 움직이는 설명 그림 (CSS 전용, <script> 없음)
+   원칙: 기본 모습 = 최종 상태. 움직임은 화면에서만 덧입힙니다.
+   그래서 인쇄·교재 PDF·'동작 줄이기' 설정에서는 완성된 그림이 그대로 보입니다.
+   .t1~.t7 = 한 주기(12초) 안에서 나타나는 순서. */
+
+.motion {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  padding: .9rem 1rem 1rem;
+  margin: 1rem 0;
+  line-height: 1.45;
+}
+.motion-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-bottom: .8rem; font-weight: 700; }
+.motion-pause { display: none; font-size: .8em; font-weight: 400; color: var(--muted); cursor: pointer; }
+
+.m-box {
+  border: 2px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  padding: .55rem .75rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.m-box > b { display: block; }
+.m-box small { display: block; color: var(--muted); font-size: .8em; }
+.m-box.new { border-color: var(--brand); }
+.m-tag { display: inline-block; font-size: .72em; font-weight: 700; padding: 0 .45rem; border-radius: 999px; background: var(--brand-soft); color: var(--brand-ink); }
+
+/* 연결선: 점이 왼쪽에서 오른쪽으로 흐릅니다 */
+.m-wire { position: relative; align-self: center; height: 2px; background: var(--line-2); }
+.m-wire::before { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left-color: var(--line-2); border-right: 0; }
+.m-wire::after { content: ""; position: absolute; top: -4px; left: 100%; width: 10px; height: 10px; margin-left: -10px; border-radius: 50%; background: var(--brand); opacity: 0; }
+
+/* 흐름도: 시작 → 두 갈래 */
+.m-flow { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2.4fr); align-items: center; }
+.m-branches { display: grid; gap: .7rem; }
+.m-branch { display: grid; grid-template-columns: 2.5rem minmax(0,1fr) 2.5rem minmax(0,1fr); align-items: stretch; }
+
+/* 일렬 흐름: 상자 → 상자 (자리가 모자라면 다음 줄로) */
+.m-chain { display: flex; flex-wrap: wrap; align-items: stretch; gap: .5rem .4rem; }
+.m-chain > .m-box { flex: 1 1 6.5rem; }
+.m-arrow { align-self: center; color: var(--brand); font-weight: 700; }
+.m-arrow::before { content: "→"; }
+.m-row { display: block; font-size: .85em; margin-top: .15rem; overflow-wrap: anywhere; }
+.m-row.hit { background: var(--brand-soft); border-radius: 4px; padding: 0 .25rem; }
+.m-branches > .m-chain { flex-wrap: nowrap; }
+.m-flow + .m-chain { margin-top: .7rem; }
+
+/* 전 → 후 비교 */
+.m-compare { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .8rem; }
+.m-col { display: grid; gap: .5rem; align-content: start; }
+.m-col > h4 { margin: 0; font-size: .92em; color: var(--muted); }
+.m-col.after > h4 { color: var(--brand-ink); }
+
+/* 표현식 → 실제 값 */
+.m-expr { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .8rem; }
+.m-line { margin: .15rem 0; font-size: .92em; }
+.m-line code { font-size: .92em; }
+.m-val { background: var(--brand-soft); color: var(--brand-ink); font-weight: 700; border-radius: 4px; padding: 0 .25rem; }
+.m-src { grid-column: 1 / -1; }
+
+/* 휴대폰 화면: 세로로 쌓되, 갈래마다 왼쪽 선으로 묶어 '둘 다 샘플 민원에서 나감'을 보입니다.
+   screen 한정 — 인쇄 폭도 46rem 보다 좁아서 그냥 두면 PDF 에도 적용됩니다. */
+@media screen and (max-width: 46rem) {
+  .m-compare, .m-expr, .m-flow { grid-template-columns: minmax(0,1fr); }
+  .m-branches { margin: .6rem 0 0 1rem; }
+  .m-branch { grid-template-columns: 1.5rem minmax(0,1fr); gap: .4rem 0; }
+  .m-chain, .m-branches > .m-chain { flex-direction: column; }
+  .m-chain > .m-box { flex: none; }
+  .m-arrow::before { content: "↓"; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .motion-pause { display: inline-block; }
+  .motion:has(.motion-pause input:checked) *,
+  .motion:has(.motion-pause input:checked) *::after { animation-play-state: paused !important; }
+
+  .motion .t1 { animation: m-t1 12s infinite; }
+  .motion .t2 { animation: m-t2 12s infinite; }
+  .motion .t3 { animation: m-t3 12s infinite; }
+  .motion .t4 { animation: m-t4 12s infinite; }
+  .motion .t5 { animation: m-t5 12s infinite; }
+  .motion .t6 { animation: m-t6 12s infinite; }
+  .motion .t7 { animation: m-t7 12s infinite; }
+  .motion .m-wire.w1::after { animation: m-dot1 12s linear infinite; }
+  .motion .m-wire.w2::after { animation: m-dot2 12s linear infinite; }
+}
+@keyframes m-t1 { 0%, 3%  { opacity: .12; transform: translateY(6px); } 8%, 96%  { opacity: 1; transform: none; } 100% { opacity: .12; } }
+@keyframes m-t2 { 0%, 14% { opacity: .12; transform: translateY(6px); } 20%, 96% { opacity: 1; transform: none; } 100% { opacity: .12; } }
+@keyframes m-t3 { 0%, 26% { opacity: .12; transform: translateY(6px); } 32%, 96% { opacity: 1; transform: none; } 100% { opacity: .12; } }
+@keyframes m-t4 { 0%, 38% { opacity: .12; transform: translateY(6px); } 44%, 96% { opacity: 1; transform: none; } 100% { opacity: .12; } }
+@keyframes m-t5 { 0%, 49% { opacity: .12; transform: translateY(6px); } 55%, 96% { opacity: 1; transform: none; } 100% { opacity: .12; } }
+@keyframes m-t6 { 0%, 60% { opacity: .12; transform: translateY(6px); } 66%, 96% { opacity: 1; transform: none; } 100% { opacity: .12; } }
+@keyframes m-t7 { 0%, 70% { opacity: .12; transform: translateY(6px); } 76%, 96% { opacity: 1; transform: none; } 100% { opacity: .12; } }
+@keyframes m-dot1 { 0%, 9%  { left: 0; margin-left: 0; opacity: 0; } 10% { opacity: 1; } 22% { left: 100%; margin-left: -10px; opacity: 1; } 23%, 100% { opacity: 0; } }
+@keyframes m-dot2 { 0%, 33% { left: 0; margin-left: 0; opacity: 0; } 34% { opacity: 1; } 48% { left: 100%; margin-left: -10px; opacity: 1; } 49%, 100% { opacity: 0; } }
+
+@media print {
+  .motion { break-inside: avoid; font-size: 9pt; padding: .4rem .6rem; margin: .5rem 0; }
+  .motion-head { margin-bottom: .4rem; }
+  .motion .m-box { padding: .25rem .45rem; }
+  .motion code { font-size: 8pt; }
+}

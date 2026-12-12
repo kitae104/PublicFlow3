@@ -7,6 +7,7 @@
 <title>P5 설문조사 자동 분석 보고서 — 공무원을 위한 n8n</title>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/lecture.css">
+<link rel="stylesheet" href="../assets/motion.css">
 </head>
 <body class="lecture-mode">
 <main class="wrap">
@@ -44,6 +45,22 @@
       앞 실습에서 만든 자격증명을 그대로 재사용합니다. 아직이라면
       <a href="../prep/google.html">구글 클라우드 연결 준비</a>와 <a href="../prep/openai.html#key">OpenAI API 키 만들기</a>를 먼저 마치세요.
     </div>
+<div class="motion">
+<div class="motion-head"><span>계산은 Code, 해석은 AI</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
+<div class="m-chain">
+  <div class="m-box t1"><b>⏰ 금요일 17시 / 수동</b></div>
+  <span class="m-arrow t2" aria-hidden="true"></span>
+  <div class="m-box t2"><b>응답 읽기</b><small>구글 시트</small></div>
+  <span class="m-arrow t3" aria-hidden="true"></span>
+  <div class="m-box t3"><b>통계 집계</b><small>Code — 평균·비율</small></div>
+  <span class="m-arrow t4" aria-hidden="true"></span>
+  <div class="m-box t4"><b>AI 보고서 분석</b><small>의견 해석</small></div>
+  <span class="m-arrow t5" aria-hidden="true"></span>
+  <div class="m-box t5"><b>HTML 보고서</b><small>Code</small></div>
+  <span class="m-arrow t6" aria-hidden="true"></span>
+  <div class="m-box t6"><b>✉ Gmail 발송</b></div>
+</div>
+</div>
     <figure class="capture" id="fig-d2-p4-1">
       <div class="capture-cap">[그림 P5-1] 완성 — 두 트리거가 <code class="val">실습 설정</code> 하나로 모이고, 그 뒤는 한 줄로 이어져 <code class="val">Gmail 보고서 발송</code>까지</div>
       <div class="capture-guide">촬영 안내: P5 완성 캔버스 전체 — 수동 실행·매주 금요일 17시가 실습 설정으로 모이고, AI 보고서 분석 아래 OpenAI Chat Model이 붙은 모습까지 보이게</div>

@@ -290,6 +290,14 @@ code.val {
 
 ol.steps .note { margin: .85rem 0; }
 
+/* 처음 나오는 표기·개념을 푸는 추가 설명 — 회색 대신 노란 바탕 */
+.note.explain { background: #fff3a8; border-color: #e0b000; border-left-color: #d39b00; color: #111; }
+.note.explain b, .note.explain th, .note.explain td { color: #111; }
+.note.explain code.val { background: #fff; border-color: #d9b43a; color: #111; }
+.note.explain table.tbl th, .note.explain table.tbl td,
+.note.explain table.tbl tbody tr:nth-child(even) td { background: #fffdf0; border-color: #d9b43a; }
+.note.explain ul.bullets > li::before { background: #111; }
+
 /* ── 캡처 ──────────────────────────────────────────────── */
 figure.capture { margin: 1.4rem 0; }
 

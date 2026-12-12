@@ -7,6 +7,7 @@
 <title>01 첫 워크플로우 — 공무원을 위한 n8n</title>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/lecture.css">
+<link rel="stylesheet" href="../assets/motion.css">
 </head>
 <body class="lecture-mode">
 <main class="wrap">
@@ -74,6 +75,18 @@
   <section class="sec" id="goal">
     <h2 class="sec-title">이번 시간에 만들 것</h2>
     <p><code class="val">실행</code> 버튼을 누르면 <code class="val">인사말</code>이라는 값이 만들어지는, 가장 단순한 워크플로우를 만듭니다.</p>
+<div class="motion">
+<div class="motion-head"><span>버튼 한 번에 일어나는 일</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
+<div class="m-chain">
+  <div class="m-box t1"><b>▶ 실행 버튼</b><small>내가 누름</small></div>
+  <span class="m-arrow t2" aria-hidden="true"></span>
+  <div class="m-box t2"><b>수동 실행</b><small>트리거 = 시작 신호</small></div>
+  <span class="m-arrow t4" aria-hidden="true"></span>
+  <div class="m-box new t4"><b>값 만들기</b><small>Edit Fields (Set)</small></div>
+  <span class="m-arrow t6" aria-hidden="true"></span>
+  <div class="m-box t6"><b>결과</b><span class="m-row">인사말: <span class="m-val">안녕하세요, 홍길동님</span></span></div>
+</div>
+</div>
     <figure class="capture" id="fig-d1-01-1">
       <div class="capture-cap">[그림 1-1] 완성 — <code class="val">수동 실행</code> → <code class="val">값 만들기</code></div>
       <img src="../assets/img/fig-d1-01-1.png" alt="완성된 모습">

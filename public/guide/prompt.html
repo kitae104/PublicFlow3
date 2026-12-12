@@ -7,6 +7,7 @@
 <title>A1 ChatGPT로 n8n 프롬프트 만들기 — 공무원을 위한 n8n</title>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/lecture.css">
+<link rel="stylesheet" href="../assets/motion.css">
 </head>
 <body class="lecture-mode">
 <main class="wrap">
@@ -36,6 +37,20 @@
     <h2 class="sec-title">이번 시간에 만들 것</h2>
     <p>06강에서 붙여넣었던 <code class="val">AI 안내문 작성</code>의 프롬프트를, 이번에는 <b>의뢰서를 채워 ChatGPT로 직접 만들어</b> 바꿔 넣습니다.
        새 노드는 없습니다. 워크플로우는 06강 그대로 두고 프롬프트 칸의 글만 바뀝니다.</p>
+<div class="motion">
+<div class="motion-head"><span>프롬프트를 '주문'해서 만듭니다</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
+<div class="m-chain">
+  <div class="m-box t1"><b>📝 의뢰서 여덟 칸</b><small>내가 아는 업무 설명</small></div>
+  <span class="m-arrow t3" aria-hidden="true"></span>
+  <div class="m-box new t3"><b>ChatGPT</b><small>주문 틀 + 의뢰서</small></div>
+  <span class="m-arrow t4" aria-hidden="true"></span>
+  <div class="m-box t4"><b>프롬프트</b><small><code>{{ $json.종류 }}</code> 같은 빈칸 포함</small></div>
+  <span class="m-arrow t5" aria-hidden="true"></span>
+  <div class="m-box t5"><b>n8n에 붙여넣기</b><small>실행 → 결과 확인</small></div>
+  <span class="m-arrow t6" aria-hidden="true"></span>
+  <div class="m-box t6"><b>↺ 고쳐 달라고 하기</b><small>같은 채팅에서</small></div>
+</div>
+</div>
     <figure class="capture" id="fig-a1-1">
       <div class="capture-cap">[그림 A1-1] 왼쪽 ChatGPT에서 만든 프롬프트를 오른쪽 n8n <code class="val">AI 안내문 작성</code>에 붙여넣는 흐름</div>
       <div class="capture-guide">촬영 안내: 브라우저 창 두 개를 나란히 — 왼쪽은 ChatGPT가 코드 블록으로 프롬프트를 답한 화면, 오른쪽은 n8n Basic LLM Chain의 Prompt 칸</div>

@@ -7,6 +7,7 @@
 <title>03 구글 시트에 자동 기록 — 공무원을 위한 n8n</title>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/lecture.css">
+<link rel="stylesheet" href="../assets/motion.css">
 </head>
 <body class="lecture-mode">
 <main class="wrap">
@@ -41,6 +42,16 @@
       <b>구글 계정과 시트 필요</b>
       준비물 ① 구글 계정, 시트 준비를 먼저 확인하세요(<a href="../prep/day1.html#google-account">준비물</a>).
     </div>
+<div class="motion">
+<div class="motion-head"><span>접수하면 시트에 한 줄이 생깁니다</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
+<div class="m-chain">
+  <div class="m-box t1"><b>샘플 민원</b><span class="m-row">이름: 김기태</span><span class="m-row">종류: 생활</span><span class="m-row">상세설명: 쓰레기 무단 투기</span></div>
+  <span class="m-arrow t3" aria-hidden="true"></span>
+  <div class="m-box new t3"><b>시트에 기록</b><small>Google Sheets 노드 — 사람 대신 옮겨 적기</small></div>
+  <span class="m-arrow t5" aria-hidden="true"></span>
+  <div class="m-box t5"><b>📄 구글 시트</b><span class="m-row">이름 | 종류 | 등록일</span><span class="m-row hit">김기태 | 생활 | 2026-12-12</span></div>
+</div>
+</div>
     <figure class="capture" id="fig-d1-03-1">
       <div class="capture-cap">[그림 3-1] 완성 — <code class="val">수동 실행</code> → <code class="val">샘플 민원</code> → <code class="val">시트에 기록</code></div>
       <img src="../assets/img/fig-d1-03-1.png" alt="완성된 모습">

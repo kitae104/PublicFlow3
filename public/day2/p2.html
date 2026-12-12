@@ -7,6 +7,7 @@
 <title>P2 매일 아침 민원 브리핑 봇 — 공무원을 위한 n8n</title>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/lecture.css">
+<link rel="stylesheet" href="../assets/motion.css">
 </head>
 <body class="lecture-mode">
 <main class="wrap">
@@ -39,6 +40,20 @@
       <b>민원 시트에 민원이 몇 건 쌓여 있어야 함</b>
       비어 있다면 08강 워크플로우를 두세 번 실행하거나 시트에 직접 몇 줄 입력하세요.
     </div>
+<div class="motion">
+<div class="motion-head"><span>아침 9시, 혼자 움직입니다</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
+<div class="m-chain">
+  <div class="m-box t1"><b>⏰ 매일 아침 9시</b><small>아무도 누르지 않음</small></div>
+  <span class="m-arrow t2" aria-hidden="true"></span>
+  <div class="m-box t2"><b>민원 현황 읽기</b><small>구글 시트</small></div>
+  <span class="m-arrow t3" aria-hidden="true"></span>
+  <div class="m-box t3"><b>한 건으로 합치기</b><small>Aggregate</small></div>
+  <span class="m-arrow t4" aria-hidden="true"></span>
+  <div class="m-box t4"><b>AI 브리핑 작성</b></div>
+  <span class="m-arrow t5" aria-hidden="true"></span>
+  <div class="m-box t5"><b>✉ 메일 + 💬 텔레그램</b></div>
+</div>
+</div>
     <figure class="capture" id="fig-d2-p2-1">
       <div class="capture-cap">[그림 P2-1] 완성 — 시각 트리거로 시작해 마지막 <code class="val">AI 브리핑 작성</code>에서 두 갈래로 갈라짐</div>
       <div class="capture-guide">촬영 안내: P2 완성 캔버스 전체 — 매일 아침 9시 → 민원 현황 읽기 → 한 건으로 합치기 → AI 브리핑 작성(아래 OpenAI Chat Model) → 브리핑 메일·텔레그램 알림 두 갈래</div>
@@ -78,6 +93,16 @@
           <b>이 노드를 빼면 브리핑이 수십 통 날아옴</b>
           시트 읽기는 한 줄씩 따로 내보냄 → 이 노드가 흩어진 건들을 하나로 묶어야 AI가 한 번만 실행됨
         </div>
+<div class="motion">
+<div class="motion-head"><span>Aggregate — 여러 줄을 한 덩어리로</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
+<div class="m-chain">
+  <div class="m-box t1"><b>넣기 전: 3건 (예)</b><small>AI가 3번 실행 → 브리핑 3통</small><span class="m-row">① 생활</span><span class="m-row">② 음식물</span><span class="m-row">③ 대형</span></div>
+  <span class="m-arrow t3" aria-hidden="true"></span>
+  <div class="m-box new t3"><b>Aggregate</b></div>
+  <span class="m-arrow t5" aria-hidden="true"></span>
+  <div class="m-box t5"><b>넣은 후: 1건</b><small>AI가 1번 실행 → 브리핑 1통</small><span class="m-row">data: [ ①, ②, ③ ]</span></div>
+</div>
+</div>
         <figure class="capture" id="fig-d2-p2-3">
           <div class="capture-cap">[그림 P2-3] 합치기 전과 후 — 왼쪽 INPUT은 <code class="val">7 items</code>, 오른쪽 OUTPUT은 <code class="val">1 item</code></div>
           <img src="../assets/img/fig-d2-p2-3.png" alt="합치기 전 7 items, 합친 후 1 item">
