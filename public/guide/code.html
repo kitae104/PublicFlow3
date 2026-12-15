@@ -16,7 +16,7 @@
 
   <header class="page-head">
     <h1>A2 ChatGPT로 Code 노드 만들기</h1>
-    <p class="sub">자바스크립트를 몰라도 됩니다 — 견본 자료와 원하는 결과를 보여 주고 코드를 주문합니다 — 약 25분</p>
+    <p class="sub">자바스크립트를 몰라도 됩니다 — 견본 자료와 원하는 결과를 보여 주고 코드를 주문합니다</p>
   </header>
 
   <section class="sec" id="why">
@@ -39,18 +39,19 @@
 <div class="motion">
 <div class="motion-head"><span>코드를 '주문'해서 만듭니다</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
 <div class="m-chain">
-  <div class="m-box t1"><b>자료 견본 + 원하는 결과</b><span class="m-row">생활 / 생활 / 대형</span></div>
+  <div class="m-box event t1"><b>자료 견본 + 원하는 결과</b><span class="m-row">생활 / 생활 / 대형</span></div>
   <span class="m-arrow t3" aria-hidden="true"></span>
-  <div class="m-box new t3"><b>ChatGPT</b><small>코드를 써 줌</small></div>
+  <div class="m-box event new t3"><b>ChatGPT</b><small>코드를 써 줌</small></div>
   <span class="m-arrow t4" aria-hidden="true"></span>
-  <div class="m-box t4"><b>Code 노드</b><small>붙여넣고 실행</small></div>
+  <div class="m-box node t4"><img class="m-icon" src="../assets/img/nodes/code.svg" alt="" width="52" height="52"><b>Code 노드</b><small>붙여넣고 실행</small></div>
   <span class="m-arrow t6" aria-hidden="true"></span>
-  <div class="m-box t6"><b>결과 (손으로 세어 확인)</b><span class="m-row">생활 2건 · 66.7%</span><span class="m-row">대형 1건 · 33.3%</span></div>
+  <div class="m-box event t6"><b>결과 (손으로 세어 확인)</b><span class="m-row">생활 2건 · 66.7%</span><span class="m-row">대형 1건 · 33.3%</span></div>
 </div>
+<p class="m-legend">아이콘이 있는 <b>실선 상자</b> = n8n 노드 · <b>점선 상자</b> = 노드가 아닌 동작과 결과</p>
 </div>
     <figure class="capture" id="fig-a2-1">
       <div class="capture-cap">[그림 A2-1] 완성 — <code class="val">수동 실행</code> → <code class="val">민원 현황 읽기</code> → <code class="val">종류별 건수 세기</code></div>
-      <div class="capture-guide">촬영 안내: 세 노드가 일직선인 캔버스 전체, 실행 후 초록 체크와 선 위의 항목 수(예: 7 items → 3 items)가 보이게</div>
+      <div class="capture-guide">촬영 안내: 세 노드가 일직선인 캔버스 전체, 실행 후 초록 체크와 선 위의 항목 수(예: 7 items → 3 items)가 보이게<br><b>저장 파일명:</b> <code class="val">fig-a2-1.png</code></div>
     </figure>
     <div class="tbl-wrap">
     <table class="tbl">
@@ -120,7 +121,7 @@
         </div>
         <figure class="capture" id="fig-a2-2">
           <div class="capture-cap">[그림 A2-2] <code class="val">민원 현황 읽기</code>의 OUTPUT을 <code class="val">JSON</code> 보기로 바꾼 화면</div>
-          <div class="capture-guide">촬영 안내: Google Sheets 노드 실행 후 OUTPUT 패널, 보기 전환(Schema·Table·JSON)에서 JSON이 선택된 상태. JSON 버튼에 빨간 상자, 개인정보는 가림</div>
+          <div class="capture-guide">촬영 안내: Google Sheets 노드 실행 후 OUTPUT 패널, 보기 전환(Schema·Table·JSON)에서 JSON이 선택된 상태. JSON 버튼에 빨간 상자, 개인정보는 가림<br><b>저장 파일명:</b> <code class="val">fig-a2-2.png</code></div>
         </figure>
       </li>
 
@@ -213,7 +214,7 @@ return result;</pre>
            노드 이름을 <code class="val">종류별 건수 세기</code>로 바꾸고 <code class="val">Execute step</code>을 누릅니다.</p>
         <figure class="capture" id="fig-a2-3">
           <div class="capture-cap">[그림 A2-3] <code class="val">종류별 건수 세기</code> — 왼쪽 INPUT 여러 줄이 오른쪽 OUTPUT에서 종류별 세 줄로 줄어듦</div>
-          <div class="capture-guide">촬영 안내: Code 노드 실행 후 화면. 가운데 코드, 왼쪽 INPUT(Table, 민원 여러 줄), 오른쪽 OUTPUT(Table, 종류·건수·비율 세 열)이 함께 보이게</div>
+          <div class="capture-guide">촬영 안내: Code 노드 실행 후 화면. 가운데 코드, 왼쪽 INPUT(Table, 민원 여러 줄), 오른쪽 OUTPUT(Table, 종류·건수·비율 세 열)이 함께 보이게<br><b>저장 파일명:</b> <code class="val">fig-a2-3.png</code></div>
         </figure>
       </li>
 

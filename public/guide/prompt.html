@@ -16,7 +16,7 @@
 
   <header class="page-head">
     <h1>A1 ChatGPT로 n8n 프롬프트 만들기</h1>
-    <p class="sub">의뢰서 여덟 칸을 채워 ChatGPT에 넣으면, n8n에 그대로 붙여넣을 프롬프트가 나옵니다 — 약 30분</p>
+    <p class="sub">의뢰서 여덟 칸을 채워 ChatGPT에 넣으면, n8n에 그대로 붙여넣을 프롬프트가 나옵니다</p>
   </header>
 
   <section class="sec" id="why">
@@ -40,20 +40,20 @@
 <div class="motion">
 <div class="motion-head"><span>프롬프트를 '주문'해서 만듭니다</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
 <div class="m-chain">
-  <div class="m-box t1"><b>📝 의뢰서 여덟 칸</b><small>내가 아는 업무 설명</small></div>
+  <div class="m-box event t1"><b>📝 의뢰서 여덟 칸</b><small>내가 아는 업무 설명</small></div>
   <span class="m-arrow t3" aria-hidden="true"></span>
-  <div class="m-box new t3"><b>ChatGPT</b><small>주문 틀 + 의뢰서</small></div>
+  <div class="m-box event new t3"><b>ChatGPT</b><small>주문 틀 + 의뢰서</small></div>
   <span class="m-arrow t4" aria-hidden="true"></span>
-  <div class="m-box t4"><b>프롬프트</b><small><code>{{ $json.종류 }}</code> 같은 빈칸 포함</small></div>
+  <div class="m-box event t4"><b>프롬프트</b><small><code>{{ $json.종류 }}</code> 같은 빈칸 포함</small></div>
   <span class="m-arrow t5" aria-hidden="true"></span>
-  <div class="m-box t5"><b>n8n에 붙여넣기</b><small>실행 → 결과 확인</small></div>
+  <div class="m-box event t5"><b>n8n에 붙여넣기</b><small>실행 → 결과 확인</small></div>
   <span class="m-arrow t6" aria-hidden="true"></span>
-  <div class="m-box t6"><b>↺ 고쳐 달라고 하기</b><small>같은 채팅에서</small></div>
+  <div class="m-box event t6"><b>↺ 고쳐 달라고 하기</b><small>같은 채팅에서</small></div>
 </div>
 </div>
     <figure class="capture" id="fig-a1-1">
       <div class="capture-cap">[그림 A1-1] 왼쪽 ChatGPT에서 만든 프롬프트를 오른쪽 n8n <code class="val">AI 안내문 작성</code>에 붙여넣는 흐름</div>
-      <div class="capture-guide">촬영 안내: 브라우저 창 두 개를 나란히 — 왼쪽은 ChatGPT가 코드 블록으로 프롬프트를 답한 화면, 오른쪽은 n8n Basic LLM Chain의 Prompt 칸</div>
+      <div class="capture-guide">촬영 안내: 브라우저 창 두 개를 나란히 — 왼쪽은 ChatGPT가 코드 블록으로 프롬프트를 답한 화면, 오른쪽은 n8n Basic LLM Chain의 Prompt 칸<br><b>저장 파일명:</b> <code class="val">fig-a1-1.png</code></div>
     </figure>
     <div class="tbl-wrap">
     <table class="tbl">
@@ -157,7 +157,7 @@
 - 상세 설명: {{ $json.상세설명 }}</pre>
         <figure class="capture" id="fig-a1-2">
           <div class="capture-cap">[그림 A1-2] 주문 틀과 의뢰서를 넣어 보낸 ChatGPT 화면 — 답이 코드 블록 하나로 옴</div>
-          <div class="capture-guide">촬영 안내: ChatGPT 새 채팅에 주문 틀을 보낸 직후, 코드 블록으로 프롬프트가 답으로 온 화면. 코드 블록 오른쪽 위 복사 버튼에 빨간 상자</div>
+          <div class="capture-guide">촬영 안내: ChatGPT 새 채팅에 주문 틀을 보낸 직후, 코드 블록으로 프롬프트가 답으로 온 화면. 코드 블록 오른쪽 위 복사 버튼에 빨간 상자<br><b>저장 파일명:</b> <code class="val">fig-a1-2.png</code></div>
         </figure>
         <p>잠시 뒤 아래와 비슷한 프롬프트가 코드 블록에 담겨 옵니다(문장은 매번 조금씩 다릅니다).</p>
 <pre class="code-block">[역할]
@@ -203,7 +203,7 @@
         </div>
         <figure class="capture" id="fig-a1-3">
           <div class="capture-cap">[그림 A1-3] 붙여넣은 프롬프트 — 표현식이 초록색이고 아래 미리보기에 실제 값이 보임</div>
-          <div class="capture-guide">촬영 안내: AI 안내문 작성 노드의 Prompt 칸에 새 프롬프트를 붙여넣은 화면. [자료] 부분의 초록색 표현식과 칸 아래 미리보기가 함께 보이게</div>
+          <div class="capture-guide">촬영 안내: AI 안내문 작성 노드의 Prompt 칸에 새 프롬프트를 붙여넣은 화면. [자료] 부분의 초록색 표현식과 칸 아래 미리보기가 함께 보이게<br><b>저장 파일명:</b> <code class="val">fig-a1-3.png</code></div>
         </figure>
       </li>
 

@@ -62,20 +62,22 @@
 <div class="motion">
 <div class="motion-head"><span>이번에 만들 자동화</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
 <div class="m-chain">
-  <div class="m-box t1"><b>📊 집행내역 엑셀</b><small>폼으로 올리기</small></div>
+  <div class="m-box node trigger t1"><img class="m-icon" src="../assets/img/nodes/form.svg" alt="" width="52" height="52"><b>집행내역 엑셀</b><small>폼으로 올리기</small></div>
   <span class="m-arrow t2" aria-hidden="true"></span>
-  <div class="m-box t2"><b>점검 결과 표시</b></div>
+  <div class="m-box node t2"><img class="m-icon" src="../assets/img/nodes/edit-fields.svg" alt="" width="52" height="52"><b>점검 결과 표시</b></div>
   <span class="m-arrow t3" aria-hidden="true"></span>
-  <div class="m-box t3"><b>오류만 남기기</b></div>
+  <div class="m-box node t3"><img class="m-icon" src="../assets/img/nodes/filter.svg" alt="" width="52" height="52"><b>오류만 남기기</b></div>
   <span class="m-arrow t4" aria-hidden="true"></span>
-  <div class="m-box t4"><b>AI 점검 보고서</b></div>
+  <div class="m-box node t4"><img class="m-icon" src="../assets/img/nodes/chain.svg" alt="" width="52" height="52"><b>AI 점검 보고서</b></div>
   <span class="m-arrow t5" aria-hidden="true"></span>
-  <div class="m-box t5"><b>✉ 점검 메일</b></div>
+  <div class="m-box node t5"><img class="m-icon" src="../assets/img/nodes/gmail.svg" alt="" width="52" height="52"><b>점검 메일</b></div>
 </div>
+<p class="m-legend">아이콘이 있는 <b>실선 상자</b> = n8n 노드 · <b>점선 상자</b> = 노드가 아닌 동작과 결과</p>
 </div>
     <figure class="capture" id="fig-d2-p3-1">
       <div class="capture-cap">[그림 P4-1] 완성 — 일곱 노드가 일직선, 아래에 OpenAI 모델이 붙은 모습</div>
-      <div class="capture-guide">촬영 안내: P4 완성 캔버스 전체 — 엑셀 업로드 폼부터 점검 메일까지 일곱 노드 일직선, AI 점검 보고서 아래 OpenAI Chat Model이 붙은 모습</div>
+      <!-- 촬영 안내: P4 완성 캔버스 전체 — 엑셀 업로드 폼부터 점검 메일까지 일곱 노드 일직선, AI 점검 보고서 아래 OpenAI Chat Model이 붙은 모습<br><b>저장 파일명:</b> <code class="val">fig-d2-p3-1.png</code> -->
+      <img src="../assets/img/fig-d2-p3-1.png" alt="완성 — 일곱 노드가 일직선, 아래에 OpenAI 모델이 붙은 모습">
     </figure>
   </section>
 
@@ -89,7 +91,7 @@
            <code class="val">항목</code> · <code class="val">금액</code> ·
            <code class="val">증빙번호</code>. 이 <b>첫 줄의 이름</b>이 n8n에서 그대로
            항목 이름이 됩니다.</p>
-        <span class="hint">눈으로 오류를 찾아보고 싶다면 5분만 시도해 보세요. 45줄에서
+        <span class="hint">눈으로 오류를 찾아보고 싶다면 잠깐 시도해 보세요. 45줄에서
         몇 건이나 찾을 수 있는지 — 그 숫자를 기억해 두었다가 워크플로우 결과와
         비교하면 재미있습니다.</span>
       </li>
@@ -188,12 +190,13 @@
 <div class="motion">
 <div class="motion-head"><span>Filter — 조건에 맞는 줄만 남깁니다</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
 <div class="m-chain">
-  <div class="m-box t1"><b>넣기 전 (예: 3줄)</b><span class="m-row">45,000원 · 정상</span><span class="m-row hit">130,000원 · 한도 초과</span><span class="m-row hit">증빙 없음 · 증빙 누락</span></div>
+  <div class="m-box event t1"><b>넣기 전 (예: 3줄)</b><span class="m-row">45,000원 · 정상</span><span class="m-row hit">130,000원 · 한도 초과</span><span class="m-row hit">증빙 없음 · 증빙 누락</span></div>
   <span class="m-arrow t3" aria-hidden="true"></span>
-  <div class="m-box new t3"><b>Filter</b><small>점검결과 ≠ 정상</small></div>
+  <div class="m-box node new t3"><img class="m-icon" src="../assets/img/nodes/filter.svg" alt="" width="52" height="52"><b>Filter</b><small>점검결과 ≠ 정상</small></div>
   <span class="m-arrow t5" aria-hidden="true"></span>
-  <div class="m-box t5"><b>넣은 후 (2줄)</b><span class="m-row hit">130,000원 · 한도 초과</span><span class="m-row hit">증빙 없음 · 증빙 누락</span></div>
+  <div class="m-box event t5"><b>넣은 후 (2줄)</b><span class="m-row hit">130,000원 · 한도 초과</span><span class="m-row hit">증빙 없음 · 증빙 누락</span></div>
 </div>
+<p class="m-legend">아이콘이 있는 <b>실선 상자</b> = n8n 노드 · <b>점선 상자</b> = 노드가 아닌 동작과 결과</p>
 </div>
         <div class="note">
           <b>Filter와 IF의 차이</b>
@@ -237,15 +240,16 @@
         <p>이어서 노드 아래의 <code class="val">Model</code> 자리 <code class="val">+</code>를 눌러
            <code class="val">OpenAI Chat Model</code>을 달고, 자격증명 <code class="val">OpenAI account</code>를 고른 뒤
            <code class="val">Model</code>이 <code class="val">gpt-5-mini</code>인지 <b>확인합니다</b>. 06강에서 한 것과 같습니다.
-           보고서가 길어 답이 오기까지 5~20초쯤 걸릴 수 있습니다.</p>
-        <div class="note explain">
-          <b>프롬프트 속 표현식 세 개 — <code class="val">.all()</code>이 새로 나옵니다</b>
+           보고서가 길어 답이 오기까지 시간이 걸릴 수 있습니다.</p>
+        <div class="note">
+          <b>프롬프트 속 표현식 세 개</b>
           <ul class="bullets">
-            <li><code class="val">{{ $json.data.length }}</code> — <b>바로 앞</b> 노드가 묶은 목록에 든 의심 건의 수</li>
-            <li><code class="val">{{ $('엑셀 읽기').all().length }}</code> — <b>'엑셀 읽기'</b> 노드가 만든 전체 줄 수(45). <code class="val">$json</code>에는 걸러진 건만 있어서, 거르기 전 노드를 이름으로 부릅니다</li>
+            <li><code class="val">{{ $json.data.length }}</code> — 앞에서 묶은 목록에 든 의심 건의 수</li>
+            <li><code class="val">{{ $('엑셀 읽기').all().length }}</code> — 엑셀 읽기 노드가 만든
+                <b>전체 줄 수</b>(45). <code class="val">$('노드 이름')</code>은 몇 칸 앞 노드를 이름으로 부르는 문법인데, 한 건이 아니라
+                <b>전부</b>를 가져오므로 <code class="val">.item</code> 대신 <code class="val">.all()</code>을 씁니다.</li>
             <li><code class="val">{{ JSON.stringify($json.data) }}</code> — 의심 건 목록 전체를 글자로 바꿔 AI에게 전달</li>
           </ul>
-          <p>P3의 <code class="val">.first()</code>는 <b>첫 번째 한 건</b>, 여기의 <code class="val">.all()</code>은 <b>전부</b>입니다. 건수를 세려면 전부가 필요합니다.</p>
         </div>
         <span class="hint">"목록에 없는 내용은 지어내지 않습니다"는 AI가 없는 건을 만들어 내는 것을
         막으려는 문장입니다. 점검 보고서처럼 <b>숫자와 사실이 중요한 글</b>에서는 꼭 넣으세요.</span>

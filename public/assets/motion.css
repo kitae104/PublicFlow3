@@ -6,12 +6,29 @@
 .motion {
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--paper-2);
+  background: #dbeefd;          /* 파스텔 하늘색 */
+  border-color: #a9d3f2;
   padding: .9rem 1rem 1rem;
   margin: 1rem 0;
   line-height: 1.45;
 }
+/* 어두운 화면에서는 글자가 밝으므로 짙은 남청색 바탕 */
+@media screen and (prefers-color-scheme: dark) { .motion { background: #17304a; border-color: #2f5578; } }
+.motion-pause, .m-compare .m-col:not(.after) > h4 { color: var(--ink-2) !important; }
 .motion-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-bottom: .8rem; font-weight: 700; }
+/* 그림 제목 뱃지: 하늘색 바탕에서 잘 보이는 진한 파랑 + 흰 글자.
+   print-color-adjust: 배경 인쇄를 꺼도 흰 글자가 사라지지 않게 합니다. */
+.motion-head { align-items: center; }
+.motion-head > span {
+  display: inline-block;
+  padding: .3rem 1rem;
+  border-radius: 999px;
+  background: #0b5394;
+  color: #fff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+@media screen and (prefers-color-scheme: dark) { .motion-head > span { background: #9fd2ff; color: #0b2239; } }
 .motion-pause { display: none; font-size: .8em; font-weight: 400; color: var(--muted); cursor: pointer; }
 
 .m-box {
@@ -25,6 +42,18 @@
 .m-box > b { display: block; }
 .m-box small { display: block; color: var(--muted); font-size: .8em; }
 .m-box.new { border-color: var(--brand); }
+/* 노드(n8n 에 실제로 놓는 부품)와 노드가 아닌 것(동작·결과)을 모양으로 구분 */
+.m-box.node, .m-chain > .m-box.event { text-align: center; }
+.m-box.node { border-style: solid; }
+.m-box.event { border-style: dashed; background: transparent; border-radius: 24px; padding-inline: 1.1rem; }
+.m-chain > .m-box.event { align-self: center; }
+.m-icons { display: flex; justify-content: center; gap: .4rem; }
+.m-icons > .m-icon { margin-inline: 0; }
+.m-kind { display: block; font-size: .72em; font-weight: 700; color: var(--muted); }
+/* n8n 캔버스의 노드 모양: 흰 타일 + 아이콘, 트리거는 왼쪽이 둥급니다 */
+.m-icon { display: block; margin: .1rem auto .35rem; width: 52px; height: 52px; box-sizing: border-box; padding: 11px; background: #fff; border: 2px solid #c9ccd3; border-radius: 9px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.trigger > .m-icon { border-radius: 26px 9px 9px 26px; }
+.m-legend { margin: .7rem 0 0; font-size: .8em; color: var(--ink-2); }
 .m-tag { display: inline-block; font-size: .72em; font-weight: 700; padding: 0 .45rem; border-radius: 999px; background: var(--brand-soft); color: var(--brand-ink); }
 
 /* 연결선: 점이 왼쪽에서 오른쪽으로 흐릅니다 */

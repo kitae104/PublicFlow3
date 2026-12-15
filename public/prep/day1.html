@@ -15,21 +15,22 @@
 
   <header class="page-head">
     <h1>1일차 준비물</h1>
-    <p class="sub">구글 계정·시트를 만들고, 가능하면 Docker 설치까지 미리 해 옵니다 — 약 40분(+설치 30분)</p>
+    <p class="sub">구글 계정·시트를 만들고 n8n을 설치합니다 — 모두 수업 현장에서 함께 합니다</p>
   </header>
 
   <section class="sec" id="summary">
     <h2 class="sec-title">무엇을, 왜 준비하나요</h2>
     <p>이 과정은 <b>내 PC에 설치한 n8n</b>에 구글 서비스(시트·지메일·캘린더)와 OpenAI의 AI 모델을 연결하며 진행합니다.
-       아래를 미리 해 두면 첫날 설치에 쓰는 시간을 실습에 쓸 수 있습니다.</p>
+       <b>미리 준비할 필요는 없습니다.</b>
+       설치를 포함한 모든 실습은 현장에서 함께 직접 하면서 진행합니다.</p>
     <ol class="steps">
       <li><span class="step-title">구글 계정</span>
-        개인 Gmail 권장. <span class="hint">3일 내내 같은 계정을 씁니다 — 아래 ①</span></li>
+        이 과정용 새 계정을 만듭니다. <span class="hint">3일 내내 같은 계정을 씁니다 — 아래 ①</span></li>
       <li><span class="step-title">구글 시트 준비</span>
         <span class="hint">03강부터 사용합니다 — 아래 "구글 시트 준비"</span></li>
-      <li><span class="step-title">Docker로 n8n 설치 (가능하면 미리)</span>
-        <span class="hint">1일차 첫 시간에 함께 하지만, 내려받기·재부팅이 있어 집에서 해 오면 훨씬 여유롭습니다 — <a href="docker.html">S1 Docker로 n8n 설치하기</a></span></li>
-      <li><span class="step-title">구글 연결 준비 (선택, 미리 해도 됨)</span>
+      <li><span class="step-title">Docker로 n8n 설치</span>
+        <span class="hint">1일차 첫 시간에 함께 설치합니다. 내려받기·재부팅이 있어 시간이 좀 걸릴 수 있습니다 — <a href="docker.html">S1 Docker로 n8n 설치하기</a></span></li>
+      <li><span class="step-title">구글 연결 준비</span>
         <span class="hint">1일차 02강 뒤에 함께 합니다 — <a href="google.html">S2 구글 연결 준비</a></span></li>
     </ol>
     <p class="hint">OpenAI API 키(2일차)와 텔레그램 봇(2일차 P1)은 <a href="day2.html">2·3일차 준비물</a>에 있습니다.
@@ -52,22 +53,20 @@
   </section>
 
   <section class="sec" id="checklist">
-    <h2 class="sec-title">수업 전날 확인 목록</h2>
-    <p>당일에 접속이 안 되어 첫 시간을 날리는 일이 가장 흔합니다. 전날 아래를 확인해 두세요.</p>
+    <h2 class="sec-title">첫 시간에 함께 확인할 것</h2>
+    <p>노트북(<b>관리자 권한</b>이 있는 것 — 기관 PC는 막혀 있는 경우가 많음)과 전원 어댑터, 마우스만 가져오세요. 나머지는 현장에서 함께 합니다.</p>
     <ul class="bullets">
-      <li>☐ (가능하면) <b>Docker 설치를 끝내고</b> <code class="val">2_start_n8n.bat</code>으로 <code class="val">http://localhost:5678</code>에 로그인해 봤다</li>
-      <li>☐ 설치를 못 했다면 <b>관리자 권한이 있는 노트북</b>인지 확인했다 (기관 PC는 막혀 있는 경우가 많음)</li>
       <li>☐ <b>개인 구글 계정</b>으로 로그인되어 있다</li>
+      <li>☐ <b>Docker 설치를 끝내고</b> <code class="val">http://localhost:5678</code>에 로그인했다</li>
       <li>☐ <b>구글 시트</b>를 만들고 머리글 여섯 개를 입력했다 (아래 "구글 시트 준비")</li>
-      <li>☐ 노트북 전원 어댑터와 마우스를 챙겼다</li>
     </ul>
-    <p class="hint">기관 네트워크에서 Docker 내려받기나 구글이 막힌다면 휴대폰 핫스팟으로 시도해 보세요. 그래도 안 되면 강사에게 미리 알려 주세요.</p>
+    <p class="hint">기관 네트워크에서 Docker 내려받기나 구글이 막힌다면 휴대폰 핫스팟으로 시도해 보세요. 그래도 안 되면 강사에게 알려 주세요.</p>
   </section>
 
   <section class="sec" id="google-account">
     <h2 class="sec-title">① 구글 계정 준비</h2>
-    <p>이미 쓰고 있는 개인 Gmail 계정이 있다면 그대로 쓰면 됩니다. 없다면
-       <code class="val">accounts.google.com</code>에서 새로 만드세요.</p>
+    <p>이 과정에서만 쓸 <b>새 Gmail 계정</b>을 하나 만듭니다. 만드는 순서는
+       <a href="google.html#new-account">S2 실습용 새 구글 계정 만들기</a>를 따라 하세요.</p>
     <div class="note warn">
       <b>기관 계정(예: @korea.kr) 대신 개인 Gmail을 쓰세요</b>
       기관에서 발급한 구글 계정은 관리자가 외부 앱 연결을 막아둔 경우가 많습니다.
@@ -95,8 +94,8 @@
 
   <section class="sec" id="sheet-prep">
     <h2 class="sec-title">③ 구글 시트 준비 — 03강부터 사용합니다</h2>
-    <p>1일차 3강에서는 민원 접수 내용을 구글 시트에 자동으로 기록합니다. 수업 시간에 헤매지
-       않도록 시트를 미리 만들어두세요.</p>
+    <p>1일차 3강에서는 민원 접수 내용을 구글 시트에 자동으로 기록합니다. 수업 시간에 함께
+       시트를 만듭니다.</p>
     <ol class="steps">
       <li><span class="step-title">새 스프레드시트 만들기</span>
         준비한 구글 계정으로 구글 드라이브(<code class="val">drive.google.com</code>)에
@@ -144,7 +143,7 @@
         <b>오픈API 상세</b> 페이지로 들어갑니다. 제목 오른쪽에 있는 파란
         <code class="val">활용신청</code> 버튼을 누르고 사용 목적을 간단히 적어
         제출합니다.
-        <span class="hint">승인까지 보통 몇 시간에서 하루 정도 걸릴 수 있습니다. 그래서 미리 신청해두는 것입니다.</span>
+        <span class="hint">승인까지 보통 몇 시간에서 하루 정도 걸릴 수 있습니다. 승인이 늦어지면 승인 메일을 받은 뒤 이어서 하면 됩니다.</span>
         <figure class="capture" id="fig-prep1-6">
           <div class="capture-cap">[그림 준1-6] 오픈API 상세 페이지 오른쪽 위의 <code class="val">활용신청</code> 버튼</div>
           <img src="../assets/img/fig-prep1-6.png" alt="오픈API 상세 페이지의 활용신청 버튼">
@@ -155,7 +154,7 @@
         인증키(서비스키)를 확인할 수 있습니다. 날씨 알리미에서 이 키를 사용합니다.
         <figure class="capture" id="fig-prep1-7">
           <div class="capture-cap">[그림 준1-7] 마이페이지에서 인증키가 표시된 화면</div>
-          <div class="capture-guide">캡처 위치: 공공데이터포털 마이페이지에서 발급된 인증키(서비스키) 문자열이 보이는 화면, 메뉴 위치 포함</div>
+          <div class="capture-guide">캡처 위치: 공공데이터포털 마이페이지에서 발급된 인증키(서비스키) 문자열이 보이는 화면, 메뉴 위치 포함<br><b>저장 파일명:</b> <code class="val">fig-prep1-7.png</code></div>
         </figure>
       </li>
     </ol>

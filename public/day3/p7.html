@@ -62,28 +62,29 @@
 <div class="motion">
 <div class="motion-head"><span>녹음 파일이 회의록과 할 일이 됩니다</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
 <div class="m-flow">
-<div class="m-start"><div class="m-box t1"><b>🎙 녹음 → 받아쓰기</b><small>음성이 글자(text)로</small></div></div>
+<div class="m-start"><div class="m-box node t1"><img class="m-icon" src="../assets/img/nodes/openai.svg" alt="" width="52" height="52"><b>녹음 → 받아쓰기</b><small>음성이 글자(text)로</small></div></div>
 <div class="m-branches">
 <div class="m-chain">
   <span class="m-arrow t2" aria-hidden="true"></span>
-  <div class="m-box t2"><b>회의록 정리</b><small>AI</small></div>
+  <div class="m-box node t2"><img class="m-icon" src="../assets/img/nodes/chain.svg" alt="" width="52" height="52"><b>회의록 정리</b><small>AI</small></div>
   <span class="m-arrow t3" aria-hidden="true"></span>
-  <div class="m-box t3"><b>✉ 회의록 메일</b></div>
+  <div class="m-box node t3"><img class="m-icon" src="../assets/img/nodes/gmail.svg" alt="" width="52" height="52"><b>회의록 메일</b></div>
 </div>
 <div class="m-chain">
   <span class="m-arrow t4" aria-hidden="true"></span>
-  <div class="m-box t4"><b>할 일 추출</b><small>AI</small></div>
+  <div class="m-box node t4"><img class="m-icon" src="../assets/img/nodes/extractor.svg" alt="" width="52" height="52"><b>할 일 추출</b><small>AI</small></div>
   <span class="m-arrow t5" aria-hidden="true"></span>
-  <div class="m-box t5"><b>할 일 나누기</b></div>
+  <div class="m-box node t5"><img class="m-icon" src="../assets/img/nodes/splitout.svg" alt="" width="52" height="52"><b>할 일 나누기</b></div>
   <span class="m-arrow t6" aria-hidden="true"></span>
-  <div class="m-box t6"><b>📄 할 일 시트</b></div>
+  <div class="m-box node t6"><img class="m-icon" src="../assets/img/nodes/sheets.svg" alt="" width="52" height="52"><b>할 일 시트</b></div>
 </div>
 </div>
 </div>
+<p class="m-legend">아이콘이 있는 <b>실선 상자</b> = n8n 노드 · <b>점선 상자</b> = 노드가 아닌 동작과 결과</p>
 </div>
     <figure class="capture" id="fig-d3-p7-1">
       <div class="capture-cap">[그림 P7-1] 완성 — <code class="val">음성 받아쓰기</code>에서 선이 두 갈래로 나뉘고, AI 노드 두 개 아래에 각각 <code class="val">OpenAI Chat Model</code>이 매달린 모습</div>
-      <div class="capture-guide">촬영 안내: 완성된 P7 캔버스 전체를 실행이 끝난 상태로. 위 갈래(회의록 정리→회의록 메일)와 아래 갈래(할 일 추출→할 일 나누기→할 일 시트 기록, "4 items" 표시)가 모두 보이게</div>
+      <div class="capture-guide">촬영 안내: 완성된 P7 캔버스 전체를 실행이 끝난 상태로. 위 갈래(회의록 정리→회의록 메일)와 아래 갈래(할 일 추출→할 일 나누기→할 일 시트 기록, "4 items" 표시)가 모두 보이게<br><b>저장 파일명:</b> <code class="val">fig-d3-p7-1.png</code></div>
     </figure>
   </section>
 
@@ -114,7 +115,7 @@
         </div>
         <figure class="capture" id="fig-d3-p7-2">
           <div class="capture-cap">[그림 P7-2] <code class="val">회의명</code>(Text)과 <code class="val">AUDIO</code>(File) 두 칸을 채운 폼 트리거 설정</div>
-          <div class="capture-guide">촬영 안내: 폼 트리거 설정창에서 두 번째 칸(AUDIO)을 펼쳐 Element Type·Multiple Files 끔·Accepted File Types가 보이고, 위에 회의명 칸이 접혀 보이는 상태</div>
+          <div class="capture-guide">촬영 안내: 폼 트리거 설정창에서 두 번째 칸(AUDIO)을 펼쳐 Element Type·Multiple Files 끔·Accepted File Types가 보이고, 위에 회의명 칸이 접혀 보이는 상태<br><b>저장 파일명:</b> <code class="val">fig-d3-p7-2.png</code></div>
         </figure>
       </li>
 
@@ -135,7 +136,7 @@
         </div>
         <figure class="capture" id="fig-d3-p7-3">
           <div class="capture-cap">[그림 P7-3] <code class="val">음성 받아쓰기</code> 설정과 OUTPUT — <code class="val">text</code>에 회의 내용이 글자로 나온 모습</div>
-          <div class="capture-guide">촬영 안내: OpenAI 노드 설정창. 왼쪽에 Resource Audio·Operation Transcribe·Input Data Field Name AUDIO·Language ko, 오른쪽 OUTPUT JSON에 text 앞부분이 보이게</div>
+          <div class="capture-guide">촬영 안내: OpenAI 노드 설정창. 왼쪽에 Resource Audio·Operation Transcribe·Input Data Field Name AUDIO·Language ko, 오른쪽 OUTPUT JSON에 text 앞부분이 보이게<br><b>저장 파일명:</b> <code class="val">fig-d3-p7-3.png</code></div>
         </figure>
       </li>
 
@@ -212,7 +213,7 @@
         </div>
         <figure class="capture" id="fig-d3-p7-4">
           <div class="capture-cap">[그림 P7-4] <code class="val">할 일 추출</code> OUTPUT — <code class="val">output</code> 안의 <code class="val">할일목록</code>에 할 일 네 개가 들어 있는 모습</div>
-          <div class="capture-guide">촬영 안내: Information Extractor 실행 후 OUTPUT JSON 보기. 1 item 안에 output.할일목록 배열과 네 개의 {할일, 담당자, 기한}이 펼쳐져 보이게</div>
+          <div class="capture-guide">촬영 안내: Information Extractor 실행 후 OUTPUT JSON 보기. 1 item 안에 output.할일목록 배열과 네 개의 {할일, 담당자, 기한}이 펼쳐져 보이게<br><b>저장 파일명:</b> <code class="val">fig-d3-p7-4.png</code></div>
         </figure>
       </li>
 
@@ -228,16 +229,17 @@
 <div class="motion">
 <div class="motion-head"><span>Split Out — 목록 하나를 여러 줄로 (예)</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
 <div class="m-chain">
-  <div class="m-box t1"><b>넣기 전: 1건</b><span class="m-row">할일목록: [ 음향 업체 계약, 홍보물 시안, 예산 확인 ]</span></div>
+  <div class="m-box event t1"><b>넣기 전: 1건</b><span class="m-row">할일목록: [ 음향 업체 계약, 홍보물 시안, 예산 확인 ]</span></div>
   <span class="m-arrow t3" aria-hidden="true"></span>
-  <div class="m-box new t3"><b>Split Out</b></div>
+  <div class="m-box node new t3"><img class="m-icon" src="../assets/img/nodes/splitout.svg" alt="" width="52" height="52"><b>Split Out</b></div>
   <span class="m-arrow t5" aria-hidden="true"></span>
-  <div class="m-box t5"><b>넣은 후: 3건</b><small>줄마다 시트에 한 행</small><span class="m-row">① 음향 업체 계약</span><span class="m-row">② 홍보물 시안</span><span class="m-row">③ 예산 확인</span></div>
+  <div class="m-box event t5"><b>넣은 후: 3건</b><small>줄마다 시트에 한 행</small><span class="m-row">① 음향 업체 계약</span><span class="m-row">② 홍보물 시안</span><span class="m-row">③ 예산 확인</span></div>
 </div>
+<p class="m-legend">아이콘이 있는 <b>실선 상자</b> = n8n 노드 · <b>점선 상자</b> = 노드가 아닌 동작과 결과</p>
 </div>
         <figure class="capture" id="fig-d3-p7-5">
           <div class="capture-cap">[그림 P7-5] <code class="val">할 일 나누기</code> — INPUT 1 item, OUTPUT 4 items(Table 보기)</div>
-          <div class="capture-guide">촬영 안내: Split Out 설정창. Fields To Split Out에 output.할일목록, 오른쪽 OUTPUT Table에 할일·담당자·기한 세 열 네 줄이 보이게</div>
+          <div class="capture-guide">촬영 안내: Split Out 설정창. Fields To Split Out에 output.할일목록, 오른쪽 OUTPUT Table에 할일·담당자·기한 세 열 네 줄이 보이게<br><b>저장 파일명:</b> <code class="val">fig-d3-p7-5.png</code></div>
         </figure>
       </li>
 
@@ -266,7 +268,7 @@
     <h2 class="sec-title">실행하고 확인하기</h2>
     <ul class="bullets">
       <li><code class="val">Execute workflow</code> → 폼에 <code class="val">문화예술팀 주간 업무회의</code>를 적고 <code class="val">day3-p7-sample.wav</code> 업로드</li>
-      <li>30초~1분 뒤 메일함에 <code class="val">[회의록] 문화예술팀 주간 업무회의</code> 도착 — 안건(음악회 준비·예산·홍보), 결정 사항(12월 23일 예정대로 진행), 다음 회의(12월 21일)가 들어 있으면 위 갈래 성공</li>
+      <li>잠시 뒤 메일함에 <code class="val">[회의록] 문화예술팀 주간 업무회의</code> 도착 — 안건(음악회 준비·예산·홍보), 결정 사항(12월 23일 예정대로 진행), 다음 회의(12월 21일)가 들어 있으면 위 갈래 성공</li>
       <li>시트 <code class="val">할일목록</code> 탭에 네 줄이 생기면 아래 갈래 성공</li>
     </ul>
     <p>
@@ -284,7 +286,7 @@
     </div>
     <figure class="capture" id="fig-d3-p7-6">
       <div class="capture-cap">[그림 P7-6] 결과 — 받은 회의록 메일(왼쪽)과 시트 <code class="val">할일목록</code> 탭의 네 줄(오른쪽)</div>
-      <div class="capture-guide">촬영 안내: Gmail에서 연 회의록 메일 본문(안건·결정 사항·할 일)과, 구글 시트 할일목록 탭에 다섯 열 네 줄이 기록된 화면을 나란히(또는 두 장을 이어 붙여)</div>
+      <div class="capture-guide">촬영 안내: Gmail에서 연 회의록 메일 본문(안건·결정 사항·할 일)과, 구글 시트 할일목록 탭에 다섯 열 네 줄이 기록된 화면을 나란히(또는 두 장을 이어 붙여)<br><b>저장 파일명:</b> <code class="val">fig-d3-p7-6.png</code></div>
     </figure>
   </section>
 

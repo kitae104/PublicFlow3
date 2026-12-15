@@ -2,7 +2,7 @@
 사용: python tools/build_pdf.py   → print/공무원을 위한 n8n(업무 자동화 실습 교재).pdf
       (같은 파일을 public/downloads/n8n-textbook.pdf 로도 복사)
 """
-import re, sys, io, shutil
+import re, sys, io, shutil, subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
@@ -56,6 +56,8 @@ def title_of(page):
     return re.sub(r"\s*[—–|]\s*공무원을 위한 n8n.*$", "", t).strip() or t
 
 def main():
+    # 저장만 해 둔 캡처를 PDF 에 빠짐없이 싣도록 HTML 에 먼저 끼워 넣는다
+    subprocess.run([sys.executable, str(ROOT / "tools" / "apply_captures.py")], check=True)
     writer = PdfWriter()
     toc = []  # (level, title, start_page_index)
     with sync_playwright() as p:

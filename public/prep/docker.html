@@ -15,7 +15,7 @@
 
   <header class="page-head">
     <h1>S1 Docker로 n8n 설치하기</h1>
-    <p class="sub">더블클릭 두 번으로 내 PC에 n8n을 켭니다 — 약 60분 (재부팅 1회)</p>
+    <p class="sub">더블클릭 두 번으로 내 PC에 n8n을 켭니다 (재부팅 1회)</p>
   </header>
 
   <section class="sec" id="summary">
@@ -27,9 +27,9 @@
       <li>비용 없음 · 기간 제한 없음 · 수업이 끝난 뒤에도 그대로 계속 쓸 수 있음</li>
     </ul>
     <div class="note tip">
-      <b>수업 전에 집에서 해 오면 가장 좋습니다</b>
-      Docker 내려받기(약 500MB)와 재부팅이 들어 있어, 강의실 와이파이에서 30명이 동시에 받으면 느립니다.
-      아래 ①~③을 미리 끝내고 오면 당일에는 ④만 확인하면 됩니다.
+      <b>수업시간에 같이 설치합니다</b>
+      Docker 내려받기(약 500MB)와 재부팅이 들어 있고, 강의실 와이파이에서 30명이 동시에 받기 때문에 시간이 좀 걸릴 수 있습니다.
+      화면이 잠시 멈춘 것처럼 보여도 창을 닫지 말고 기다려 주세요.
     </div>
   </section>
 
@@ -38,13 +38,13 @@
     <div class="tbl-wrap">
     <table class="tbl">
       <thead>
-        <tr><th>단계</th><th>하는 일</th><th>시간</th></tr>
+        <tr><th>단계</th><th>하는 일</th></tr>
       </thead>
       <tbody>
-        <tr><td><b>①</b></td><td>설치 키트 내려받아 압축 풀기</td><td>3분</td></tr>
-        <tr><td><b>②</b></td><td>가상화가 켜져 있는지 확인 (꺼져 있을 때만 BIOS 설정)</td><td>3~15분</td></tr>
-        <tr><td><b>③</b></td><td><code class="val">1_install.bat</code> 더블클릭 → 재부팅 → Docker Desktop 약관 동의</td><td>15~25분</td></tr>
-        <tr><td><b>④</b></td><td><code class="val">2_start_n8n.bat</code> 더블클릭 → n8n 계정 만들기</td><td>5~10분</td></tr>
+        <tr><td><b>①</b></td><td>설치 키트 내려받아 압축 풀기</td></tr>
+        <tr><td><b>②</b></td><td>가상화가 켜져 있는지 확인 (꺼져 있을 때만 BIOS 설정)</td></tr>
+        <tr><td><b>③</b></td><td><code class="val">1_install.bat</code> 더블클릭 → 재부팅 → Docker Desktop 약관 동의</td></tr>
+        <tr><td><b>④</b></td><td><code class="val">2_start_n8n.bat</code> 더블클릭 → n8n 계정 만들기</td></tr>
       </tbody>
     </table>
     </div>
@@ -66,8 +66,8 @@
         </a>
       </li>
       <li><span class="step-title">압축 풀기</span>
-        내려받은 파일을 오른쪽 클릭 → <code class="val">모두 압축 풀기</code> → 위치를 <b>바탕화면</b>으로 지정
-        <span class="hint">바탕화면에 <code class="val">n8n-setup</code> 폴더가 생기면 됩니다. 압축을 풀지 않고 zip 안에서 바로 실행하면 동작하지 않습니다.</span>
+        내려받은 파일을 오른쪽 클릭 → <code class="val">모두 압축 풀기</code> → 위치를 <b><code class="val">다운로드</code> 폴더</b>로 지정
+        <span class="hint">경로 칸 맨 끝에 자동으로 붙는 <code class="val">\n8n-setup</code>은 지우세요. <code class="val">다운로드</code> 폴더 안에 <code class="val">n8n-setup</code> 폴더가 생기면 됩니다. 압축을 풀지 않고 zip 안에서 바로 실행하면 동작하지 않습니다.</span>
       </li>
       <li><span class="step-title">폴더 안 살펴보기</span>
         <div class="tbl-wrap">
@@ -88,8 +88,9 @@
       </li>
     </ol>
     <figure class="capture" id="fig-docker-1">
-      <div class="capture-cap">[그림 S1-1] 바탕화면에 압축을 푼 <code class="val">n8n-setup</code> 폴더</div>
-      <div class="capture-guide">촬영 안내: 탐색기에서 n8n-setup 폴더를 열어 bat 파일 5개와 n8n-files·scripts 폴더가 보이게</div>
+      <div class="capture-cap">[그림 S1-1] <code class="val">다운로드</code> 폴더에 압축을 푼 <code class="val">n8n-setup</code> 폴더</div>
+      <!-- 촬영 안내: 탐색기에서 n8n-setup 폴더를 열어 bat 파일 5개와 n8n-files·scripts 폴더가 보이게<br><b>저장 파일명:</b> <code class="val">fig-docker-1.png</code> -->
+      <img src="../assets/img/fig-docker-1.png" alt="다운로드 폴더에 압축을 푼 n8n-setup 폴더">
     </figure>
   </section>
 
@@ -107,7 +108,8 @@
     </ol>
     <figure class="capture" id="fig-docker-2">
       <div class="capture-cap">[그림 S1-2] 작업 관리자 › 성능 › CPU의 <code class="val">가상화: 사용</code></div>
-      <div class="capture-guide">촬영 안내: 작업 관리자 성능 탭 CPU 화면, 오른쪽 아래 가상화 항목에 빨간 상자</div>
+      <!-- 촬영 안내: 작업 관리자 성능 탭 CPU 화면, 오른쪽 아래 가상화 항목에 빨간 상자<br><b>저장 파일명:</b> <code class="val">fig-docker-2.png</code> -->
+      <img src="../assets/img/fig-docker-2.png" alt="작업 관리자 › 성능 › CPU의 가상화: 사용">
     </figure>
     <div class="note">
       <b>꺼져 있을 때 — BIOS에서 스위치 하나 켜기</b>
@@ -156,11 +158,13 @@
     </ol>
     <figure class="capture" id="fig-docker-3">
       <div class="capture-cap">[그림 S1-3] <code class="val">1_install.bat</code> 실행 화면 — 다섯 단계가 초록색 <code class="val">[OK]</code>로 지나감</div>
-      <div class="capture-guide">촬영 안내: 설치 스크립트 검은 창, 4/5 단계 진행 중 또는 5/5 재부팅 질문이 보이는 상태</div>
+      <!-- 촬영 안내: 설치 스크립트 검은 창, 4/5 단계 진행 중 또는 5/5 재부팅 질문이 보이는 상태<br><b>저장 파일명:</b> <code class="val">fig-docker-3.png</code> -->
+      <img src="../assets/img/fig-docker-3.png" alt="1_install.bat 실행 화면 — 다섯 단계가 초록색 [OK]로 지나감">
     </figure>
     <figure class="capture" id="fig-docker-4">
       <div class="capture-cap">[그림 S1-4] Docker Desktop 왼쪽 아래의 <code class="val">Engine running</code></div>
-      <div class="capture-guide">촬영 안내: Docker Desktop 첫 화면, 왼쪽 아래 Engine running 표시에 빨간 상자</div>
+      <!-- 촬영 안내: Docker Desktop 첫 화면, 왼쪽 아래 Engine running 표시에 빨간 상자<br><b>저장 파일명:</b> <code class="val">fig-docker-4.png</code> -->
+      <img src="../assets/img/fig-docker-4.png" alt="Docker Desktop 왼쪽 아래의 Engine running">
     </figure>
     <div class="note">
       <b>스크립트가 안 될 때 — 직접 설치</b>
@@ -168,7 +172,7 @@
       <pre class="code-block">wsl --install --no-distribution</pre>
       <p>② <code class="val">docker.com/products/docker-desktop</code>에서 <code class="val">Download for Windows – AMD64</code>를 받아 설치
          (<code class="val">Use WSL 2 instead of Hyper-V</code> 체크 유지) → 재부팅 → Docker Desktop 실행 → <code class="val">Accept</code></p>
-      <p class="hint">Mac은 같은 페이지에서 칩(Apple Silicon/Intel)에 맞는 버전을 받아 설치한 뒤, ④에서 bat 대신 터미널에 <code class="val">cd ~/Desktop/n8n-setup</code> → <code class="val">docker compose up -d</code>를 입력합니다.</p>
+      <p class="hint">Mac은 같은 페이지에서 칩(Apple Silicon/Intel)에 맞는 버전을 받아 설치한 뒤, ④에서 bat 대신 터미널에 <code class="val">cd ~/Downloads/n8n-setup</code> → <code class="val">docker compose up -d</code>를 입력합니다.</p>
     </div>
   </section>
 
@@ -177,7 +181,7 @@
     <ol class="steps">
       <li><span class="step-title"><code class="val">2_start_n8n.bat</code> 더블클릭</span>
         Docker가 꺼져 있으면 알아서 켜고, n8n을 내려받아 실행합니다
-        <span class="hint">처음 한 번은 내려받느라 2~5분 걸립니다. 다음부터는 30초 안팎</span>
+        <span class="hint">처음 한 번은 내려받느라 시간이 좀 걸릴 수 있습니다. 다음부터는 훨씬 빨리 켜집니다</span>
       </li>
       <li><span class="step-title">브라우저가 자동으로 열림</span>
         주소창에 <code class="val">http://localhost:5678</code> — 즐겨찾기에 넣어두세요
@@ -196,11 +200,13 @@
     </ol>
     <figure class="capture" id="fig-docker-5">
       <div class="capture-cap">[그림 S1-5] <code class="val">http://localhost:5678</code>의 <code class="val">Set up owner account</code> 화면</div>
-      <div class="capture-guide">촬영 안내: 처음 접속했을 때의 관리자 계정 만들기 화면, 주소창이 보이게</div>
+      <!-- 촬영 안내: 처음 접속했을 때의 관리자 계정 만들기 화면, 주소창이 보이게<br><b>저장 파일명:</b> <code class="val">fig-docker-5.png</code> -->
+      <img src="../assets/img/fig-docker-5.png" alt="http://localhost:5678의 Set up owner account 화면">
     </figure>
     <figure class="capture" id="fig-docker-6">
       <div class="capture-cap">[그림 S1-6] 로그인 후 보이는 워크플로우 목록(<code class="val">Overview</code>) 화면</div>
-      <div class="capture-guide">촬영 안내: 계정 생성 직후 빈 Overview 화면 전체</div>
+      <!-- 촬영 안내: 계정 생성 직후 빈 Overview 화면 전체<br><b>저장 파일명:</b> <code class="val">fig-docker-6.png</code> -->
+      <img src="../assets/img/fig-docker-6.png" alt="로그인 후 보이는 워크플로우 목록(Overview) 화면">
     </figure>
   </section>
 
@@ -239,13 +245,13 @@
     <h2 class="sec-title">안 될 때</h2>
     <p><b><code class="val">Virtualization support not detected</code> / <code class="val">WSL 2 is not installed</code></b> — 가상화가 꺼져 있거나 WSL 설치가 덜 끝났습니다.
        ②에서 가상화를 확인 → <code class="val">1_install.bat</code>을 한 번 더 실행 → 재부팅. 그래도 안 되면 <code class="val">터미널(관리자)</code>에서 <code class="val">wsl --update</code> 후 재부팅.</p>
-    <p><b>Docker Desktop이 <code class="val">Starting…</code>에서 멈춤</b> — 2~3분 기다린 뒤, 작업 표시줄의 고래 아이콘 오른쪽 클릭 → <code class="val">Restart</code>. 그래도 안 되면 PC 재부팅.
+    <p><b>Docker Desktop이 <code class="val">Starting…</code>에서 멈춤</b> — 잠시 기다린 뒤, 작업 표시줄의 고래 아이콘 오른쪽 클릭 → <code class="val">Restart</code>. 그래도 안 되면 PC 재부팅.
        기관 PC라면 보안 프로그램이 막는 경우가 많습니다.</p>
     <p><b><code class="val">Docker 가 시작되지 않았습니다</code> (start 창)</b> — Docker Desktop을 한 번 직접 열어 약관 <code class="val">Accept</code>를 했는지 확인하고 다시 실행하세요.</p>
     <p><b><code class="val">port is already allocated</code> / 5678 포트 사용 중</b> — n8n이 이미 켜져 있을 수 있습니다. 먼저 <code class="val">http://localhost:5678</code>을 열어 보고,
        안 열리면 <code class="val">3_stop_n8n.bat</code> → <code class="val">2_start_n8n.bat</code> 순서로 다시 켭니다.</p>
     <p><b><code class="val">permission denied ... docker_engine</code></b> — 설치 스크립트가 내 계정에 Docker 사용 권한을 주었지만 다시 로그인해야 적용됩니다. 로그아웃 후 로그인(또는 재부팅).</p>
-    <p><b>브라우저에 "사이트에 연결할 수 없음"</b> — n8n이 켜지는 중일 수 있습니다. 30초 뒤 새로고침. 계속되면 Docker Desktop › <code class="val">Containers</code>에서 <code class="val">n8n</code>이 초록색(Running)인지 확인합니다.</p>
+    <p><b>브라우저에 "사이트에 연결할 수 없음"</b> — n8n이 켜지는 중일 수 있습니다. 잠시 뒤 새로고침. 계속되면 Docker Desktop › <code class="val">Containers</code>에서 <code class="val">n8n</code>이 초록색(Running)인지 확인합니다.</p>
     <p><b>관리자 비밀번호를 잊음</b> — 강사에게 알려 주세요. 컨테이너 안에서 계정을 초기화할 수 있습니다(워크플로우는 유지).</p>
     <p class="hint">그 밖의 오류는 <a href="../troubleshoot.html">막힐 때 보는 오류 모음</a>을 보세요.</p>
   </section>

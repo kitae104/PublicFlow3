@@ -57,18 +57,19 @@
 <div class="motion">
 <div class="motion-head"><span>폴더의 공문 4건 → 엑셀 1개</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
 <div class="m-chain">
-  <div class="m-box t1"><b>📁 inbox 폴더</b><span class="m-row">doc1.pdf</span><span class="m-row">doc2.pdf</span><span class="m-row">doc3.pdf</span><span class="m-row">doc4.pdf</span></div>
+  <div class="m-box event t1"><b>📁 inbox 폴더</b><span class="m-row">doc1.pdf</span><span class="m-row">doc2.pdf</span><span class="m-row">doc3.pdf</span><span class="m-row">doc4.pdf</span></div>
   <span class="m-arrow t2" aria-hidden="true"></span>
-  <div class="m-box t2"><b>파일마다 반복</b><small>4건 모두 글자 추출 → AI가 네 값 뽑기</small></div>
+  <div class="m-box event t2"><b>파일마다 반복</b><small>4건 모두 글자 추출 → AI가 네 값 뽑기</small></div>
   <span class="m-arrow t4" aria-hidden="true"></span>
-  <div class="m-box new t4"><b>엑셀 파일 만들기</b><small>Convert to XLSX — 4건을 1개로</small></div>
+  <div class="m-box node new t4"><img class="m-icon" src="../assets/img/nodes/convert.svg" alt="" width="52" height="52"><b>엑셀 파일 만들기</b><small>Convert to XLSX — 4건을 1개로</small></div>
   <span class="m-arrow t6" aria-hidden="true"></span>
-  <div class="m-box t6"><b>📊 공문요약.xlsx</b><small>같은 폴더에 저장</small></div>
+  <div class="m-box event t6"><b>📊 공문요약.xlsx</b><small>같은 폴더에 저장</small></div>
 </div>
+<p class="m-legend">아이콘이 있는 <b>실선 상자</b> = n8n 노드 · <b>점선 상자</b> = 노드가 아닌 동작과 결과</p>
 </div>
     <figure class="capture" id="fig-d3-p6-1">
       <div class="capture-cap">[그림 P6-1] 완성 — 일곱 노드가 한 줄로 이어지고 <code class="val">공문 정보 추출</code> 아래에 <code class="val">OpenAI Chat Model</code>이 매달린 모습</div>
-      <div class="capture-guide">촬영 안내: 완성된 P6 캔버스 전체를 실행이 끝난 상태(각 노드에 초록 체크와 "4 items" 표시)로 찍기</div>
+      <div class="capture-guide">촬영 안내: 완성된 P6 캔버스 전체를 실행이 끝난 상태(각 노드에 초록 체크와 "4 items" 표시)로 찍기<br><b>저장 파일명:</b> <code class="val">fig-d3-p6-1.png</code></div>
     </figure>
   </section>
 
@@ -76,18 +77,18 @@
     <h2 class="sec-title">따라하기</h2>
     <ol class="steps">
       <li><span class="step-title">연습용 공문을 inbox 폴더에 넣기</span>
-        <code class="val">day3-p6-samples.zip</code>의 압축을 풀어 PDF 네 개(<code class="val">doc1.pdf</code> ~ <code class="val">doc4.pdf</code>)를
-        설치 키트 폴더 안의 <code class="val">n8n-setup\n8n-files\inbox</code>에 넣습니다.
+        <code class="val">다운로드</code> 폴더에 받은 <code class="val">day3-p6-samples.zip</code>의 압축을 풀어 PDF 네 개(<code class="val">doc1.pdf</code> ~ <code class="val">doc4.pdf</code>)를
+        설치 키트 폴더 안의 <code class="val">다운로드\n8n-setup\n8n-files\inbox</code>에 넣습니다.
         <div class="note">
           <b>경로 바꿔 읽기 — 이번 시간의 핵심</b>
           같은 폴더를 Windows와 n8n이 서로 다른 이름으로 부릅니다.
-          <p>Windows(탐색기) → <code class="val">n8n-setup\n8n-files\inbox</code><br>
+          <p>Windows(탐색기) → <code class="val">다운로드\n8n-setup\n8n-files\inbox</code><br>
              n8n 안 → <code class="val">/home/node/.n8n-files/inbox</code></p>
           n8n 안에서는 <b>항상 <code class="val">/home/node/.n8n-files/</code>로 시작</b>하고, 칸막이는 <code class="val">\</code>가 아니라 <code class="val">/</code>입니다.
         </div>
         <figure class="capture" id="fig-d3-p6-2">
           <div class="capture-cap">[그림 P6-2] 탐색기에서 연 <code class="val">n8n-setup\n8n-files\inbox</code> 폴더 — PDF 네 개가 들어 있는 모습</div>
-          <div class="capture-guide">촬영 안내: Windows 탐색기 주소창에 n8n-setup\n8n-files\inbox 경로가 보이고 doc1~doc4.pdf 네 파일이 나열된 상태</div>
+          <div class="capture-guide">촬영 안내: Windows 탐색기 주소창에 n8n-setup\n8n-files\inbox 경로가 보이고 doc1~doc4.pdf 네 파일이 나열된 상태<br><b>저장 파일명:</b> <code class="val">fig-d3-p6-2.png</code></div>
         </figure>
       </li>
 
@@ -109,7 +110,7 @@
            파일 하나가 항목 하나가 되고, 각 항목의 PDF는 <code class="val">data</code>라는 이름의 바이너리(파일 칸)에 들어 있습니다.</p>
         <figure class="capture" id="fig-d3-p6-3">
           <div class="capture-cap">[그림 P6-3] <code class="val">File(s) Selector</code>를 채우고 실행한 화면 — OUTPUT에 <code class="val">4 items</code>와 파일 이름이 보임</div>
-          <div class="capture-guide">촬영 안내: 공문 PDF 읽기 노드 설정창. 왼쪽 File(s) Selector 값, 오른쪽 OUTPUT의 Binary 탭에 4 items와 doc1.pdf 등 파일 이름이 보이게</div>
+          <div class="capture-guide">촬영 안내: 공문 PDF 읽기 노드 설정창. 왼쪽 File(s) Selector 값, 오른쪽 OUTPUT의 Binary 탭에 4 items와 doc1.pdf 등 파일 이름이 보이게<br><b>저장 파일명:</b> <code class="val">fig-d3-p6-3.png</code></div>
         </figure>
       </li>
 
@@ -141,7 +142,7 @@
            모델 목록에 <code class="val">gpt-5-mini</code>가 선택되어 있는지 확인합니다.</p>
         <figure class="capture" id="fig-d3-p6-4">
           <div class="capture-cap">[그림 P6-4] 네 개의 속성을 채운 <code class="val">공문 정보 추출</code> 설정 화면</div>
-          <div class="capture-guide">촬영 안내: Information Extractor 설정창에서 Text 표현식과 Attributes 네 개(문서제목·발신기관·제출기한·핵심요약)의 Name·Description이 보이게</div>
+          <div class="capture-guide">촬영 안내: Information Extractor 설정창에서 Text 표현식과 Attributes 네 개(문서제목·발신기관·제출기한·핵심요약)의 Name·Description이 보이게<br><b>저장 파일명:</b> <code class="val">fig-d3-p6-4.png</code></div>
         </figure>
       </li>
 
@@ -154,22 +155,16 @@
           <code class="val">제출기한</code> → <code class="val">{{ $json.output.제출기한 }}</code><br>
           <code class="val">핵심요약</code> → <code class="val">{{ $json.output.핵심요약 }}</code>
         </p>
-        <div class="note explain">
-          <b>파일명은 왜 <code class="val">$json</code>이 아닌가요? — 새 표기 <code class="val">.item</code></b>
-          <p>AI 노드를 거치면 바로 앞 자료(<code class="val">$json</code>)에는 <code class="val">output</code>만 남고 파일 정보는 사라집니다. 그래서 처음 파일을 읽은 <code class="val">공문 PDF 읽기</code> 노드를 이름으로 부릅니다.</p>
-          <div class="tbl-wrap"><table class="tbl">
-            <thead><tr><th>표기</th><th>가져오는 것</th></tr></thead>
-            <tbody>
-              <tr><td><code class="val">$json.output.문서제목</code></td><td>바로 앞 노드가 지금 넘겨준 자료</td></tr>
-              <tr><td><code class="val">$('공문 PDF 읽기').item</code></td><td>이름을 적은 노드에서, <b>지금 처리 중인 것과 같은 줄</b></td></tr>
-              <tr><td><code class="val">$('…').first()</code></td><td>(P3) 언제나 첫 번째 줄 — 여기서 쓰면 네 줄 모두 첫 파일 이름이 됩니다</td></tr>
-            </tbody>
-          </table></div>
+        <div class="note">
+          <b>파일명은 왜 앞 노드에서 가져오나요?</b>
+          AI 노드를 거치면 파일 정보는 사라지고 <code class="val">output</code>만 남습니다. 그래서 처음 파일을 읽은
+          <code class="val">공문 PDF 읽기</code> 노드를 이름으로 불러 <b>같은 줄(항목)</b>의 파일 이름을 꺼냅니다.
+          <code class="val">.item</code>이 "지금 처리 중인 바로 그 파일"을 뜻합니다.
         </div>
         <span class="hint">노드 이름은 작은따옴표 안에 <b>한 글자도 다르지 않게</b> 적어야 합니다. 3단계에서 이름을 <code class="val">공문 PDF 읽기</code>로 바꿔 두었는지 확인하세요.</span>
         <figure class="capture" id="fig-d3-p6-5">
           <div class="capture-cap">[그림 P6-5] <code class="val">표로 정리</code> OUTPUT을 Table로 본 모습 — 네 줄, 다섯 열</div>
-          <div class="capture-guide">촬영 안내: Edit Fields 노드 실행 후 OUTPUT Table 보기. 파일명 doc1~doc4, doc3의 제출기한 칸이 비어 있는 것이 보이게</div>
+          <div class="capture-guide">촬영 안내: Edit Fields 노드 실행 후 OUTPUT Table 보기. 파일명 doc1~doc4, doc3의 제출기한 칸이 비어 있는 것이 보이게<br><b>저장 파일명:</b> <code class="val">fig-d3-p6-5.png</code></div>
         </figure>
       </li>
 
@@ -218,7 +213,7 @@
     </div>
     <figure class="capture" id="fig-d3-p6-6">
       <div class="capture-cap">[그림 P6-6] 저장된 <code class="val">공문요약_….xlsx</code>를 엑셀로 연 모습</div>
-      <div class="capture-guide">촬영 안내: 엑셀에서 공문요약 시트를 연 화면. 머리글 다섯 열과 네 줄, doc3의 제출기한이 빈 칸인 것이 보이게(열 너비는 보기 좋게 넓혀서)</div>
+      <div class="capture-guide">촬영 안내: 엑셀에서 공문요약 시트를 연 화면. 머리글 다섯 열과 네 줄, doc3의 제출기한이 빈 칸인 것이 보이게(열 너비는 보기 좋게 넓혀서)<br><b>저장 파일명:</b> <code class="val">fig-d3-p6-6.png</code></div>
     </figure>
     <p>내 공문으로도 해 보세요. <code class="val">inbox</code>의 연습용 PDF를 지우고 실제 업무 PDF를 넣은 뒤 다시 실행하면 됩니다.</p>
   </section>

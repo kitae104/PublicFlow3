@@ -14,7 +14,7 @@ function Fail($t)  { Write-Host "  [X]  $t" -ForegroundColor Red }
 
 Write-Host ""
 Write-Host "  n8n 수업 환경 자동 설치를 시작합니다." -ForegroundColor White
-Write-Host "  (중간에 창을 닫지 마세요. 10~20분 정도 걸릴 수 있습니다.)"
+Write-Host "  (중간에 창을 닫지 마세요. 시간이 좀 걸릴 수 있습니다.)"
 
 # ---------------------------------------------------------------------
 Title "1/5  Windows 버전 확인"

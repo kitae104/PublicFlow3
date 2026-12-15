@@ -5,7 +5,7 @@
 
 [처음 한 번]
   1_install.bat        더블클릭 → 팝업에서 [예]
-                       (가상화 확인 → WSL2 → Docker Desktop 설치, 10~20분)
+                       (가상화 확인 → WSL2 → Docker Desktop 설치)
                        끝나면 재부팅 → Docker Desktop 을 한 번 열어 약관 동의(Accept)
 
 [수업 때마다]

@@ -280,6 +280,17 @@ code.val {
   letter-spacing: -0.018em;
   margin-bottom: .3rem;
 }
+/* 설명 박스 제목은 주황색 뱃지. print-color-adjust: 배경 인쇄를 꺼도 흰 글자가 남게 */
+.note > b:first-child {
+  display: table;
+  padding: .25rem .95rem;
+  margin-bottom: .55rem;
+  border-radius: 999px;
+  background: #c2410c;
+  color: #fff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
 .note > p:first-child { margin-top: 0; }
 .note > p:last-child { margin-bottom: 0; }
 
@@ -290,23 +301,19 @@ code.val {
 
 ol.steps .note { margin: .85rem 0; }
 
-/* 처음 나오는 표기·개념을 푸는 추가 설명 — 회색 대신 노란 바탕 */
-.note.explain { background: #fff3a8; border-color: #e0b000; border-left-color: #d39b00; color: #111; }
-.note.explain b, .note.explain th, .note.explain td { color: #111; }
-.note.explain code.val { background: #fff; border-color: #d9b43a; color: #111; }
-.note.explain table.tbl th, .note.explain table.tbl td,
-.note.explain table.tbl tbody tr:nth-child(even) td { background: #fffdf0; border-color: #d9b43a; }
-.note.explain ul.bullets > li::before { background: #111; }
-
 /* ── 캡처 ──────────────────────────────────────────────── */
-figure.capture { margin: 1.4rem 0; }
+/* 그림은 가운데, 캡션은 그림 아래 (HTML 에서는 캡션이 앞에 있어 order 로 내립니다) */
+figure.capture { display: flex; flex-direction: column; align-items: center; margin: 1.4rem 0; }
+figure.capture .capture-guide { align-self: stretch; }
 
 .capture-cap {
   font-size: .85rem;
   font-weight: 700;
   color: var(--muted);
   letter-spacing: -0.01em;
-  margin-bottom: .5rem;
+  order: 1;
+  text-align: center;
+  margin-top: .5rem;
 }
 
 figure.capture img {
@@ -445,3 +452,7 @@ pre.code-block {
   .dl { color: #000; border: 1px solid #000; background: #fff; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .85em; color: #444; }
 }
+
+/* 꼭 봐야 하는 문장: 붉은 글자 + 밑줄 */
+.key-red { color: #c62828; font-weight: 700; text-underline-offset: 3px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media screen and (prefers-color-scheme: dark) { .key-red { color: #ff8a80; } }

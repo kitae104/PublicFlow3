@@ -14,7 +14,7 @@
 
 - 수정 후 `python tools/check_site.py`로 점검한다(`python3` 아님).
 - `setup-kit/`을 고치면 `python tools/build_setup_zip.py`로 zip을 다시 만든다.
-- 캡처는 `public/assets/img/fig-*.png`로 저장 후 `python tools/apply_captures.py`. 남은 목록은 `--list`.
+- 캡처는 `public/assets/img/fig-*.png`로 저장 후 `python tools/apply_captures.py`(PDF 빌드 시 자동). `tools/watch_captures.bat`을 켜 두면 저장 즉시 반영된다. 남은 목록은 `--list`.
 - 그림 id(`fig-d1-…`, `fig-d2-p3-…`)와 내려받기 파일 이름은 페이지 번호가 바뀌어도 그대로 둔다.
 - `public/downloads/*.json`에는 실제 자격증명·시트 ID·chat id를 넣지 않는다(`여기에_본인_...` 자리표시자).
 - 실습 내용은 로컬 Docker n8n(`http://localhost:5678`) + OpenAI `gpt-5-mini` 기준이다.

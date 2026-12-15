@@ -43,20 +43,22 @@
 <div class="motion">
 <div class="motion-head"><span>아침 9시, 혼자 움직입니다</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
 <div class="m-chain">
-  <div class="m-box t1"><b>⏰ 매일 아침 9시</b><small>아무도 누르지 않음</small></div>
+  <div class="m-box node trigger t1"><img class="m-icon" src="../assets/img/nodes/schedule.svg" alt="" width="52" height="52"><b>매일 아침 9시</b><small>아무도 누르지 않음</small></div>
   <span class="m-arrow t2" aria-hidden="true"></span>
-  <div class="m-box t2"><b>민원 현황 읽기</b><small>구글 시트</small></div>
+  <div class="m-box node t2"><img class="m-icon" src="../assets/img/nodes/sheets.svg" alt="" width="52" height="52"><b>민원 현황 읽기</b><small>구글 시트</small></div>
   <span class="m-arrow t3" aria-hidden="true"></span>
-  <div class="m-box t3"><b>한 건으로 합치기</b><small>Aggregate</small></div>
+  <div class="m-box node t3"><img class="m-icon" src="../assets/img/nodes/aggregate.svg" alt="" width="52" height="52"><b>한 건으로 합치기</b><small>Aggregate</small></div>
   <span class="m-arrow t4" aria-hidden="true"></span>
-  <div class="m-box t4"><b>AI 브리핑 작성</b></div>
+  <div class="m-box node t4"><img class="m-icon" src="../assets/img/nodes/chain.svg" alt="" width="52" height="52"><b>AI 브리핑 작성</b></div>
   <span class="m-arrow t5" aria-hidden="true"></span>
-  <div class="m-box t5"><b>✉ 메일 + 💬 텔레그램</b></div>
+  <div class="m-box node t5"><span class="m-icons"><img class="m-icon" src="../assets/img/nodes/gmail.svg" alt="" width="52" height="52"><img class="m-icon" src="../assets/img/nodes/telegram.svg" alt="" width="52" height="52"></span><b>메일 + 텔레그램</b></div>
 </div>
+<p class="m-legend">아이콘이 있는 <b>실선 상자</b> = n8n 노드 · <b>점선 상자</b> = 노드가 아닌 동작과 결과</p>
 </div>
     <figure class="capture" id="fig-d2-p2-1">
       <div class="capture-cap">[그림 P2-1] 완성 — 시각 트리거로 시작해 마지막 <code class="val">AI 브리핑 작성</code>에서 두 갈래로 갈라짐</div>
-      <div class="capture-guide">촬영 안내: P2 완성 캔버스 전체 — 매일 아침 9시 → 민원 현황 읽기 → 한 건으로 합치기 → AI 브리핑 작성(아래 OpenAI Chat Model) → 브리핑 메일·텔레그램 알림 두 갈래</div>
+      <!-- 촬영 안내: P2 완성 캔버스 전체 — 매일 아침 9시 → 민원 현황 읽기 → 한 건으로 합치기 → AI 브리핑 작성(아래 OpenAI Chat Model) → 브리핑 메일·텔레그램 알림 두 갈래<br><b>저장 파일명:</b> <code class="val">fig-d2-p2-1.png</code> -->
+      <img src="../assets/img/fig-d2-p2-1.png" alt="완성 — 시각 트리거로 시작해 마지막 AI 브리핑 작성에서 두 갈래로 갈라짐">
     </figure>
     <p class="hint">앞 네 노드는 일직선, 마지막에만 메일·텔레그램 두 갈래로 나뉨.</p>
   </section>
@@ -96,12 +98,13 @@
 <div class="motion">
 <div class="motion-head"><span>Aggregate — 여러 줄을 한 덩어리로</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
 <div class="m-chain">
-  <div class="m-box t1"><b>넣기 전: 3건 (예)</b><small>AI가 3번 실행 → 브리핑 3통</small><span class="m-row">① 생활</span><span class="m-row">② 음식물</span><span class="m-row">③ 대형</span></div>
+  <div class="m-box event t1"><b>넣기 전: 3건 (예)</b><small>AI가 3번 실행 → 브리핑 3통</small><span class="m-row">① 생활</span><span class="m-row">② 음식물</span><span class="m-row">③ 대형</span></div>
   <span class="m-arrow t3" aria-hidden="true"></span>
-  <div class="m-box new t3"><b>Aggregate</b></div>
+  <div class="m-box node new t3"><img class="m-icon" src="../assets/img/nodes/aggregate.svg" alt="" width="52" height="52"><b>Aggregate</b></div>
   <span class="m-arrow t5" aria-hidden="true"></span>
-  <div class="m-box t5"><b>넣은 후: 1건</b><small>AI가 1번 실행 → 브리핑 1통</small><span class="m-row">data: [ ①, ②, ③ ]</span></div>
+  <div class="m-box event t5"><b>넣은 후: 1건</b><small>AI가 1번 실행 → 브리핑 1통</small><span class="m-row">data: [ ①, ②, ③ ]</span></div>
 </div>
+<p class="m-legend">아이콘이 있는 <b>실선 상자</b> = n8n 노드 · <b>점선 상자</b> = 노드가 아닌 동작과 결과</p>
 </div>
         <figure class="capture" id="fig-d2-p2-3">
           <div class="capture-cap">[그림 P2-3] 합치기 전과 후 — 왼쪽 INPUT은 <code class="val">7 items</code>, 오른쪽 OUTPUT은 <code class="val">1 item</code></div>
@@ -127,7 +130,7 @@
 
       <li><span class="step-title">OpenAI 모델 붙이고 모델 확인하기</span>
         아래쪽 <code class="val">Model</code> 자리 <code class="val">+</code> → <code class="val">OpenAI Chat Model</code> → 자격증명 <code class="val">OpenAI account</code> 재사용 → <code class="val">Model</code>이 <code class="val">gpt-5-mini</code>인지 확인
-        <span class="hint">민원이 많으면 답이 오기까지 5~20초 이상 걸릴 수 있음 — 기다리기</span>
+        <span class="hint">민원이 많으면 답이 오기까지 시간이 걸릴 수 있음 — 기다리기</span>
       </li>
 
       <li><span class="step-title">브리핑 메일 보내기</span>

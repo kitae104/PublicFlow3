@@ -15,7 +15,7 @@
 
   <header class="page-head">
     <h1>S3 OpenAI API 키 만들기</h1>
-    <p class="sub">n8n이 ChatGPT의 AI 모델을 쓰도록 열쇠를 만들고 등록합니다 — 약 20분</p>
+    <p class="sub">n8n이 ChatGPT의 AI 모델을 쓰도록 열쇠를 만들고 등록합니다</p>
   </header>
 
   <section class="sec" id="summary">
@@ -51,7 +51,7 @@
     </ol>
     <figure class="capture" id="fig-openai-1">
       <div class="capture-cap">[그림 S3-1] <code class="val">Billing</code> 화면 — 충전된 잔액(Credit balance)과 꺼진 <code class="val">Auto recharge</code></div>
-      <div class="capture-guide">촬영 안내: platform.openai.com Settings › Billing 개요, 카드 정보는 가림</div>
+      <div class="capture-guide">촬영 안내: platform.openai.com Settings › Billing 개요, 카드 정보는 가림<br><b>저장 파일명:</b> <code class="val">fig-openai-1.png</code></div>
     </figure>
     <div class="note tip">
       <b>얼마나 드나요</b>
@@ -75,7 +75,7 @@
     </ol>
     <figure class="capture" id="fig-openai-2">
       <div class="capture-cap">[그림 S3-2] <code class="val">Create new secret key</code> 창</div>
-      <div class="capture-guide">촬영 안내: 키 만들기 대화상자(이름 n8n-class), 만들어진 키 값은 반드시 가림</div>
+      <div class="capture-guide">촬영 안내: 키 만들기 대화상자(이름 n8n-class), 만들어진 키 값은 반드시 가림<br><b>저장 파일명:</b> <code class="val">fig-openai-2.png</code></div>
     </figure>
     <div class="note warn">
       <b>키는 지금 한 번만 보이고, 곧 돈입니다</b>
@@ -98,7 +98,7 @@
     </ol>
     <figure class="capture" id="fig-openai-3">
       <div class="capture-cap">[그림 S3-3] n8n의 OpenAI 자격증명 — <code class="val">Connection tested successfully</code></div>
-      <div class="capture-guide">촬영 안내: 저장 직후 OpenAI 자격증명 창, API Key 값은 가림</div>
+      <div class="capture-guide">촬영 안내: 저장 직후 OpenAI 자격증명 창, API Key 값은 가림<br><b>저장 파일명:</b> <code class="val">fig-openai-3.png</code></div>
     </figure>
   </section>
 
@@ -107,7 +107,7 @@
     <p><b><code class="val">429 – You exceeded your current quota</code> / <code class="val">insufficient_quota</code></b> — 크레딧이 없거나 다 썼습니다. ①의 <code class="val">Billing</code>에서 잔액을 확인하세요.
        충전 직후에는 반영까지 몇 분 걸릴 수 있고, 충전 <b>전에</b> 만든 키는 새로 만들어야 하는 경우가 있습니다.</p>
     <p><b><code class="val">401 – Incorrect API key provided</code></b> — 키 앞뒤에 빈칸이 붙었거나 일부만 복사됐습니다. 새 키를 만들어 다시 붙여넣으세요.</p>
-    <p><b>AI 노드가 한참 돌기만 함</b> — <code class="val">gpt-5-mini</code>는 생각한 뒤 답하는 모델이라 5~20초 걸리는 게 보통입니다. 1분이 넘으면 인터넷 연결을 확인하세요.</p>
+    <p><b>AI 노드가 한참 돌기만 함</b> — <code class="val">gpt-5-mini</code>는 생각한 뒤 답하는 모델이라 답하는 데 시간이 걸리는 게 보통입니다. 한참 지나도 끝나지 않으면 인터넷 연결을 확인하세요.</p>
     <p><b>결제 카드가 거절됨</b> — 해외 결제가 막힌 카드일 수 있습니다. 카드사 앱에서 해외 결제를 켜거나 다른 카드를 쓰세요.</p>
   </section>
 

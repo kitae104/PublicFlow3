@@ -15,7 +15,7 @@
 
   <header class="page-head">
     <h1>S2 구글 연결 준비</h1>
-    <p class="sub">내 n8n이 내 시트·메일·캘린더를 써도 된다고 구글에 등록합니다 — 약 50분, 한 번만</p>
+    <p class="sub">내 n8n이 내 시트·메일·캘린더를 써도 된다고 구글에 등록합니다 — 한 번만</p>
   </header>
 
   <section class="sec" id="summary">
@@ -24,7 +24,7 @@
       <li>03강부터 n8n이 내 구글 시트에 쓰고, 04강에서 Gmail로 메일을 보내고, 05강에서 캘린더에 일정을 넣습니다</li>
       <li>그러려면 구글이 "이 프로그램(내 PC의 n8n)이 내 계정을 써도 된다"는 걸 알아야 합니다. 이 등록증이 <b>Client ID</b>와 <b>Client Secret</b> 한 쌍입니다</li>
       <li>등록증은 <b>구글 클라우드 콘솔</b>에서 본인이 직접 만듭니다. 한 번 만들면 시트·Gmail·캘린더 세 곳에 <b>같은 값</b>을 그대로 씁니다</li>
-      <li>비용 없음. 결제 정보 입력도 필요 없습니다</li>
+      <li><u class="key-red">비용 없음. 결제 정보 입력도 필요 없습니다</u></li>
     </ul>
     <div class="note">
       <b>n8n 클라우드를 쓰던 예전 교재와 다른 점</b>
@@ -34,20 +34,53 @@
     <div class="tbl-wrap">
     <table class="tbl">
       <thead>
-        <tr><th>단계</th><th>하는 일</th><th>시간</th></tr>
+        <tr><th>단계</th><th>하는 일</th></tr>
       </thead>
       <tbody>
-        <tr><td><b>A</b></td><td>구글 클라우드 프로젝트 만들기</td><td>5분</td></tr>
-        <tr><td><b>B</b></td><td>쓸 서비스(API) 4개 켜기</td><td>10분</td></tr>
-        <tr><td><b>C</b></td><td>동의 화면 설정 + 나를 테스트 사용자로 등록</td><td>10분</td></tr>
-        <tr><td><b>D</b></td><td>Client ID · Client Secret 만들기</td><td>10분</td></tr>
-        <tr><td><b>E</b></td><td>n8n에서 연결 시험하기</td><td>10분</td></tr>
+        <tr><td><b>A</b></td><td>구글 클라우드 프로젝트 만들기</td></tr>
+        <tr><td><b>B</b></td><td>쓸 서비스(API) 4개 켜기</td></tr>
+        <tr><td><b>C</b></td><td>동의 화면 설정 + 나를 테스트 사용자로 등록</td></tr>
+        <tr><td><b>D</b></td><td>Client ID · Client Secret 만들기</td></tr>
+        <tr><td><b>E</b></td><td>n8n에서 연결 시험하기</td></tr>
       </tbody>
     </table>
     </div>
     <div class="note warn">
-      <b>개인 Gmail 계정으로 하세요</b>
-      기관 계정(@korea.kr 등)은 관리자가 외부 앱 등록을 막아둔 경우가 많습니다. 준비물에서 만든 <b>그 개인 Gmail</b>로 로그인해 진행하세요.
+      <b>이 과정에서만 쓸 새 구글 계정을 만들어 진행하세요</b>
+      원래 쓰던 메일·일정·파일과 섞이지 않고, 실습으로 보낸 메일과 만든 일정을 구분하기 쉽습니다. 기관 계정(@korea.kr 등)은 관리자가 외부 앱 등록을 막아둔 경우가 많으니 쓰지 않습니다.
+    </div>
+  </section>
+
+  <section class="sec" id="new-account">
+    <h2 class="sec-title">먼저 — 실습용 새 구글 계정 만들기</h2>
+    <ol class="steps">
+      <li><span class="step-title">계정 만들기 화면 열기</span>
+        브라우저에서 <code class="val">accounts.google.com</code> → <code class="val">계정 만들기</code> → <code class="val">개인용</code>
+        <span class="hint">이미 다른 계정으로 로그인되어 있으면 오른쪽 위 프로필 → <code class="val">다른 계정 추가</code> → <code class="val">계정 만들기</code></span>
+      </li>
+      <li><span class="step-title">이름과 기본 정보 입력</span>
+        이름 → 생년월일·성별 → <code class="val">다음</code>
+      </li>
+      <li><span class="step-title">Gmail 주소와 비밀번호 정하기</span>
+        원하는 주소를 입력하고 비밀번호를 만듭니다
+        <span class="hint">3일 내내 쓰는 계정입니다. 주소와 비밀번호를 꼭 메모해 두세요</span>
+      </li>
+      <li><span class="step-title">본인 확인과 약관 동의</span>
+        안내에 따라 휴대폰 인증·복구 이메일을 처리하고 <code class="val">동의</code>
+        <span class="hint">휴대폰으로 인증 문자를 받을 수 있게 준비해 주세요</span>
+      </li>
+      <li><span class="step-title">로그인 확인</span>
+        오른쪽 위 프로필을 눌러 방금 만든 주소가 보이면 성공
+      </li>
+    </ol>
+    <figure class="capture" id="fig-google-account-1">
+      <div class="capture-cap">[그림 S2-0] 새로 만든 계정으로 로그인한 상태</div>
+      <!-- 촬영 안내: 오른쪽 위 프로필을 눌러 새 계정 주소가 보이는 화면 (다른 계정 주소는 가림)<br><b>저장 파일명:</b> <code class="val">fig-google-account-1.png</code> -->
+      <img src="../assets/img/fig-google-account-1.png" alt="새로 만든 계정으로 로그인한 상태">
+    </figure>
+    <div class="note">
+      <b>앞으로 구글은 모두 이 계정으로</b>
+      구글 시트 만들기, 아래 콘솔 작업, n8n의 구글 연결까지 같은 새 계정을 씁니다. 계정이 섞이면 권한 오류가 납니다.
     </div>
   </section>
 
@@ -55,7 +88,7 @@
     <h2 class="sec-title">A. 프로젝트 만들기</h2>
     <ol class="steps">
       <li><span class="step-title">콘솔 열기</span>
-        브라우저에서 <code class="val">console.cloud.google.com</code> → 개인 Gmail로 로그인
+        브라우저에서 <code class="val">console.cloud.google.com</code> → 방금 만든 새 계정으로 로그인
         <span class="hint">처음이면 국가 선택·약관 동의 → <code class="val">동의 및 계속하기</code>. 무료 체험(결제 정보) 안내는 무시합니다</span>
       </li>
       <li><span class="step-title">새 프로젝트</span>
@@ -67,7 +100,8 @@
     </ol>
     <figure class="capture" id="fig-google-1">
       <div class="capture-cap">[그림 S2-1] 맨 위 프로젝트 상자에 <code class="val">n8n-class</code>가 선택된 모습</div>
-      <div class="capture-guide">촬영 안내: 구글 클라우드 콘솔 상단, 프로젝트 선택 상자에 빨간 상자</div>
+      <!-- 촬영 안내: 구글 클라우드 콘솔 상단, 프로젝트 선택 상자에 빨간 상자<br><b>저장 파일명:</b> <code class="val">fig-google-1.png</code> -->
+      <img src="../assets/img/fig-google-1.png" alt="맨 위 프로젝트 상자에 n8n-class가 선택된 모습">
     </figure>
     <div class="note warn">
       <b>가장 흔한 실수</b>
@@ -108,7 +142,8 @@
     </div>
     <figure class="capture" id="fig-google-2">
       <div class="capture-cap">[그림 S2-2] <code class="val">사용 설정된 API 및 서비스</code>에 네 API가 보이는 모습</div>
-      <div class="capture-guide">촬영 안내: 사용 설정된 API 목록 표, Sheets·Drive·Gmail·Calendar 네 줄이 보이게</div>
+      <!-- 촬영 안내: 사용 설정된 API 목록 표, Sheets·Drive·Gmail·Calendar 네 줄이 보이게<br><b>저장 파일명:</b> <code class="val">fig-google-2.png</code> -->
+      <img src="../assets/img/fig-google-2.png" alt="사용 설정된 API 및 서비스에 네 API가 보이는 모습">
     </figure>
   </section>
 
@@ -135,7 +170,8 @@
     </ol>
     <figure class="capture" id="fig-google-3">
       <div class="capture-cap">[그림 S2-3] <code class="val">대상</code> 화면의 테스트 사용자에 내 Gmail이 들어간 모습</div>
-      <div class="capture-guide">촬영 안내: Google 인증 플랫폼 › 대상 화면, 테스트 사용자 목록 부분(이메일 일부는 가림)</div>
+      <!-- 촬영 안내: Google 인증 플랫폼 › 대상 화면, 테스트 사용자 목록 부분(이메일 일부는 가림)<br><b>저장 파일명:</b> <code class="val">fig-google-3.png</code> -->
+      <img src="../assets/img/fig-google-3.png" alt="대상 화면의 테스트 사용자에 내 Gmail이 들어간 모습">
     </figure>
     <div class="note warn">
       <b>테스트 사용자를 빼먹으면</b>
@@ -175,7 +211,8 @@
     </ol>
     <figure class="capture" id="fig-google-4">
       <div class="capture-cap">[그림 S2-4] 리디렉션 URI 칸에 <code class="val">http://localhost:5678/rest/oauth2-credential/callback</code>을 넣은 모습</div>
-      <div class="capture-guide">촬영 안내: OAuth 클라이언트 만들기 화면, 승인된 리디렉션 URI 입력칸에 빨간 상자</div>
+      <!-- 촬영 안내: OAuth 클라이언트 만들기 화면, 승인된 리디렉션 URI 입력칸에 빨간 상자<br><b>저장 파일명:</b> <code class="val">fig-google-4.png</code> -->
+      <img src="../assets/img/fig-google-4.png" alt="리디렉션 URI 칸에 http://localhost:5678/rest/oauth2-credential/callback을 넣은 모습">
     </figure>
     <div class="note warn">
       <b>Client Secret은 지금 한 번만 보입니다</b>
@@ -210,15 +247,15 @@
     </ol>
     <figure class="capture" id="fig-google-5">
       <div class="capture-cap">[그림 S2-5] n8n 자격증명 창 — <code class="val">OAuth Redirect URL</code>, <code class="val">Client ID</code>, <code class="val">Client Secret</code> 칸</div>
-      <div class="capture-guide">촬영 안내: Google Sheets OAuth2 API 자격증명 창, Client ID·Secret 값은 가리고 세 칸에 번호 표시</div>
+      <div class="capture-guide">촬영 안내: Google Sheets OAuth2 API 자격증명 창, Client ID·Secret 값은 가리고 세 칸에 번호 표시<br><b>저장 파일명:</b> <code class="val">fig-google-5.png</code></div>
     </figure>
     <figure class="capture" id="fig-google-6">
       <div class="capture-cap">[그림 S2-6] "Google에서 확인하지 않은 앱" 경고 — <code class="val">계속</code>을 누릅니다</div>
-      <div class="capture-guide">촬영 안내: 구글 로그인 팝업의 확인되지 않은 앱 경고, 계속(고급) 버튼에 빨간 상자</div>
+      <div class="capture-guide">촬영 안내: 구글 로그인 팝업의 확인되지 않은 앱 경고, 계속(고급) 버튼에 빨간 상자<br><b>저장 파일명:</b> <code class="val">fig-google-6.png</code></div>
     </figure>
     <figure class="capture" id="fig-google-7">
       <div class="capture-cap">[그림 S2-7] 연결에 성공한 자격증명 — <code class="val">Account connected</code></div>
-      <div class="capture-guide">촬영 안내: 로그인 후 n8n 자격증명 창의 초록 Account connected 표시</div>
+      <div class="capture-guide">촬영 안내: 로그인 후 n8n 자격증명 창의 초록 Account connected 표시<br><b>저장 파일명:</b> <code class="val">fig-google-7.png</code></div>
     </figure>
     <div class="note tip">
       <b>Gmail·캘린더는 해당 강의에서</b>

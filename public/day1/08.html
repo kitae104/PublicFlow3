@@ -38,34 +38,36 @@
 <div class="motion">
 <div class="motion-head"><span>폼 제출 한 번으로 다섯 가지 일</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
 <div class="m-flow">
-<div class="m-start"><div class="m-box new t1"><b>민원 입력 폼 <span class="m-tag">이번 시간</span></b><small>민원인이 '제출'</small></div></div>
+<div class="m-start"><div class="m-box node trigger new t1"><img class="m-icon" src="../assets/img/nodes/form.svg" alt="" width="52" height="52"><b>민원 입력 폼 <span class="m-tag">이번 시간</span></b><small>민원인이 '제출'</small></div></div>
 <div class="m-branches">
 <div class="m-chain">
   <span class="m-arrow t2" aria-hidden="true"></span>
-  <div class="m-box t2"><b>시트에 기록</b></div>
+  <div class="m-box node t2"><img class="m-icon" src="../assets/img/nodes/sheets.svg" alt="" width="52" height="52"><b>시트에 기록</b></div>
 </div>
 <div class="m-chain">
   <span class="m-arrow t3" aria-hidden="true"></span>
-  <div class="m-box t3"><b>접수 메일 보내기</b></div>
+  <div class="m-box node t3"><img class="m-icon" src="../assets/img/nodes/gmail.svg" alt="" width="52" height="52"><b>접수 메일 보내기</b></div>
 </div>
 <div class="m-chain">
   <span class="m-arrow t4" aria-hidden="true"></span>
-  <div class="m-box t4"><b>처리 마감 일정</b></div>
+  <div class="m-box node t4"><img class="m-icon" src="../assets/img/nodes/calendar.svg" alt="" width="52" height="52"><b>처리 마감 일정</b></div>
 </div>
 <div class="m-chain">
   <span class="m-arrow t5" aria-hidden="true"></span>
-  <div class="m-box t5"><b>AI 안내문 작성</b></div>
+  <div class="m-box node t5"><img class="m-icon" src="../assets/img/nodes/chain.svg" alt="" width="52" height="52"><b>AI 안내문 작성</b></div>
 </div>
 <div class="m-chain">
   <span class="m-arrow t6" aria-hidden="true"></span>
-  <div class="m-box t6"><b>생활인가?</b><small>담당자 메일</small></div>
+  <div class="m-box node t6"><img class="m-icon" src="../assets/img/nodes/if.svg" alt="" width="52" height="52"><b>생활인가?</b><small>담당자 메일</small></div>
 </div>
 </div>
 </div>
+<p class="m-legend">아이콘이 있는 <b>실선 상자</b> = n8n 노드 · <b>점선 상자</b> = 노드가 아닌 동작과 결과</p>
 </div>
     <figure class="capture" id="fig-d1-08-1">
       <div class="capture-cap">[그림 8-1] 완성 — 맨 앞이 <code class="val">민원 입력 폼</code> 하나로 교체</div>
-      <div class="capture-guide">촬영 안내: 08강 완성 캔버스 전체 — 맨 앞 민원 입력 폼, AI 안내문 작성 아래 OpenAI Chat Model이 붙은 모습이 보이게</div>
+      <!-- 촬영 안내: 08강 완성 캔버스 전체 — 맨 앞 민원 입력 폼, AI 안내문 작성 아래 OpenAI Chat Model이 붙은 모습이 보이게<br><b>저장 파일명:</b> <code class="val">fig-d1-08-1.png</code> -->
+      <img src="../assets/img/fig-d1-08-1.png" alt="완성 — 맨 앞이 민원 입력 폼 하나로 교체">
     </figure>
     <p class="hint"><code class="val">수동 실행</code>·<code class="val">샘플 민원</code> 삭제 → <code class="val">민원 입력 폼</code> 하나로. 폼에서 나가는 선은 <b>다섯 개</b> — <code class="val">시트에 기록</code>·<code class="val">접수 메일 보내기</code>·<code class="val">처리 마감 일정</code>·<code class="val">AI 안내문 작성</code>·<code class="val">생활인가?</code></p>
   </section>

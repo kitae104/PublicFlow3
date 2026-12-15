@@ -16,7 +16,7 @@
 
   <header class="page-head">
     <h1>P5 설문조사 자동 분석 보고서</h1>
-    <p class="sub">설문이 쌓이면 통계와 AI 분석까지 자동으로 메일이 옵니다 — 약 60분</p>
+    <p class="sub">설문이 쌓이면 통계와 AI 분석까지 자동으로 메일이 옵니다</p>
   </header>
 
   <section class="sec" id="why">
@@ -48,22 +48,24 @@
 <div class="motion">
 <div class="motion-head"><span>계산은 Code, 해석은 AI</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
 <div class="m-chain">
-  <div class="m-box t1"><b>⏰ 금요일 17시 / 수동</b></div>
+  <div class="m-box node trigger t1"><img class="m-icon" src="../assets/img/nodes/schedule.svg" alt="" width="52" height="52"><b>금요일 17시 / 수동</b></div>
   <span class="m-arrow t2" aria-hidden="true"></span>
-  <div class="m-box t2"><b>응답 읽기</b><small>구글 시트</small></div>
+  <div class="m-box node t2"><img class="m-icon" src="../assets/img/nodes/sheets.svg" alt="" width="52" height="52"><b>응답 읽기</b><small>구글 시트</small></div>
   <span class="m-arrow t3" aria-hidden="true"></span>
-  <div class="m-box t3"><b>통계 집계</b><small>Code — 평균·비율</small></div>
+  <div class="m-box node t3"><img class="m-icon" src="../assets/img/nodes/code.svg" alt="" width="52" height="52"><b>통계 집계</b><small>Code — 평균·비율</small></div>
   <span class="m-arrow t4" aria-hidden="true"></span>
-  <div class="m-box t4"><b>AI 보고서 분석</b><small>의견 해석</small></div>
+  <div class="m-box node t4"><img class="m-icon" src="../assets/img/nodes/chain.svg" alt="" width="52" height="52"><b>AI 보고서 분석</b><small>의견 해석</small></div>
   <span class="m-arrow t5" aria-hidden="true"></span>
-  <div class="m-box t5"><b>HTML 보고서</b><small>Code</small></div>
+  <div class="m-box node t5"><img class="m-icon" src="../assets/img/nodes/code.svg" alt="" width="52" height="52"><b>HTML 보고서</b><small>Code</small></div>
   <span class="m-arrow t6" aria-hidden="true"></span>
-  <div class="m-box t6"><b>✉ Gmail 발송</b></div>
+  <div class="m-box node t6"><img class="m-icon" src="../assets/img/nodes/gmail.svg" alt="" width="52" height="52"><b>Gmail 발송</b></div>
 </div>
+<p class="m-legend">아이콘이 있는 <b>실선 상자</b> = n8n 노드 · <b>점선 상자</b> = 노드가 아닌 동작과 결과</p>
 </div>
     <figure class="capture" id="fig-d2-p4-1">
       <div class="capture-cap">[그림 P5-1] 완성 — 두 트리거가 <code class="val">실습 설정</code> 하나로 모이고, 그 뒤는 한 줄로 이어져 <code class="val">Gmail 보고서 발송</code>까지</div>
-      <div class="capture-guide">촬영 안내: P5 완성 캔버스 전체 — 수동 실행·매주 금요일 17시가 실습 설정으로 모이고, AI 보고서 분석 아래 OpenAI Chat Model이 붙은 모습까지 보이게</div>
+      <!-- 촬영 안내: P5 완성 캔버스 전체 — 수동 실행·매주 금요일 17시가 실습 설정으로 모이고, AI 보고서 분석 아래 OpenAI Chat Model이 붙은 모습까지 보이게<br><b>저장 파일명:</b> <code class="val">fig-d2-p4-1.png</code> -->
+      <img src="../assets/img/fig-d2-p4-1.png" alt="완성 — 두 트리거가 실습 설정 하나로 모이고, 그 뒤는 한 줄로 이어져 Gmail 보고서 발송까지">
     </figure>
     <p class="hint">노드 아홉 개 중 새로 보는 것은 트리거 두 개가 <code class="val">Set</code> 하나로 모이는 모양뿐 — <code class="val">Code</code> 노드는 A2에서 써 봤고, 여기서는 완성된 코드를 붙여넣기만 합니다.</p>
   </section>
@@ -483,12 +485,13 @@ return [{
            06강에서 만든 자격증명 <code class="val">OpenAI account</code> 재사용 → <code class="val">Model</code>이
            <code class="val">gpt-5-mini</code>인지 확인.</p>
         <div class="note">
-          <b>답이 오기까지 시간이 걸립니다</b> — 의견을 읽고 여섯 항목을 쓰느라 5~20초, 응답이 많으면 그 이상 걸릴 수 있습니다. 멈춘 것이 아니니 기다리세요.
+          <b>답이 오기까지 시간이 걸립니다</b> — 의견을 읽고 여섯 항목을 쓰느라 시간이 걸리며, 응답이 많으면 더 걸릴 수 있습니다. 멈춘 것이 아니니 기다리세요.
         </div>
         <p>노드 이름을 <code class="val">AI 보고서 분석</code>으로 바꿉니다.</p>
         <figure class="capture" id="fig-d2-p4-6">
           <div class="capture-cap">[그림 P5-6] 프롬프트 안에 통계 집계 노드의 값들이 표현식으로 들어간 화면</div>
-          <div class="capture-guide">촬영 안내: AI 보고서 분석(Basic LLM Chain) 노드 설정 창 — Prompt 칸에 {{ $json.totalCount }} 등 표현식이 들어간 모습, 노드 제목이 AI 보고서 분석으로 보이게</div>
+          <!-- 촬영 안내: AI 보고서 분석(Basic LLM Chain) 노드 설정 창 — Prompt 칸에 {{ $json.totalCount }} 등 표현식이 들어간 모습, 노드 제목이 AI 보고서 분석으로 보이게<br><b>저장 파일명:</b> <code class="val">fig-d2-p4-6.png</code> -->
+          <img src="../assets/img/fig-d2-p4-6.png" alt="프롬프트 안에 통계 집계 노드의 값들이 표현식으로 들어간 화면">
         </figure>
       </li>
 

@@ -44,20 +44,21 @@
 <div class="motion">
 <div class="motion-head"><span>AI Agent — 스스로 시트를 찾아보고 답합니다</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
 <div class="m-chain">
-  <div class="m-box t1"><b>💬 질문</b><small>예: 여권은 어디서 해요?</small></div>
+  <div class="m-box event t1"><b>💬 질문</b><small>예: 여권은 어디서 해요?</small></div>
   <span class="m-arrow t2" aria-hidden="true"></span>
-  <div class="m-box new t2"><b>업무 도우미</b><small>AI Agent: 도구가 필요하다고 판단</small></div>
+  <div class="m-box node new t2"><img class="m-icon" src="../assets/img/nodes/agent.svg" alt="" width="52" height="52"><b>업무 도우미</b><small>AI Agent: 도구가 필요하다고 판단</small></div>
   <span class="m-arrow t3" aria-hidden="true"></span>
-  <div class="m-box t3"><b>🔧 시트 조회</b><small>업무안내 탭 읽기</small></div>
+  <div class="m-box node t3"><img class="m-icon" src="../assets/img/nodes/sheets.svg" alt="" width="52" height="52"><b>시트 조회</b><small>업무안내 탭 읽기</small></div>
   <span class="m-arrow t4" aria-hidden="true"></span>
-  <div class="m-box t4"><b>업무 도우미</b><small>읽은 내용만으로 답 작성</small></div>
+  <div class="m-box node t4"><img class="m-icon" src="../assets/img/nodes/agent.svg" alt="" width="52" height="52"><b>업무 도우미</b><small>읽은 내용만으로 답 작성</small></div>
   <span class="m-arrow t5" aria-hidden="true"></span>
-  <div class="m-box t5"><b>답변</b><small>담당부서 · 담당자 · 내선 · 처리기한 · 근거</small></div>
+  <div class="m-box event t5"><b>답변</b><small>담당부서 · 담당자 · 내선 · 처리기한 · 근거</small></div>
 </div>
+<p class="m-legend">아이콘이 있는 <b>실선 상자</b> = n8n 노드 · <b>점선 상자</b> = 노드가 아닌 동작과 결과</p>
 </div>
     <figure class="capture" id="fig-d3-p8-1">
       <div class="capture-cap">[그림 P8-1] 완성 — <code class="val">업무 도우미</code> 아래에 모델·기억·시트 도구 세 개가 매달린 모습</div>
-      <div class="capture-guide">촬영 안내: 채팅 한 번 실행 후 다섯 노드가 모두 초록 체크인 캔버스 전체, 아래쪽 채팅 버튼까지 보이게</div>
+      <div class="capture-guide">촬영 안내: 채팅 한 번 실행 후 다섯 노드가 모두 초록 체크인 캔버스 전체, 아래쪽 채팅 버튼까지 보이게<br><b>저장 파일명:</b> <code class="val">fig-d3-p8-1.png</code></div>
     </figure>
     <p class="hint">노드는 두 개가 일직선, 나머지 셋은 에이전트 아래에 붙는 부품(sub-node).</p>
   </section>
@@ -80,7 +81,7 @@
         </div>
         <figure class="capture" id="fig-d3-p8-2">
           <div class="capture-cap">[그림 P8-2] 같은 스프레드시트에 새로 생긴 <code class="val">업무안내</code> 탭</div>
-          <div class="capture-guide">촬영 안내: 구글 시트 아래쪽 탭 목록에 시트1과 업무안내가 함께 보이고, 업무안내 탭의 제목줄과 몇 행이 보이게</div>
+          <div class="capture-guide">촬영 안내: 구글 시트 아래쪽 탭 목록에 시트1과 업무안내가 함께 보이고, 업무안내 탭의 제목줄과 몇 행이 보이게<br><b>저장 파일명:</b> <code class="val">fig-d3-p8-2.png</code></div>
         </figure>
       </li>
 
@@ -140,7 +141,7 @@
         </div>
         <figure class="capture" id="fig-d3-p8-3">
           <div class="capture-cap">[그림 P8-3] <code class="val">업무 안내 시트 조회</code> 설정 — <code class="val">Get Row(s)</code>, Sheet = <code class="val">업무안내</code></div>
-          <div class="capture-guide">촬영 안내: Google Sheets Tool 노드를 연 화면, Tool Description·Operation·Document·Sheet가 한 화면에 보이게(시트 주소는 가리기)</div>
+          <div class="capture-guide">촬영 안내: Google Sheets Tool 노드를 연 화면, Tool Description·Operation·Document·Sheet가 한 화면에 보이게(시트 주소는 가리기)<br><b>저장 파일명:</b> <code class="val">fig-d3-p8-3.png</code></div>
         </figure>
       </li>
 
@@ -180,7 +181,7 @@
     </ol>
     <figure class="capture" id="fig-d3-p8-4">
       <div class="capture-cap">[그림 P8-4] 채팅창 — 시트에 있는 질문에는 담당자·내선까지, 없는 질문에는 "확인되지 않습니다"</div>
-      <div class="capture-guide">촬영 안내: Open chat 창에 대형폐기물 질문과 드론 질문의 답이 함께 보이게</div>
+      <div class="capture-guide">촬영 안내: Open chat 창에 대형폐기물 질문과 드론 질문의 답이 함께 보이게<br><b>저장 파일명:</b> <code class="val">fig-d3-p8-4.png</code></div>
     </figure>
 
     <h3>AI가 도구를 썼는지 들여다보기</h3>
@@ -192,7 +193,7 @@
     </ul>
     <figure class="capture" id="fig-d3-p8-5">
       <div class="capture-cap">[그림 P8-5] 실행 로그 — 모델이 <code class="val">업무 안내 시트 조회</code> 도구를 부른 뒤 다시 답을 쓰는 순서</div>
-      <div class="capture-guide">촬영 안내: 대형폐기물 질문 실행 후 Logs 패널에서 업무 도우미 아래 단계를 펼쳐 도구 호출과 그 결과(행 목록)가 보이게</div>
+      <div class="capture-guide">촬영 안내: 대형폐기물 질문 실행 후 Logs 패널에서 업무 도우미 아래 단계를 펼쳐 도구 호출과 그 결과(행 목록)가 보이게<br><b>저장 파일명:</b> <code class="val">fig-d3-p8-5.png</code></div>
     </figure>
     <div class="note warn">
       <b>챗봇 답변도 마지막 확인은 사람</b>

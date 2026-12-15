@@ -21,7 +21,7 @@ if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
 # Docker 엔진이 꺼져 있으면 Docker Desktop 실행
 docker info *> $null
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "  Docker Desktop 을 시작합니다... (처음엔 1~2분 걸립니다)"
+    Write-Host "  Docker Desktop 을 시작합니다... (처음엔 시간이 좀 걸립니다)"
     $exe = Join-Path $env:ProgramFiles 'Docker\Docker\Docker Desktop.exe'
     if (Test-Path $exe) { Start-Process $exe }
     $sec = 0
@@ -57,6 +57,6 @@ Write-Host ""
 if ($ok) {
     Write-Host "  [OK] n8n 실행 완료!  ->  http://localhost:5678" -ForegroundColor Green
 } else {
-    Write-Host "  [!]  n8n 이 아직 켜지는 중입니다. 브라우저에 화면이 안 나오면 30초 뒤 새로고침(F5) 하세요." -ForegroundColor Yellow
+    Write-Host "  [!]  n8n 이 아직 켜지는 중입니다. 브라우저에 화면이 안 나오면 잠시 뒤 새로고침(F5) 하세요." -ForegroundColor Yellow
 }
 Start-Process "http://localhost:5678"

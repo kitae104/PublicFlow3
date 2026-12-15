@@ -42,16 +42,18 @@
 <div class="motion">
 <div class="motion-head"><span>AI는 이렇게 일합니다</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
 <div class="m-chain">
-  <div class="m-box t1"><b>샘플 민원 + 지시문</b><span class="m-row">접수 안내문을 4~6문장으로</span><span class="m-row">이름·종류·상세설명</span></div>
+  <div class="m-box event t1"><b>샘플 민원 + 지시문</b><span class="m-row">접수 안내문을 4~6문장으로</span><span class="m-row">이름·종류·상세설명</span></div>
   <span class="m-arrow t3" aria-hidden="true"></span>
-  <div class="m-box new t3"><b>Basic LLM Chain</b><small>무엇을 시킬지 (아래에 모델 gpt-5-mini 연결)</small></div>
+  <div class="m-box node new t3"><img class="m-icon" src="../assets/img/nodes/chain.svg" alt="" width="52" height="52"><b>Basic LLM Chain</b><small>무엇을 시킬지 (아래에 모델 gpt-5-mini 연결)</small></div>
   <span class="m-arrow t5" aria-hidden="true"></span>
-  <div class="m-box t5"><b>안내문 초안</b><small>담당자가 읽고 고침</small><span class="m-row">김기태님의 생활 민원이 접수되었습니다. …</span><span class="m-row">감사합니다.</span></div>
+  <div class="m-box event t5"><b>안내문 초안</b><small>담당자가 읽고 고침</small><span class="m-row">김기태님의 생활 민원이 접수되었습니다. …</span><span class="m-row">감사합니다.</span></div>
 </div>
+<p class="m-legend">아이콘이 있는 <b>실선 상자</b> = n8n 노드 · <b>점선 상자</b> = 노드가 아닌 동작과 결과</p>
 </div>
     <figure class="capture" id="fig-d1-06-1">
       <div class="capture-cap">[그림 6-1] 완성 — <code class="val">AI 안내문 작성</code>과 그 아래 매달린 <code class="val">OpenAI Chat Model</code></div>
-      <div class="capture-guide">촬영 안내: 캔버스 전체를 맞춤 보기로 두고, <code class="val">AI 안내문 작성</code> 아래 <code class="val">OpenAI Chat Model</code>이 점선으로 붙은 모습</div>
+      <!-- 촬영 안내: 캔버스 전체를 맞춤 보기로 두고, <code class="val">AI 안내문 작성</code> 아래 <code class="val">OpenAI Chat Model</code>이 점선으로 붙은 모습<br><b>저장 파일명:</b> <code class="val">fig-d1-06-1.png</code> -->
+      <img src="../assets/img/fig-d1-06-1.png" alt="완성 — AI 안내문 작성과 그 아래 매달린 OpenAI Chat Model">
     </figure>
     <p class="hint">두 노드는 나란히 이어지지 않습니다 — 모델 노드는 아래에 점선으로 매달립니다.</p>
   </section>
@@ -76,7 +78,8 @@
         </div>
         <figure class="capture" id="fig-d1-06-2">
           <div class="capture-cap">[그림 6-2] 검색 목록에서 <code class="val">OpenAI Chat Model</code> 고르기</div>
-          <div class="capture-guide">촬영 안내: Basic LLM Chain의 Model 자리를 눌러 검색창에 openai를 입력한 상태, 목록의 OpenAI Chat Model 강조</div>
+          <!-- 촬영 안내: Basic LLM Chain의 Model 자리를 눌러 검색창에 openai를 입력한 상태, 목록의 OpenAI Chat Model 강조<br><b>저장 파일명:</b> <code class="val">fig-d1-06-2.png</code> -->
+          <img src="../assets/img/fig-d1-06-2.png" alt="검색 목록에서 OpenAI Chat Model 고르기">
         </figure>
       </li>
       <li><span class="step-title">OpenAI 자격증명 연결하기</span>
@@ -85,7 +88,8 @@
         <span class="hint">저장 시 <code class="val">Connection tested successfully</code> 확인. 자격증명 이름은 <code class="val">OpenAI account</code> 그대로 두면 다음 강에서 고르기 쉬움</span>
         <figure class="capture" id="fig-d1-06-3">
           <div class="capture-cap">[그림 6-3] API 키를 넣고 저장해 연결에 성공한 OpenAI 자격증명 화면</div>
-          <div class="capture-guide">촬영 안내: OpenAI account 자격증명 창에서 API Key 칸(키는 가린 상태)과 초록색 Connection tested successfully 문구가 보이게</div>
+          <!-- 촬영 안내: OpenAI account 자격증명 창에서 API Key 칸(키는 가린 상태)과 초록색 Connection tested successfully 문구가 보이게<br><b>저장 파일명:</b> <code class="val">fig-d1-06-3.png</code> -->
+          <img src="../assets/img/fig-d1-06-3.png" alt="API 키를 넣고 저장해 연결에 성공한 OpenAI 자격증명 화면">
         </figure>
       </li>
       <li><span class="step-title">모델 확인하기</span>
@@ -95,7 +99,8 @@
         </div>
         <figure class="capture" id="fig-d1-06-4">
           <div class="capture-cap">[그림 6-4] <code class="val">Model</code> 칸에 <code class="val">gpt-5-mini</code>가 선택된 화면</div>
-          <div class="capture-guide">촬영 안내: OpenAI Chat Model 노드 설정 창, Credential은 OpenAI account, Model 칸에 gpt-5-mini가 보이게</div>
+          <!-- 촬영 안내: OpenAI Chat Model 노드 설정 창, Credential은 OpenAI account, Model 칸에 gpt-5-mini가 보이게<br><b>저장 파일명:</b> <code class="val">fig-d1-06-4.png</code> -->
+          <img src="../assets/img/fig-d1-06-4.png" alt="Model 칸에 gpt-5-mini가 선택된 화면">
         </figure>
       </li>
       <li><span class="step-title">프롬프트 작성하기</span>
@@ -126,7 +131,7 @@
     <ul class="bullets">
       <li><code class="val">Execute workflow</code> → <code class="val">AI 안내문 작성</code> 출력 확인</li>
       <li><code class="val">text</code>에 4~6문장 안내문 생성 = 성공(매번 문장 조금씩 달라짐)</li>
-      <li><code class="val">gpt-5-mini</code>는 생각한 뒤 답하는 모델이라 답이 오기까지 <b>5~20초</b> 걸릴 수 있음 — 멈춘 게 아니니 기다리기</li>
+      <li><code class="val">gpt-5-mini</code>는 생각한 뒤 답하는 모델이라 답이 오기까지 <b>시간이 걸릴 수</b> 있음 — 멈춘 게 아니니 기다리기</li>
       <li>이 안내문은 자동 전송되지 않음 — 확인 용도</li>
     </ul>
   </section>

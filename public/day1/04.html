@@ -31,18 +31,19 @@
       <div class="m-compare">
         <div class="m-col">
           <h4>넣기 전</h4>
-          <div class="m-box t1"><b>민원 접수</b><small>시트에 한 줄 기록됨</small></div>
-          <div class="m-box t2"><b>민원인 받은편지함</b><small>비어 있음</small></div>
-          <div class="m-box t3"><b>“접수가 된 걸까?”</b><small>다음 날 확인 전화 → 담당자가 응대</small></div>
+          <div class="m-box event t1"><b>민원 접수</b><small>시트에 한 줄 기록됨</small></div>
+          <div class="m-box event t2"><b>민원인 받은편지함</b><small>비어 있음</small></div>
+          <div class="m-box event t3"><b>“접수가 된 걸까?”</b><small>다음 날 확인 전화 → 담당자가 응대</small></div>
         </div>
         <div class="m-col after">
           <h4>넣은 후</h4>
-          <div class="m-box t4"><b>민원 접수</b><small>시트에 한 줄 기록됨</small></div>
-          <div class="m-box new t5"><b>Gmail 노드</b><small>사람이 손대지 않아도 바로 발송</small></div>
-          <div class="m-box t6"><b>✉ 받은편지함: 민원 접수</b><small>“아래와 같이 민원이 접수되었습니다.”</small></div>
+          <div class="m-box event t4"><b>민원 접수</b><small>시트에 한 줄 기록됨</small></div>
+          <div class="m-box node new t5"><img class="m-icon" src="../assets/img/nodes/gmail.svg" alt="" width="52" height="52"><b>Gmail 노드</b><small>사람이 손대지 않아도 바로 발송</small></div>
+          <div class="m-box event t6"><b>✉ 받은편지함: 민원 접수</b><small>“아래와 같이 민원이 접수되었습니다.”</small></div>
         </div>
       </div>
-    </div>
+    <p class="m-legend">아이콘이 있는 <b>실선 상자</b> = n8n 노드 · <b>점선 상자</b> = 노드가 아닌 동작과 결과</p>
+</div>
     <div class="note tip">
       <b>이번 시간부터 워크플로우가 갈라집니다</b>
       지금까지는 노드가 일렬로 이어졌지만, 메일 노드는 <code class="val">시트에 기록</code> 뒤가 아니라 <code class="val">샘플 민원</code>에서 <b>따로 갈라져 나옵니다</b>. 왜 그래야 하는지는 따라하기 첫머리 노트를 보세요 — 이 강좌 이후로 새 노드를 붙일 때마다 같은 고민이 생깁니다.
@@ -55,23 +56,24 @@
     <div class="motion">
       <div class="motion-head"><span>자료가 흐르는 순서</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
       <div class="m-flow">
-        <div class="m-box m-start t1"><b>샘플 민원</b><small>이름 · 연락처 · 이메일 · 종류 · 상세설명</small></div>
+        <div class="m-box node m-start t1"><img class="m-icon" src="../assets/img/nodes/edit-fields.svg" alt="" width="52" height="52"><b>샘플 민원</b><small>이름 · 연락처 · 이메일 · 종류 · 상세설명</small></div>
         <div class="m-branches">
           <div class="m-branch">
             <span class="m-wire w1"></span>
-            <div class="m-box t3"><b>시트에 기록</b><small>03강에서 만든 것</small></div>
+            <div class="m-box node t3"><img class="m-icon" src="../assets/img/nodes/sheets.svg" alt="" width="52" height="52"><b>시트에 기록</b><small>03강에서 만든 것</small></div>
             <span class="m-wire w2"></span>
-            <div class="m-box t4"><b>📄 구글 시트</b><small>민원 한 줄 추가</small></div>
+            <div class="m-box event t4"><b>📄 구글 시트</b><small>민원 한 줄 추가</small></div>
           </div>
           <div class="m-branch">
             <span class="m-wire w1"></span>
-            <div class="m-box new t3"><b>접수 메일 보내기 <span class="m-tag">이번 시간</span></b><small>Gmail 노드</small></div>
+            <div class="m-box node new t3"><img class="m-icon" src="../assets/img/nodes/gmail.svg" alt="" width="52" height="52"><b>접수 메일 보내기 <span class="m-tag">이번 시간</span></b><small>Gmail 노드</small></div>
             <span class="m-wire w2"></span>
-            <div class="m-box t5"><b>✉ 민원인 메일함</b><small>접수 확인 메일 도착</small></div>
+            <div class="m-box event t5"><b>✉ 민원인 메일함</b><small>접수 확인 메일 도착</small></div>
           </div>
         </div>
       </div>
-    </div>
+    <p class="m-legend">아이콘이 있는 <b>실선 상자</b> = n8n 노드 · <b>점선 상자</b> = 노드가 아닌 동작과 결과</p>
+</div>
     <figure class="capture" id="fig-d1-04-1">
       <div class="capture-cap">[그림 4-1] 완성 — <code class="val">샘플 민원</code>에서 두 갈래로 갈라진 캔버스</div>
       <img src="../assets/img/fig-d1-04-1.png" alt="완성된 모습">
@@ -119,8 +121,8 @@
         <div class="motion">
           <div class="motion-head"><span>{{ }} 는 실행할 때 실제 값으로 바뀝니다</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
           <div class="m-expr">
-            <div class="m-box m-src t1"><b>샘플 민원이 넘겨준 값</b><small>이름: 김기태 · 연락처: 010-1111-2222 · 종류: 생활 · 상세설명: 집 앞에 쓰레기가 무단 투기되어 있습니다.</small></div>
-            <div class="m-box">
+            <div class="m-box event m-src t1"><b>샘플 민원이 넘겨준 값</b><small>이름: 김기태 · 연락처: 010-1111-2222 · 종류: 생활 · 상세설명: 집 앞에 쓰레기가 무단 투기되어 있습니다.</small></div>
+            <div class="m-box event">
               <b>내가 칸에 적은 것</b>
               <p class="m-line"><code>{{ $json.이름 }}</code>님, 안녕하세요.</p>
             <p class="m-line">- 접수자명: <code>{{ $json.이름 }}</code></p>
@@ -129,7 +131,7 @@
             <p class="m-line">- 상세 설명: <code>{{ $json.상세설명 }}</code></p>
               <p class="m-line">- 등록일: <code>{{ $now.format(…) }}</code></p>
             </div>
-            <div class="m-box new">
+            <div class="m-box event new">
               <b>민원인이 받는 메일</b>
               <p class="m-line"><span class="m-val t2">김기태</span>님, 안녕하세요.</p>
             <p class="m-line">- 접수자명: <span class="m-val t2">김기태</span></p>

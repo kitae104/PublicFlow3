@@ -38,26 +38,28 @@
 <div class="motion">
 <div class="motion-head"><span>IF — 값을 보고 갈 길을 고릅니다</span><label class="motion-pause"><input type="checkbox"> 잠시 멈춤</label></div>
 <div class="m-flow">
-<div class="m-start"><div class="m-box t1"><b>샘플 민원</b><small>종류: <span class="m-val">생활</span></small></div></div>
+<div class="m-start"><div class="m-box node t1"><img class="m-icon" src="../assets/img/nodes/edit-fields.svg" alt="" width="52" height="52"><b>샘플 민원</b><small>종류: <span class="m-val">생활</span></small></div></div>
 <div class="m-branches">
 <div class="m-chain">
   <span class="m-arrow t3" aria-hidden="true"></span>
-  <div class="m-box new t3"><b>true (참)</b><small>종류가 '생활'이면</small></div>
+  <div class="m-box event new t3"><b>true (참)</b><small>종류가 '생활'이면</small></div>
   <span class="m-arrow t5" aria-hidden="true"></span>
-  <div class="m-box t5"><b>✉ 생활 담당자</b><small>이번에 실행됨</small></div>
+  <div class="m-box node t5"><img class="m-icon" src="../assets/img/nodes/gmail.svg" alt="" width="52" height="52"><b>생활 담당자</b><small>이번에 실행됨</small></div>
 </div>
 <div class="m-chain">
   <span class="m-arrow t3" aria-hidden="true"></span>
-  <div class="m-box t3"><b>false (거짓)</b><small>아니면</small></div>
+  <div class="m-box event t3"><b>false (거짓)</b><small>아니면</small></div>
   <span class="m-arrow t3" aria-hidden="true"></span>
-  <div class="m-box t3"><b>✉ 일반 담당자</b><small>이번에는 실행 안 됨</small></div>
+  <div class="m-box node t3"><img class="m-icon" src="../assets/img/nodes/gmail.svg" alt="" width="52" height="52"><b>일반 담당자</b><small>이번에는 실행 안 됨</small></div>
 </div>
 </div>
 </div>
+<p class="m-legend">아이콘이 있는 <b>실선 상자</b> = n8n 노드 · <b>점선 상자</b> = 노드가 아닌 동작과 결과</p>
 </div>
     <figure class="capture" id="fig-d1-07-1">
       <div class="capture-cap">[그림 7-1] 완성 — <code class="val">생활인가?</code>에서 <code class="val">true</code>·<code class="val">false</code> 두 갈래</div>
-      <div class="capture-guide">촬영 안내: 07강 완성 캔버스 전체 — AI 안내문 작성 아래 OpenAI Chat Model이 붙고, 생활인가?에서 true·false 두 갈래가 보이게</div>
+      <!-- 촬영 안내: 07강 완성 캔버스 전체 — AI 안내문 작성 아래 OpenAI Chat Model이 붙고, 생활인가?에서 true·false 두 갈래가 보이게<br><b>저장 파일명:</b> <code class="val">fig-d1-07-1.png</code> -->
+      <img src="../assets/img/fig-d1-07-1.png" alt="완성 — 생활인가?에서 true·false 두 갈래">
     </figure>
   </section>
 
